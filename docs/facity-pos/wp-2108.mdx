@@ -1,0 +1,147 @@
+---
+title: "Como gerenciar Mesas e Cartões no Facity POS: pedidos, transferência, bloqueio e fechamento"
+description: "A aba Cartões (/tablescontainer) do Facity POS controla todo o atendimento de salão: status visual de mesas e comandas, lançamento de produtos na Pré-Venda, ..."
+slug: wp-2108
+sidebar_label: "Como gerenciar Mesas e Cartões no Facity POS: pedidos, transferência, bloqueio e fechamento"
+sidebar_position: 2108
+keywords:
+  - facity-pos
+  - facity
+  - cadastros
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-gerenciar-mesas-e-cartoes-no-facity-pos/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/facity-pos">{"Facity POS"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    <p>A aba <strong>Cartões</strong> (<code>/tablescontainer</code>) do <strong>Facity POS</strong> controla todo o atendimento de salão: status visual de mesas e comandas, lançamento de produtos na <strong>Pré-Venda</strong>, impressão de conferência, número de pessoas, adicional e desconto em reais, <strong>transferência parcial item a item</strong>, bloqueio/desbloqueio e fechamento da mesa. Abaixo você encontra primeiro o passo a passo visual e depois o guia completo de regras, atalhos e dúvidas frequentes.</p>
+
+<h2>Camada 1 — Guia rápido visual (passo a passo básico)</h2>
+
+<h3>1. Como ler o mapa de Mesas/Cartões e abrir o menu de ações</h3>
+<ol>
+  <li>Na barra azul superior do Facity POS, clique no primeiro ícone (<strong>Cartões</strong>).</li>
+  <li>Observe a cor de cada card no mapa à esquerda: <strong>Verde (<code>Livre</code>)</strong> para disponível, <strong>Azul (<code>Ocupada</code>)</strong> para mesa com consumo aberto e <strong>Vermelho (<code>Bloqueada</code>)</strong> para cartão travado contra novos lançamentos.</li>
+  <li>Use o campo <strong>Buscar&#8230;</strong> no topo do mapa para localizar um número de mesa ou cartão rapidamente.</li>
+  <li>Clique em um cartão para ver os detalhes no painel direito. Para abrir o menu de ações (<em>Imprimir, N° Pessoas, Adicional, Desconto, Tranferir, Limpar, Bloquear e Cancelados</em>), clique no <strong>botão azul circular +</strong> no canto superior direito do painel (ao passar o mouse aparece a dica <em>MAIS OPÇÕES&#8230;</em>).</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/anim_04_menu_cartao.webp" alt="Animação do Mapa de Mesas e Cartões no Facity POS mostrando os status Livre, Ocupada e Bloqueada, a seleção do cartão e a abertura do menu de ações pelo botão azul circular +" width="1280" height="714"/><figcaption>Selecione o cartão no mapa à esquerda e clique no botão azul circular + no canto superior direito do painel para abrir o menu de ações.</figcaption></figure>
+
+<h3>2. Como lançar produtos na mesa ou cartão (Pré-Venda)</h3>
+<ol>
+  <li>Clique no botão circular verde <strong>+</strong> dentro do card da mesa/cartão (ou clique no cartão e use o botão verde <strong>+</strong> na parte inferior do painel direito).</li>
+  <li>Na tela <strong>PRE VENDA</strong> (<code>/addtotable/N</code>), navegue pelas abas de categorias no topo esquerdo ou digite no campo <strong>Buscar por produto em todo o cardápio&#8230;</strong>.</li>
+  <li>Clique no produto, marque opcionais ou observações se houver e clique em <strong>ADICIONAR</strong> para enviá-lo ao carrinho da Pré-Venda.</li>
+  <li>No rodapé do carrinho, clique em <strong>ADICIONAR</strong> (o botão <em>VOLTAR</em> muda para <em>ADICIONAR</em> assim que há itens).</li>
+  <li>Na confirmação <em>"Deseja adicionar ao cartão?"</em> (atalho <code>CTRL+Enter</code>), clique em <strong>Sim</strong> para lançar os itens no cartão.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/anim_05_lancar_produto_cartao.webp" alt="Animação da tela Pré-Venda no Facity POS mostrando a seleção de categorias e busca de produtos, o lançamento do item no carrinho e a confirmação no cartão" width="1280" height="714"/><figcaption>Na tela PRE VENDA, escolha os produtos, clique em ADICIONAR e confirme para lançar no cartão.</figcaption></figure>
+
+<h3>3. Como transferir itens (total ou parcialmente) para outro cartão</h3>
+<ol>
+  <li>Selecione o cartão de origem e abra o menu de ações clicando no botão azul circular <strong>+</strong>.</li>
+  <li>Clique em <strong>Tranferir [alt+t]</strong> (ou pressione <code>Alt + T</code>).</li>
+  <li>No modal <strong>Qual Cartão de destino?</strong>, digite o número do cartão de destino no campo <strong>Cartão</strong> e clique em <strong>CONFIRMAR</strong>.</li>
+  <li>Na tela de transferência (<code>/tabletransfercontainer</code>), o cartão de origem aparece à esquerda e o de destino à direita. Clique na seta <strong>→</strong> de um item específico para <strong>transferência parcial</strong>, ou no botão azul <strong>&gt;&gt;</strong> no canto superior esquerdo para transferir todos os itens.</li>
+  <li>Clique em <strong>CONCLUIR</strong> (canto inferior direito) para finalizar a transferência.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/mesas_transferencia_parcial.webp" alt="Animação no Facity POS clicando em Tranferir [alt+t] no menu do cartão, escolhendo a transferência parcial pela seta individual ou total por >> e clicando em CONCLUIR" width="1280" height="714"/><figcaption>A tela de transferência permite mover itens individualmente (→) ou todos de uma vez (>>), finalizando em CONCLUIR.</figcaption></figure>
+
+<h3>4. Como bloquear, desbloquear, receber pagamento e fechar a mesa</h3>
+<ol>
+  <li>Para travar novos lançamentos (por exemplo, quando o cliente pede a conta), abra o menu do botão azul <strong>+</strong> e clique em <strong>Bloquear [alt+b]</strong> (ou pressione <code>Alt + B</code>). O bloqueio é imediato, sem confirmação, e o card fica vermelho (<strong>Bloqueada</strong>).</li>
+  <li>Se precisar liberar novamente, abra o menu do cartão bloqueado e clique em <strong>Desbloquear [alt+d]</strong> (ou <code>Alt + D</code>).</li>
+  <li>Mesmo com o cartão bloqueado, o botão azul <strong>PAGAMENTO</strong> no rodapé direito continua disponível. Clique em <strong>PAGAMENTO</strong> para abrir <strong>Pagamento Cartão N</strong>.</li>
+  <li>Em <strong>Pagar em:</strong>, escolha a forma de pagamento (ex.: <strong>F1 – Dinheiro</strong>). O valor total já vem preenchido; clique em <strong>ADICIONAR</strong>.</li>
+  <li>Clique em <strong>FECHAR MESA</strong> (<code>CTRL+Enter</code>) e, na confirmação <em>"Finalizar mesa? Confirma a finalização desta mesa?"</em>, clique em <strong>Sim</strong>. O sistema exibe <em>"Mesa Finalizada! A mesa N foi finalizada"</em> e o cartão volta imediatamente para <strong>Livre</strong>.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/mesas_bloqueio_e_fechamento.webp" alt="Animação no Facity POS mostrando o Cartão 13 em vermelho Bloqueada com o menu Desbloquear [alt+d], clique em PAGAMENTO, conferência de Pagamentos e Totais e clique em FECHAR MESA" width="1280" height="714"/><figcaption>Mesmo bloqueado, o cartão permite clicar em PAGAMENTO, lançar a forma de pagamento e encerrar em FECHAR MESA.</figcaption></figure>
+
+<hr/>
+
+<h2>Camada 2 — Guia detalhado e avançado (regras, atalhos e FAQ)</h2>
+
+<h3>Menu de ações do Cartão e atalhos de teclado exatos</h3>
+<figure class="wp-block-table"><table><thead><tr><th>Opção na interface</th><th>Atalho</th><th>Função / comportamento exato</th></tr></thead><tbody>
+<tr><td><code>Imprimir [alt+p]</code></td><td><code>Alt + P</code></td><td>Imprime a conferência do cartão para o cliente</td></tr>
+<tr><td><code>N° Pessoas</code></td><td>—</td><td>Abre o modal <code>Número de pessoas</code> (botões <code>−</code> / <code>+</code>, <code>CANCELAR</code> / <code>CONFIRMAR</code>) para calcular o valor por pessoa</td></tr>
+<tr><td><code>Adicional</code></td><td>—</td><td>Abre o modal <code>Inserir Adicional</code> — aceita apenas <strong>valor em reais (R$)</strong>, não porcentagem (%)</td></tr>
+<tr><td><code>Desconto</code></td><td>—</td><td>Abre o modal <code>Inserir Desconto</code> — aceita apenas <strong>valor em reais (R$)</strong>, não porcentagem (%)</td></tr>
+<tr><td><code>Tranferir [alt+t]</code> <em>(grafia sem "s")</em></td><td><code>Alt + T</code></td><td>Abre <code>Qual Cartão de destino?</code> e leva à tela <code>/tabletransfercontainer</code> (transferência parcial ou total)</td></tr>
+<tr><td><code>Limpar</code></td><td>—</td><td>Opção para limpar o cartão</td></tr>
+<tr><td><code>Bloquear [alt+b]</code></td><td><code>Alt + B</code></td><td>Bloqueia o cartão <strong>imediatamente, sem confirmação</strong> (card vermelho, remove o <code>+</code> verde; <code>PAGAMENTO</code> continua ativo)</td></tr>
+<tr><td><code>Cancelados</code></td><td>—</td><td>Abre a lista de itens cancelados no próprio painel lateral direito (título <code>Cancelados</code> com <code>X</code> para fechar)</td></tr>
+<tr><td><code>Selecionar cliente [alt+c]:</code></td><td><code>Alt + C</code></td><td>Foca/abre a busca de cliente vinculado ao cartão</td></tr>
+</tbody></table></figure>
+
+<p><strong>Quando o cartão está <code>Bloqueada</code></strong>, o menu do botão azul <strong>+</strong> passa a exibir quatro opções: <code>Imprimir [alt+p]</code>, <code>Desbloquear [alt+d]</code> (desbloqueia imediatamente, sem confirmação), <code>Cancelados</code> e <code>Copiar produtos</code>.</p>
+
+<h3>Regras importantes e casos especiais</h3>
+<ul>
+  <li><strong>Adicional e Desconto são exclusivamente em R$:</strong> os modais <code>Inserir Adicional</code> e <code>Inserir Desconto</code> possuem apenas campo monetário (<code>Valor do adicional</code> / <code>Valor do desconto</code>, iniciando em <code>R$ 0,00</code>). Para conceder 10% de desconto, calcule o valor em reais e digite no campo.</li>
+  <li><strong>Sempre abra a Pré-Venda pelo botão verde + do cartão:</strong> acessar <code>/addtotable/N</code> digitando a URL manualmente pode abrir o <strong>Cartão 1</strong> em vez do cartão desejado.</li>
+  <li><strong>Bloquear não impede o pagamento:</strong> mesmo com o cartão em vermelho (<code>Bloqueada</code>), o operador pode clicar em <strong>PAGAMENTO</strong>, lançar o pagamento e clicar em <strong>FECHAR MESA</strong> normalmente.</li>
+  <li><strong>Transferência parcial:</strong> na tela <code>/tabletransfercontainer</code>, é possível mover apenas alguns itens de um cartão para outro usando a seta <code>→</code> de cada produto, sem precisar transferir a mesa inteira.</li>
+</ul>
+
+<h3>Perguntas frequentes (FAQ)</h3>
+<p><strong>1. O que significam as cores Verde, Azul e Vermelho no mapa de Cartões?</strong><br/>
+<strong>Verde (Livre):</strong> disponível para atendimento. <strong>Azul (Ocupada):</strong> com atendimento/consumo aberto. <strong>Vermelho (Bloqueada):</strong> cartão bloqueado temporariamente, impedindo novos lançamentos até ser desbloqueado ou fechado.</p>
+
+<p><strong>2. Consigo aplicar desconto ou adicional em porcentagem (%) na mesa?</strong><br/>
+Não. Tanto <strong>Inserir Adicional</strong> quanto <strong>Inserir Desconto</strong> aceitam apenas <strong>valor em reais (R$)</strong>.</p>
+
+<p><strong>3. Posso transferir apenas um item da mesa para outro cartão?</strong><br/>
+Sim. Clique no botão azul <strong>+ → Tranferir [alt+t]</strong>, informe o cartão de destino e, na tela <code>/tabletransfercontainer</code>, clique na seta <strong>→</strong> do item específico (ou em <strong>&gt;&gt;</strong> para mover todos) e clique em <strong>CONCLUIR</strong>.</p>
+
+<p><strong>4. Como desbloqueio um cartão que ficou vermelho?</strong><br/>
+Selecione o cartão, clique no botão azul circular <strong>+</strong> no canto superior direito do painel e clique em <strong>Desbloquear [alt+d]</strong> (ou pressione <code>Alt + D</code>). O desbloqueio acontece na hora, sem confirmação.</p>
+
+<p><strong>5. Qual o atalho para fechar a mesa na tela de pagamento?</strong><br/>
+Depois de adicionar o pagamento em <strong>Pagamento Cartão N</strong>, clique em <strong>FECHAR MESA</strong> ou pressione <code>CTRL + Enter</code> e confirme em <strong>Sim</strong>.</p>
+
+<h3>Veja também</h3>
+<ul>
+  <li><a href="https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/">Como lançar e gerenciar pedidos de Delivery no Facity POS</a></li>
+  <li><a href="https://manual.facity.com.br/novos-atalhos-do-teclado-no-sistema-facity/">Novos atalhos do teclado no Sistema Facity</a></li>
+  <li><a href="https://manual.facity.com.br/como-cadastrar-usuario-garcom/">Como cadastrar usuário garçom?</a></li>
+  <li><a href="https://manual.facity.com.br/como-gerar-relatorios-de-comissao-garcom/">Como gerar relatórios de comissão/garçom?</a></li>
+  <li><a href="https://manual.facity.com.br/como-vincular-impressoras-de-producao-na-secao-categoria/">Como vincular impressoras de produção na seção/categoria?</a></li>
+</ul>
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+  ` }} />
+</>

@@ -1,0 +1,133 @@
+---
+title: "Como usar Balcão e Venda Direta no Facity POS (diferenças, pagamento e atalhos)"
+description: "No Facity POS, vendas feitas diretamente no estabelecimento (sem entrega) podem ser registradas de duas formas: Balcão ou Nova Venda Direta. Embora usem o me..."
+slug: wp-2160
+sidebar_label: "Como usar Balcão e Venda Direta no Facity POS (diferenças, pagamento e atalhos)"
+sidebar_position: 2160
+keywords:
+  - facity-pos
+  - facity
+  - cadastros
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-usar-balcao-e-venda-direta-no-facity-pos/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/facity-pos">{"Facity POS"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    <p>No <strong>Facity POS</strong>, vendas feitas diretamente no estabelecimento (sem entrega) podem ser registradas de duas formas: <strong>Balcão</strong> ou <strong>Nova Venda Direta</strong>. Embora usem o mesmo layout de catálogo e pagamento, o comportamento após confirmar é totalmente diferente: o <strong>Balcão</strong> envia o pedido para produção no Kanban com senha de retirada, enquanto a <strong>Venda Direta</strong> conclui a venda na hora.</p>
+
+<h2>Camada 1 — Guia rápido visual (passo a passo básico)</h2>
+
+<h3>1. Como lançar e salvar um pedido de Balcão (vai para o Kanban)</h3>
+<ol>
+  <li>Na barra azul superior do Facity POS, clique no <strong>3º ícone (Balcão)</strong>.</li>
+  <li>À esquerda, navegue pelas abas de categorias (ex.: <em>PIZZAS, BEBIDAS, DRINKS</em>) ou digite no campo <strong>Buscar por produto em todo o cardápio&#8230;</strong>.</li>
+  <li>Clique no produto (ou em <strong>EDITAR</strong> no card do item) para marcar opcionais, preencher <strong>Alguma observação ?</strong> / <strong>Observações</strong> e clicar em <strong>ADICIONAR</strong>.</li>
+  <li>No painel direito, vincule um cliente em <strong>Digite para buscar um cliente:</strong> (opcional), escreva uma observação geral em <strong>Obs:</strong> se precisar e clique em <strong>PAGAMENTO</strong>.</li>
+  <li>Em <strong>Pagar em:</strong>, escolha a forma de pagamento usando o clique ou os atalhos <strong>F1 – DINHEIRO</strong>, <strong>F2 – CARTÃO DE DÉBITO</strong>, <strong>F3 – CARTÃO DE CRÉDITO</strong> ou <strong>F4 – PIX</strong>.</li>
+  <li>Com o pagamento lançado, clique em <strong>SALVAR</strong> (canto inferior direito) e confirme em <strong>Confirmar</strong> na mensagem <em>"Você tem certeza? Deseja salvar?"</em>.</li>
+  <li>O POS exibe <em>"O pedido foi enviado para produção"</em> e o card entra na coluna <strong>PRODUÇÃO</strong> do Kanban (<code>/orders</code>) com um número de senha. Quando estiver pronto, clique em <strong>DESPACHAR</strong> (confirme <em>"Marcar este pedido como pronto para vir buscar?"</em>) e, na entrega ao cliente, clique em <strong>FINALIZAR</strong> (confirme <em>"Confirma a finalização deste pedido?"</em>).</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/balcao_lancar_e_salvar.webp" alt="Animação no Facity POS destacando o 3º ícone Balcão na barra superior, clique em PAGAMENTO, seleção da forma F1 - DINHEIRO e clique no botão final SALVAR" width="1280" height="714"/><figcaption>No fluxo de Balcão, após lançar o pagamento, clique em SALVAR para enviar o pedido à coluna PRODUÇÃO no Kanban.</figcaption></figure>
+
+<h3>2. Como concluir uma Nova Venda Direta (encerra na hora)</h3>
+<ol>
+  <li>Na barra azul superior do Facity POS, clique no <strong>5º ícone (Nova Venda Direta</strong>, ícone de caixa registradora). O painel direito abre com o título <strong>Venda Direta</strong>.</li>
+  <li>Adicione os produtos pela busca ou pelas abas de categorias e clique em <strong>PAGAMENTO</strong>.</li>
+  <li>Escolha a forma de pagamento em <strong>Pagar em:</strong> (<code>F1</code> a <code>F4</code>) e confira a coluna <strong>Pagamentos:</strong> e o quadro <strong>Totais:</strong> (<em>Total, Valor Pago, Falta Pagar, Troco</em>).</li>
+  <li>Clique em <strong>CONCLUIR PEDIDO</strong> (canto inferior direito) e confirme em <em>"Confirma a finalização deste pedido?"</em>.</li>
+  <li>O POS exibe <em>"A venda foi concluída"</em> e encerra a venda imediatamente, <strong>sem passar pelo Kanban</strong>.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/venda_direta_concluir.webp" alt="Animação no Facity POS destacando o 5º ícone Nova Venda Direta, seleção de F1 - DINHEIRO, conferência de Pagamentos e Totais e clique em CONCLUIR PEDIDO" width="1280" height="714"/><figcaption>Na Venda Direta, o botão final é CONCLUIR PEDIDO: a venda é encerrada na hora, sem passar pela produção.</figcaption></figure>
+
+<hr/>
+
+<h2>Camada 2 — Guia detalhado e avançado (diferenças, botões, atalhos e FAQ)</h2>
+
+<h3>Comparativo exato: Balcão × Venda Direta</h3>
+<figure class="wp-block-table"><table><thead><tr><th>Característica</th><th>Balcão</th><th>Venda Direta</th></tr></thead><tbody>
+<tr><td><strong>Ícone na barra superior</strong></td><td>3º ícone <em>(ordem: Cartões, Pedidos, Balcão, moto/Delivery, Venda Direta)</em></td><td>5º ícone (caixa registradora, tooltip <code>Nova Venda Direta</code>)</td></tr>
+<tr><td><strong>Rota</strong></td><td><code>/order</code> (painel com botões <code>VOLTAR</code> e <code>PAGAMENTO</code>)</td><td><code>/order</code> (painel com título <code>Venda Direta</code>, sem <code>VOLTAR</code>)</td></tr>
+<tr><td><strong>Botão final na tela Pagamento</strong></td><td><code>SALVAR</code></td><td><code>CONCLUIR PEDIDO</code></td></tr>
+<tr><td><strong>Mensagem de confirmação</strong></td><td><em>"Você tem certeza? Deseja salvar?"</em> (<code>Cancelar</code> / <code>Confirmar</code>)</td><td><em>"Confirma a finalização deste pedido?"</em></td></tr>
+<tr><td><strong>Aviso após confirmar</strong></td><td><em>"O pedido foi enviado para produção"</em></td><td><em>"A venda foi concluída"</em></td></tr>
+<tr><td><strong>Passa pelo Kanban (<code>/orders</code>)?</strong></td><td><strong>Sim:</strong> entra em <code>PRODUÇÃO</code> com senha → <code>DESPACHAR</code> → <code>PRONTOS | ENTREGA</code> → <code>FINALIZAR</code> → <em>"Pedido concluído!"</em></td><td><strong>Não:</strong> nasce encerrada e vai direto para o histórico/Listagem de Vendas</td></tr>
+</tbody></table></figure>
+
+<h3>Campos, botões e atalhos exatos</h3>
+<ul>
+  <li><strong>Catálogo (esquerda):</strong> abas de categorias roláveis (<code>&lt;</code> e <code>&gt;</code>), campo <code>Buscar por produto em todo o cardápio...</code> e botão <code>EDITAR</code> em cada card de produto.</li>
+  <li><strong>Painel da venda (direita):</strong> campo <code>Digite para buscar um cliente:</code> (com ícones de adicionar cliente, agenda e lixeira), botão azul circular <strong>+</strong> no topo direito (abre <code>N° Pessoas</code>, <code>Adicional</code> e <code>Desconto</code>), campo <code>Obs:</code>, expansor <code>Mais informações:</code> (<em>Cliente, Telefone, SubTotal, Adicional, Desconto</em>) e botão <code>PAGAMENTO</code>.</li>
+  <li><strong>Tela Pagamento:</strong>
+    <ul>
+      <li><strong>Atalhos de pagamento (<code>Pagar em:</code>):</strong> <code>F1 - DINHEIRO</code>, <code>F2 - CARTÃO DE DÉBITO</code>, <code>F3 - CARTÃO DE CRÉDITO</code> e <code>F4 - PIX</code>.</li>
+      <li><strong>Coluna <code>Pagamentos:</code></strong> exibe cada forma lançada com links <code>EDITAR</code> e <code>REMOVER</code> (permite combinar mais de uma forma de pagamento).</li>
+      <li><strong>Quadro <code>Totais:</code></strong> exibe <code>Qtd Pessoas</code> (com <code>EDITAR</code>), <code>Valor p/ pessoa</code>, <code>Desconto</code> (<code>EDITAR</code>), <code>Adicional</code> (<code>EDITAR</code>), <code>Taxa de entrega</code> (<code>EDITAR</code>), <code>Total</code>, <code>Valor Pago</code>, <code>Falta Pagar</code> e <code>Troco</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Retorno após lançar o pedido:</strong> em <strong>Configurações do POS</strong> (<code>/config</code>), a opção <code>Após inserir pedido (Delivery, Balcão ou Venda direta) voltar para tela de listagem de pedidos</code> controla se o sistema volta automaticamente para <code>/orders</code> após confirmar.</li>
+</ul>
+
+<h3>Casos especiais e solução de problemas</h3>
+<ul>
+  <li><strong>Tooltip do 3º ícone (Balcão) exibindo "Novo Pedido Delivery":</strong> ao passar o mouse sobre o 3º ícone da barra superior, a dica pode exibir o texto <em>"Novo Pedido Delivery"</em>, mas o clique abre corretamente o painel de <strong>Balcão</strong> (com o botão <code>VOLTAR</code>). Para lançar Delivery, use o <strong>4º ícone (moto)</strong>.</li>
+  <li><strong>Venda Direta não apareceu no Kanban:</strong> comportamento esperado. A Venda Direta é feita para itens de entrega imediata (ex.: uma bebida no balcão) e não passa pela produção.</li>
+  <li><strong>Dividir o pagamento entre pessoas ou formas diferentes:</strong> use <code>EDITAR</code> ao lado de <code>Qtd Pessoas</code> para ver o <code>Valor p/ pessoa</code>, e lance quantas formas forem necessárias em <code>Pagar em:</code> acompanhando <code>Falta Pagar</code> e <code>Troco</code>.</li>
+</ul>
+
+<h3>Perguntas frequentes (FAQ)</h3>
+<p><strong>1. Quando devo usar Balcão e quando devo usar Venda Direta?</strong><br/>
+Use <strong>Balcão</strong> quando o pedido precisa ir para a cozinha/produção e ser chamado por senha no Kanban (ex.: lanche ou pizza para retirar). Use <strong>Venda Direta</strong> para vendas imediatas de prateleira ou balcão (ex.: refrigerante, água, doce) que não precisam passar pela produção.</p>
+
+<p><strong>2. Quais são os atalhos de pagamento na tela Pagamento?</strong><br/>
+<code>F1 - DINHEIRO</code>, <code>F2 - CARTÃO DE DÉBITO</code>, <code>F3 - CARTÃO DE CRÉDITO</code> e <code>F4 - PIX</code>.</p>
+
+<p><strong>3. Salvei um pedido de Balcão e não sei onde ele foi parar — onde acompanho?</strong><br/>
+Ele foi para a tela de <strong>Pedidos</strong> (Kanban, <code>/orders</code>), na coluna <strong>PRODUÇÃO</strong>, com número de senha. Quando estiver pronto, clique em <strong>DESPACHAR</strong> e, quando o cliente retirar, clique em <strong>FINALIZAR</strong>.</p>
+
+<p><strong>4. Qual botão encerra cada fluxo?</strong><br/>
+No <strong>Balcão</strong>, o botão é <strong>SALVAR</strong>. Na <strong>Venda Direta</strong>, o botão é <strong>CONCLUIR PEDIDO</strong>.</p>
+
+<h3>Veja também</h3>
+<ul>
+  <li><a href="https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/">Como lançar e gerenciar pedidos de Delivery no Facity POS</a></li>
+  <li><a href="https://manual.facity.com.br/como-configurar-formas-de-pagamento/">Como configurar formas de pagamento?</a></li>
+  <li><a href="https://manual.facity.com.br/como-configurar-senhas-de-retirada/">Como configurar senhas de retirada</a></li>
+</ul>
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+  ` }} />
+</>

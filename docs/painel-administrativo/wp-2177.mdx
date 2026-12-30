@@ -1,0 +1,411 @@
+---
+title: "Como cadastrar um produto simples com foto e opcionais na Facity (exemplo: Coca-Cola Lata)"
+description: "CAMADA 1 — PASSO A PASSO BÁSICO Neste tutorial, vamos fazer um cadastro completo do zero na prática: vamos colocar uma Coca-Cola Lata 350 ml (R$ 6,50) no car..."
+slug: wp-2177
+sidebar_label: "Como cadastrar um produto simples com foto e opcionais na Facity (exemplo: Coca-Cola Lata)"
+sidebar_position: 2177
+keywords:
+  - painel-administrativo
+  - facity
+  - cadastros
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-cadastrar-produto-simples-foto-opcionais-facity/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/painel-administrativo">{"Painel administrativo"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    
+<h2 class="wp-block-heading" id="passo-a-passo">Camada 1 — Passo a passo básico</h2>
+
+
+
+<p>Neste tutorial, vamos fazer um <strong>cadastro completo do zero na prática</strong>: vamos colocar uma <strong>Coca-Cola Lata 350 ml</strong> (R$ 6,50) no cardápio da sua loja, adicionar a <strong>foto</strong> dela e criar a pergunta para o cliente escolher <strong>Limão</strong>, <strong>Gelo</strong> ou <strong>Limão e gelo</strong>.</p>
+
+
+
+<p>Esse mesmo passo a passo serve para qualquer <strong>produto simples</strong> da sua loja: refrigerantes, sucos, águas, cervejas, porções, sobremesas ou qualquer item que tenha um preço fixo.</p>
+
+
+
+<p><strong>O que vamos fazer juntos (7 passos):</strong></p>
+
+
+
+<ol class="wp-block-list">
+<li>Conferir se a seção <strong>Bebidas</strong> já existe ou criá-la, se necessário.</li>
+<li>Cadastrar a <strong>Coca-Cola Lata 350 ml</strong> com nome, descrição, seção e preço.</li>
+<li>Adicionar a <strong>foto</strong> e <strong>salvar</strong> o produto.</li>
+<li>Criar o grupo de opcionais <strong>"Deseja gelo ou limão?"</strong>.</li>
+<li>Adicionar as opções <strong>Limão</strong>, <strong>Gelo</strong> e <strong>Limão e gelo</strong>.</li>
+<li>Conferir os opcionais cadastrados e retornar aos grupos.</li>
+<li>Ver o produto pronto no <strong>Link de Delivery</strong>, no <strong>Facity POS</strong> e no <strong>App Garçom</strong>.</li>
+</ol>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Passo 1 — Conferir se a seção "Bebidas" já existe</h2>
+
+
+
+<p>As seções organizam o cardápio em grupos, como Bebidas, Lanches e Sobremesas. Antes de cadastrar a Coca-Cola, confira se a seção <strong>Bebidas</strong> já existe para não criar duas seções iguais.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Entre no Painel Administrativo da sua loja e clique em <strong>CARDÁPIO</strong>, no menu escuro da esquerda.</li>
+<li>No menu que abrir, clique em <strong>Seções | Categorias</strong>.</li>
+<li>Clique no campo de busca <strong>Filtrar Nome</strong>, logo abaixo de <strong>NOME</strong>, e digite <strong>Bebidas</strong>.</li>
+<li>Confira o resultado. Na animação, <strong>Bebidas</strong> aparece com o status <strong>Ativo</strong>. Se isso acontecer na sua loja, siga para o Passo 2.</li>
+</ol>
+
+
+
+<p><strong>Se a seção não existir:</strong> clique no botão <strong>Novo</strong>, que nesta tela aparece no alto com o nome <strong>NOVA SEÇÃO</strong>. Digite <strong>Bebidas</strong> em <strong>Nome</strong>, deixe <strong>Status</strong> em <strong>Ativo</strong>, escolha a <strong>Impressora</strong> e clique em <strong>OK</strong>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_01_secao_bebidas.webp" alt="Animação no Painel da Facity abrindo Cardápio &gt; Seções e buscando a seção Bebidas, que já aparece como Ativo" width="1280" height="714"/><figcaption class="wp-element-caption">Confira na busca se a seção Bebidas já existe e está ativa; se não existir, use o botão Novo desta tela, chamado NOVA SEÇÃO, para criá-la.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Passo 2 — Cadastrar a Coca-Cola Lata 350 ml</h2>
+
+
+
+<p>Agora que a seção <strong>Bebidas</strong> está pronta, vamos cadastrar o produto:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Com o menu <strong>CARDÁPIO</strong> aberto à esquerda, clique em <strong>Produtos</strong>. Se o menu estiver fechado, clique primeiro em <strong>CARDÁPIO</strong>.</li>
+<li>Clique no botão <strong>NOVO PRODUTO</strong>, no alto da tela.</li>
+<li>Na janela <strong>Produto</strong>, preencha os campos nesta ordem:<ul><li><strong>Nome*:</strong> clique no campo e digite <code>Coca-Cola Lata 350 ml</code>.</li><li><strong>Descrição:</strong> clique no campo e digite <code>Refrigerante Coca-Cola bem gelada em lata de 350 ml.</code> Esse texto explica ao cliente o que ele está comprando.</li><li><strong>Seção*:</strong> clique no campo para abrir a lista e escolha <strong>Bebidas</strong>. Confira essa escolha, pois o campo pode vir preenchido com outra seção.</li><li><strong>Preço*:</strong> clique no campo e digite somente <strong><code>650</code></strong>, sem vírgula. O sistema coloca a vírgula automaticamente e exibe <strong><code>6,50</code></strong>.</li></ul></li>
+<li>Confira os demais campos. Para esta bebida, mantenha <strong>Unidade*</strong> como <strong>Unidade</strong>, <strong>Tipo*</strong> como <strong>Simples</strong> e <strong>Status*</strong> como <strong>Ativo</strong>.</li>
+<li>Clique no botão azul <strong>OK</strong> para salvar o cadastro inicial. A mensagem <em>"Bom Trabalho! Concluído"</em> confirma que o produto foi criado.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_02_novo_produto_digitando.webp" alt="Animação cadastrando Coca-Cola Lata 350 ml: digitação do nome e da descrição, seleção da seção Bebidas, preço 650 exibido como 6,50 e clique em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Digite o nome e a descrição, selecione a seção Bebidas, digite 650 no preço (6,50) e clique em OK para salvar o cadastro inicial.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Passo 3 — Colocar a foto e salvar o produto</h2>
+
+
+
+<p>Antes de começar, deixe salva no seu computador a foto do produto que você quer usar. Neste exemplo, vamos usar uma foto da <strong>Coca-Cola Lata 350 ml</strong>. A foto é colocada depois do primeiro cadastro, na tela de edição do produto.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Se a mensagem de confirmação do passo anterior ainda estiver aberta, clique em <strong>OK</strong> para fechá-la.</li>
+<li>Em <strong>CARDÁPIO &gt; Produtos</strong>, clique no campo <strong>Filtrar Nome</strong>, abaixo de <strong>NOME</strong>, e digite <strong>Coca-Cola</strong>.</li>
+<li>Localize a linha <strong>Coca-Cola Lata 350 ml</strong> e clique no <strong>lápis verde (Editar)</strong>, na coluna <strong>AÇÕES</strong>, à direita. A tela de edição do produto vai abrir na aba <strong>PRODUTO</strong>.</li>
+<li>No alto à direita, abaixo de <strong>Imagem do Produto</strong>, clique em <strong>SELECIONAR</strong>.</li>
+<li>Na janela que abrir, clique em <strong>SELECIONAR IMAGEM</strong>, procure no seu computador a pasta onde salvou a foto da Coca-Cola e escolha a foto real do produto.</li>
+<li>Confira se a foto apareceu e se a lata inteira está dentro da área de recorte. Se estiver boa, clique em <strong>CONCLUIR</strong>.</li>
+<li>De volta à aba <strong>PRODUTO</strong>, veja se a foto da Coca-Cola aparece no quadro <strong>Imagem do Produto</strong>. Se escolheu a foto errada, clique em <strong>SELECIONAR</strong> novamente para escolher outra.</li>
+<li>Role a tela para baixo e confira os canais de venda. Para vender em todos eles, deixe marcados como <strong>Ativo</strong>:<ul><li><strong>Disponível na Retirada (Link de Pedidos)</strong>: para o cliente pedir pelo link e buscar na loja.</li><li><strong>Disponível na Mesa (Link de Pedidos)</strong>: para pedidos feitos na mesa.</li><li><strong>Permitir na venda direta</strong>: para vendas diretas no balcão.</li><li><strong>Disponível no Delivery (Link de Pedidos)</strong>: para o cliente pedir pelo link e receber em casa.</li></ul></li>
+<li>Clique em <strong>SALVAR</strong>, na parte de baixo da página. Esse clique é necessário para guardar a foto e as outras alterações.</li>
+<li>Aguarde a mensagem <em>"Bom Trabalho! Concluído"</em>, que confirma que o produto foi salvo, e clique em <strong>OK</strong> para fechá-la.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_03_foto_e_salvar.webp" alt="Animação buscando Coca-Cola em Produtos, abrindo o produto pelo lápis verde, colocando a foto real em Selecionar imagem e clicando em CONCLUIR e SALVAR" width="1280" height="714"/><figcaption class="wp-element-caption">Busque Coca-Cola, clique no lápis verde (Editar), use Selecionar imagem para escolher a foto real e clique em CONCLUIR e depois em SALVAR.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Passo 4 — Criar o grupo "Deseja gelo ou limão?"</h2>
+
+
+
+<p>Agora vamos criar a pergunta que o cliente verá ao escolher a Coca-Cola. No sistema, essa pergunta é um <strong>grupo de opcionais</strong>.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Ainda dentro da edição da <strong>Coca-Cola Lata 350 ml</strong>, clique na aba <strong>GRUPOS DE OPC</strong>, no topo da tela.</li>
+<li>Clique no botão <strong>NOVO</strong>.</li>
+<li>Preencha a janela <strong>Novo Grupo</strong> assim:<ul><li><strong>Nome*:</strong> digite <code>Deseja gelo ou limão?</code>.</li><li><strong>Quantidade Mínima:</strong> deixe <strong><code>0</code></strong>. Assim, a escolha é opcional, e o cliente pode pedir a bebida sem marcar nada.</li><li><strong>Quantidade Máxima:</strong> digite <strong><code>1</code></strong>. Assim, o cliente pode escolher apenas uma opção do grupo.</li><li><strong>Disponível no Delivery (Link de Pedidos):</strong> mantenha <strong>Ativo</strong>.</li><li><strong>Status:</strong> mantenha <strong>Ativo</strong>.</li></ul></li>
+<li>Clique no botão azul <strong>OK</strong>. Se aparecer uma mensagem de confirmação, clique em <strong>OK</strong> para fechá-la.</li>
+<li>Confira se o grupo <strong>Deseja gelo ou limão?</strong> aparece na lista como <strong>Ativo</strong>.</li>
+</ol>
+
+
+
+<p>Na animação, também aparece o grupo <strong>Opcionais da bebida</strong>, com status <strong>Inativo</strong>. Por estar inativo neste produto, ele não aparece para o cliente. O grupo usado neste tutorial é o <strong>Deseja gelo ou limão?</strong>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_04_novo_grupo_digitando.webp" alt="Animação abrindo a aba GRUPOS DE OPC e criando o grupo opcional Deseja gelo ou limão? com mínimo 0 e máximo 1" width="1280" height="714"/><figcaption class="wp-element-caption">Na aba GRUPOS DE OPC, clique em NOVO e crie o grupo Deseja gelo ou limão? com mínimo 0 e máximo 1, deixando a escolha opcional.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Passo 5 — Buscar e adicionar Limão, Gelo e Limão e gelo</h2>
+
+
+
+<p>Com a pergunta <strong>"Deseja gelo ou limão?"</strong> criada, vamos colocar as respostas dentro dela:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Na linha do grupo <strong>Deseja gelo ou limão?</strong>, clique no botão azul <strong>OPÇÕES</strong>, na coluna da direita.</li>
+<li>Clique em <strong>BUSCAR OPCIONAL</strong> para usar opções que já estão cadastradas no sistema.</li>
+<li>Na janela de busca, clique no campo <strong>Filtrar Nome</strong> e digite <strong>Limão</strong>. Na linha <strong>Limão</strong>, com preço <strong>R$ 0,00</strong>, clique em <strong>ADICIONAR</strong>.</li>
+<li>Apague o texto da busca e digite <strong>Gelo</strong>. Na linha <strong>Gelo</strong>, com preço <strong>R$ 0,00</strong>, clique em <strong>ADICIONAR</strong>.</li>
+<li>Apague novamente o texto da busca e digite <strong>Limão e gelo</strong>. Confira o preço de <strong>R$ 0,00</strong> e clique em <strong>ADICIONAR</strong>.</li>
+<li>Depois de adicionar as três opções, clique em <strong>OK</strong>, na parte de baixo da janela de busca, para fechá-la.</li>
+</ol>
+
+
+
+<p><em>Dica: cada clique em <strong>ADICIONAR</strong> já liga a opção ao grupo e a remove da janela de busca. Por isso, é normal que ela deixe de aparecer nessa lista. Se a opção que você procura ainda não existir, feche a busca e use <strong>NOVO OPCIONAL</strong> para cadastrá-la.</em></p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_05_buscar_opcionais_digitando.webp" alt="Animação clicando em OPÇÕES, buscando e adicionando Limão, Gelo e Limão e gelo, todos por R$ 0,00, e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em OPÇÕES, busque e adicione Limão, Gelo e Limão e gelo (R$ 0,00) e clique em OK para fechar a janela de busca.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Passo 6 — Conferir os opcionais e retornar para grupos</h2>
+
+
+
+<ol class="wp-block-list">
+<li>Na tela de opções do grupo, confira se aparecem os três opcionais: <strong>Limão</strong>, <strong>Limão e gelo</strong> e <strong>Gelo</strong>.</li>
+<li>Confira se todos estão com preço <strong>0</strong>, ou seja, sem custo extra, com <strong>Quantidade Mínima</strong> <strong>0</strong>, <strong>Quantidade Máxima</strong> <strong>1</strong> e status <strong>Ativo</strong>.</li>
+<li>Clique em <strong>RETORNAR PARA GRUPOS</strong>, no alto à esquerda da área de opções.</li>
+<li>De volta à lista de grupos, confira se <strong>Deseja gelo ou limão?</strong> continua <strong>Ativo</strong>, com mínimo <strong>0</strong> e máximo <strong>1</strong>.</li>
+</ol>
+
+
+
+<p>Sua <strong>Coca-Cola Lata 350 ml</strong> já está cadastrada com foto, preço e opcionais. Agora vamos conferir como ela aparece em cada canal de venda.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_06_opcionais_prontos.webp" alt="Animação conferindo os três opcionais prontos, Limão, Limão e gelo e Gelo, e clicando em RETORNAR PARA GRUPOS" width="1280" height="714"/><figcaption class="wp-element-caption">Confira os 3 opcionais prontos e clique em RETORNAR PARA GRUPOS para voltar à lista de grupos do produto.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Passo 7 — Ver o resultado no Delivery, no Facity POS e no App Garçom</h2>
+
+
+
+<p>Você não precisa cadastrar a Coca-Cola novamente em cada aplicativo. O mesmo cadastro é usado no Link de Delivery, no Facity POS e no App Garçom. Para apenas conferir, não é preciso finalizar nenhum pedido.</p>
+
+
+
+<h3 class="wp-block-heading">7.1 — No Link de Delivery</h3>
+
+
+
+<p>O Link de Delivery é o cardápio que seus clientes abrem no celular ou no computador para fazer pedidos.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Abra o Link de Delivery da sua loja e, se aparecer a escolha do tipo de pedido, clique em <strong>DELIVERY</strong>.</li>
+<li>Abra a seção <strong>BEBIDAS</strong>. A animação já começa nessa seção.</li>
+<li>Desça a lista até encontrar <strong>Coca-Cola Lata 350 ml</strong>. Confira a <strong>foto</strong>, a descrição e o preço de <strong>R$ 6,50</strong>.</li>
+<li>Clique no produto para abrir os detalhes. Confira novamente a foto, o nome, a descrição e o preço.</li>
+<li>Na pergunta <strong>Deseja gelo ou limão?</strong>, que aparece como <strong>Opcional</strong>, veja as opções <strong>Gelo</strong>, <strong>Limão</strong> e <strong>Limão e gelo</strong>.</li>
+<li>Marque uma opção para conferir o valor. Na animação, foi marcado <strong>Limão e gelo</strong>, e o total continuou <strong>R$ 6,50</strong>.</li>
+<li>Em um pedido real, o cliente clica em <strong>ADICIONAR</strong>. Se estiver apenas conferindo, use a seta de voltar no canto superior esquerdo.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_07_resultado_delivery.webp" alt="Link de Delivery mostrando Coca-Cola Lata 350 ml com foto, preço de R$ 6,50 e seleção de Limão e gelo entre os opcionais" width="1280" height="714"/><figcaption class="wp-element-caption">No Link de Delivery, a Coca-Cola aparece com foto e preço de R$ 6,50; no exemplo, o cliente marca Limão e gelo sem acréscimo no total.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">7.2 — No Facity POS (Balcão)</h3>
+
+
+
+<p>O Facity POS é o sistema usado no caixa para registrar os pedidos.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Abra o Facity POS e, se ainda não estiver no <strong>Balcão</strong>, clique no ícone de Balcão na barra azul do alto da tela. A animação já começa no Balcão.</li>
+<li>Na fileira de seções, acima dos produtos, clique em <strong>BEBIDAS</strong>.</li>
+<li>Encontre o quadro <strong>Coca-Cola Lata 350 ml</strong>, confira a foto e o preço de <strong>R$ 6,50</strong> e clique no nome do produto.</li>
+<li>Na janela de detalhes, localize <strong>Deseja gelo ou limão?</strong> e confira <strong>Gelo</strong>, <strong>Limão</strong> e <strong>Limão e gelo</strong>, cada um por <strong>R$ 0,00</strong>.</li>
+<li>Marque uma opção. Na animação, foi marcado <strong>Limão e gelo</strong>, e o total continuou <strong>R$ 6,50</strong>.</li>
+<li>Para lançar o produto em um pedido, clique em <strong>ADICIONAR</strong>. Se você só queria conferir o cadastro, clique no <strong>X</strong> no canto superior esquerdo.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_08_resultado_pos.webp" alt="Facity POS no Balcão abrindo BEBIDAS e a Coca-Cola Lata 350 ml e marcando o opcional Limão e gelo" width="1280" height="714"/><figcaption class="wp-element-caption">No Facity POS, no Balcão, clique em BEBIDAS, abra a Coca-Cola Lata 350 ml e marque um dos opcionais.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">7.3 — No App Garçom (Cartão 20)</h3>
+
+
+
+<p>O App Garçom é usado para lançar os pedidos dos clientes que estão nas mesas.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Abra o App Garçom, toque no cartão do cliente e depois em <strong>Adicionar Produtos</strong>. Neste exemplo, usamos o <strong>Cartão 20</strong>. A animação já começa na tela <strong>Adicionar ao cartão 20</strong>.</li>
+<li>Na fileira de seções do alto, toque em <strong>BEBIDAS</strong>.</li>
+<li>Desça a lista até encontrar <strong>Coca-Cola Lata 350 ml</strong>. Confira a foto e o preço de <strong>R$ 6,50</strong> e toque no produto.</li>
+<li>Confira os detalhes e, em <strong>Deseja gelo ou limão?</strong>, veja <strong>Gelo</strong>, <strong>Limão</strong> e <strong>Limão e gelo</strong>.</li>
+<li>Marque a opção escolhida pelo cliente. Na animação, foi marcado <strong>Limão e gelo</strong>, e o total continuou <strong>R$ 6,50</strong>.</li>
+<li>Quando o cliente pedir essa bebida, o garçom toca em <strong>ADICIONAR</strong>. Se estiver apenas conferindo o cadastro, toque na seta de voltar no canto superior esquerdo.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/coca_v3_09_resultado_garcom.webp" alt="App Garçom no Cartão 20 abrindo BEBIDAS e a Coca-Cola Lata 350 ml com foto e marcando o opcional Limão e gelo" width="1280" height="714"/><figcaption class="wp-element-caption">No App Garçom, no Cartão 20, toque em BEBIDAS, abra a Coca-Cola Lata 350 ml e marque o opcional escolhido pelo cliente.</figcaption></figure>
+
+
+
+<p>Pronto! Sua <strong>Coca-Cola Lata 350 ml</strong> está cadastrada e disponível para vender. Use este mesmo passo a passo para cadastrar outros produtos simples, trocando o nome, a descrição, a seção, o preço, a foto e os opcionais.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="referencia-avancada">Camada 2 — Referência Avançada e Base para IA de Suporte</h2>
+
+
+
+<h3 class="wp-block-heading">Regras de funcionamento</h3>
+
+
+
+<p><strong>Digitação de preço em centavos:</strong> o campo <strong>Preço*</strong> interpreta os números digitados como centavos e posiciona a vírgula automaticamente. Digite somente os números: <code>650</code> resulta em <code>6,50</code> (R$ 6,50); <code>1200</code> resulta em <code>12,00</code> (R$ 12,00); <code>50</code> resulta em <code>0,50</code> (R$ 0,50).</p>
+
+
+
+<p><strong>Salvamento do produto e da foto:</strong> o botão <strong>OK</strong> da janela inicial cria o produto. A foto é incluída depois, ao editar o produto. <strong>CONCLUIR</strong> confirma o recorte da imagem, mas é preciso clicar em <strong>SALVAR</strong> na aba <strong>PRODUTO</strong> para guardar as alterações.</p>
+
+
+
+<p><strong>Quantidade mínima e máxima dos grupos de opcionais:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Quantidade Mínima = 0:</strong> o grupo é <strong>opcional</strong>. O cliente pode adicionar o produto sem escolher nenhuma opção.</li>
+<li><strong>Quantidade Mínima = 1 ou mais:</strong> o grupo é <strong>obrigatório</strong>. O cliente precisa escolher pelo menos a quantidade informada para adicionar o produto.</li>
+<li><strong>Quantidade Máxima:</strong> define quantas escolhas o cliente pode fazer no grupo. Use <code>1</code> para uma única escolha, como neste exemplo, ou um número maior, como <code>3</code>, para permitir várias opções.</li>
+<li>A quantidade máxima deve ser igual ou maior que a mínima, e maior que zero quando o grupo tiver opções para escolher.</li>
+<li>Cada opção dentro do grupo também tem sua própria <strong>Quantidade Mínima</strong> e <strong>Quantidade Máxima</strong>. No exemplo, Limão, Gelo e Limão e gelo ficaram com mínimo 0 e máximo 1.</li>
+<li>Opções com preço <strong>R$ 0,00</strong> não alteram o total. O preço de uma opção paga é somado ao preço do produto quando o cliente a escolhe.</li>
+</ul>
+
+
+
+<p><strong>Grupos herdados da Seção:</strong> um grupo criado em <strong>Cardápio &gt; Seções</strong>, dentro da edição de uma seção, fica disponível para todos os produtos daquela seção. Um grupo criado diretamente na edição de um produto vale somente para esse produto. Evite criar no produto um grupo igual ao da seção, para não oferecer opções repetidas ao cliente.</p>
+
+
+
+<p><strong>Como inativar um grupo herdado apenas em um produto:</strong></p>
+
+
+
+<ol class="wp-block-list">
+<li>Acesse <strong>Cardápio &gt; Produtos</strong>, encontre o produto e clique no <strong>lápis verde (Editar)</strong>.</li>
+<li>Abra a aba <strong>GRUPOS DE OPC</strong> e localize o grupo que veio da seção.</li>
+<li>Na coluna <strong>AÇÕES</strong> desse grupo, clique no ícone de pausa (<code>||</code>), logo depois do botão <strong>OPÇÕES</strong>.</li>
+<li>Confira se a coluna <strong>STATUS</strong> passou para <strong>Inativo</strong>. O grupo deixa de aparecer somente nesse produto e continua disponível nos demais produtos da seção.</li>
+<li>Para voltar a oferecer o grupo nesse produto, clique no ícone de play (<code>▶</code>) da mesma linha.</li>
+</ol>
+
+
+
+<p>Faça essa alteração dentro do produto, e não dentro da seção. Neste tutorial, o grupo <strong>Opcionais da bebida</strong> está inativo na Coca-Cola Lata 350 ml; por isso, os canais de venda mostram somente <strong>Deseja gelo ou limão?</strong>.</p>
+
+
+
+<p><strong>Propagação automática nos 3 canais:</strong> o produto cadastrado no Painel Administrativo é enviado automaticamente para o <strong>Link de Delivery</strong>, o <strong>Facity POS</strong> e o <strong>App Garçom</strong>, com nome, descrição, seção, preço, foto e grupos de opcionais ativos. Não é necessário repetir o cadastro em cada canal. Para o produto aparecer, a seção e o produto devem estar <strong>Ativos</strong>, e os canais de venda desejados devem estar habilitados. No grupo, <strong>Disponível no Delivery (Link de Pedidos)</strong> também precisa estar <strong>Ativo</strong> para que o grupo apareça no link de pedidos.</p>
+
+
+
+<h3 class="wp-block-heading">Mapa de telas, abas e botões</h3>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Ação</th><th>Caminho e nomes na tela</th></tr></thead><tbody><tr><td>Conferir ou criar uma seção</td><td><strong>Cardápio &gt; Seções</strong> (no menu: <strong>CARDÁPIO &gt; Seções | Categorias</strong>, rota <code>/admin/sections</code>). Busca em <strong>Filtrar Nome</strong>. Para criar: botão <strong>Novo</strong>, exibido como <strong>NOVA SEÇÃO</strong>, preencher os campos e clicar em <strong>OK</strong>.</td></tr><tr><td>Cadastrar um produto</td><td><strong>Cardápio &gt; Produtos</strong> (rota <code>/admin/products</code>) &gt; <strong>Novo</strong> (exibido como <strong>NOVO PRODUTO</strong>) &gt; janela <strong>Produto</strong>: <strong>Nome*</strong>, <strong>Descrição</strong>, <strong>Seção*</strong>, <strong>Preço*</strong>, <strong>Unidade*</strong>, <strong>Tipo*</strong> e <strong>Status*</strong> &gt; <strong>OK</strong>.</td></tr><tr><td>Abrir um produto existente</td><td><strong>Cardápio &gt; Produtos</strong> &gt; <strong>Filtrar Nome</strong> &gt; lápis verde <strong>Editar</strong>, na coluna <strong>AÇÕES</strong> (rota <code>/admin/products/edit/{id}</code>).</td></tr><tr><td>Adicionar ou trocar a foto</td><td>Edição do produto &gt; aba <strong>PRODUTO</strong> &gt; <strong>Imagem do Produto</strong> &gt; <strong>SELECIONAR</strong> &gt; <strong>Selecionar imagem</strong> &gt; escolher o arquivo &gt; <strong>CONCLUIR</strong> &gt; <strong>SALVAR</strong>, no final da aba.</td></tr><tr><td>Criar um grupo de opcionais</td><td>Edição do produto &gt; aba <strong>GRUPOS DE OPC</strong> &gt; <strong>NOVO</strong> &gt; janela <strong>Novo Grupo</strong>: <strong>Nome*</strong>, <strong>Quantidade Mínima</strong>, <strong>Quantidade Máxima</strong>, <strong>Disponível no Delivery (Link de Pedidos)</strong>, <strong>Ordenar Por</strong> e <strong>Status</strong> &gt; <strong>OK</strong>.</td></tr><tr><td>Adicionar opções ao grupo</td><td>Aba <strong>GRUPOS DE OPC</strong> &gt; botão azul <strong>OPÇÕES</strong> na linha do grupo &gt; <strong>BUSCAR OPCIONAL</strong> &gt; <strong>Filtrar Nome</strong> &gt; <strong>ADICIONAR</strong> &gt; <strong>OK</strong>. Para criar uma opção nova: <strong>NOVO OPCIONAL</strong>.</td></tr><tr><td>Voltar à lista de grupos</td><td>Dentro de <strong>OPÇÕES</strong>, clique em <strong>RETORNAR PARA GRUPOS</strong>.</td></tr><tr><td>Criar um grupo para toda a seção</td><td><strong>Cardápio &gt; Seções</strong> &gt; lápis verde <strong>Editar</strong> da seção &gt; aba <strong>GRUPOS DE OPC</strong> &gt; <strong>NOVO</strong>.</td></tr><tr><td>Gerenciar o cadastro geral de opcionais</td><td><strong>Cardápio &gt; Opcionais</strong> (rota <code>/admin/optionals</code>) &gt; <strong>NOVO OPCIONAL</strong>.</td></tr><tr><td>Conferir no Link de Delivery</td><td>Link de Delivery da loja &gt; <strong>BEBIDAS</strong> &gt; produto &gt; escolher opcional &gt; <strong>ADICIONAR</strong>.</td></tr><tr><td>Conferir no Facity POS</td><td>Facity POS &gt; <strong>Balcão</strong> &gt; <strong>BEBIDAS</strong> &gt; produto &gt; escolher opcional &gt; <strong>ADICIONAR</strong>. O ícone da moto, na barra superior, abre o Delivery.</td></tr><tr><td>Conferir no App Garçom</td><td>App Garçom &gt; <strong>Cartões</strong> &gt; cartão do cliente (no exemplo, <strong>Cartão 20</strong>) &gt; <strong>Adicionar Produtos</strong> &gt; <strong>BEBIDAS</strong> &gt; produto &gt; escolher opcional &gt; <strong>ADICIONAR</strong>.</td></tr></tbody></table></figure>
+
+
+
+<h3 class="wp-block-heading">Perguntas Frequentes (FAQ)</h3>
+
+
+
+<p><strong>1. Digitei 6,50 no campo Preço e o valor ficou errado. Por quê?</strong><br/>O campo <strong>Preço*</strong> da Facity lê os números em centavos. Apague o valor e digite apenas <code>650</code> para R$ 6,50. Para R$ 12,00, digite <code>1200</code>. Antes de salvar, confira o valor exibido no campo.</p>
+
+
+
+<p><strong>2. Esqueci de preencher a Quantidade Máxima do grupo. Como corrigir?</strong><br/>Em <strong>Cardápio &gt; Produtos</strong>, clique no lápis verde do produto e abra <strong>GRUPOS DE OPC</strong>. Clique no lápis verde do grupo, preencha <strong>Quantidade Máxima</strong> e clique em <strong>OK</strong>. Use <code>1</code> para permitir uma única escolha ou um número maior, como <code>3</code>, para permitir várias opções. Não deixe esse campo vazio ou em zero: defina sempre o limite que deseja oferecer ao cliente.</p>
+
+
+
+<p><strong>3. Posso cobrar por um opcional, por exemplo, Limão espremido por R$ 4,00?</strong><br/>Sim. Informe o preço ao criar a opção em <strong>NOVO OPCIONAL</strong> ou edite uma opção existente pelo lápis verde. O valor será somado automaticamente ao preço do produto quando o cliente escolher essa opção.</p>
+
+
+
+<p><strong>4. A Coca-Cola acabou hoje. Preciso excluir o produto?</strong><br/>Não. Na lista de <strong>Cardápio &gt; Produtos</strong>, clique no ícone de pausa (<code>||</code>), o primeiro botão da coluna <strong>AÇÕES</strong>, para pausar temporariamente a venda. Quando chegar reposição, clique no ícone de play (<code>▶</code>). A foto e os opcionais continuam cadastrados.</p>
+
+
+
+<p><strong>5. Cadastrei o produto agora, mas ele ainda não apareceu no Facity POS. O que fazer?</strong><br/>Confira se a seção e o produto estão <strong>Ativos</strong> e se o canal de venda está habilitado. Depois, no Facity POS, abra o menu lateral direito (<code>☰</code>) e clique em <strong>Sincronizar</strong>. No App Garçom, a opção <strong>Sincronizar</strong> também fica no menu (<code>☰</code>). No Link de Delivery, recarregue a página.</p>
+
+
+
+<p><strong>6. Posso usar este passo a passo para cadastrar pizzas, hambúrgueres ou açaí?</strong><br/>Este tutorial mostra o cadastro de um <strong>produto simples</strong>, com preço fixo e opcionais. Um hambúrguer ou um açaí com preço único pode ser cadastrado da mesma forma, adaptando os grupos de opcionais. Já uma pizza com diferentes tamanhos e sabores precisa ser cadastrada com <strong>Tipo*</strong> igual a <strong>Composto</strong>, configurando os tamanhos, os sabores e os preços nas abas próprias do produto.</p>
+
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+  ` }} />
+</>

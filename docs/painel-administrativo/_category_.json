@@ -1,0 +1,10 @@
+{
+  "label": "Painel administrativo",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "title": "Painel administrativo",
+    "description": "Tutoriais e guias de Painel administrativo",
+    "slug": "/category/painel-administrativo"
+  }
+}

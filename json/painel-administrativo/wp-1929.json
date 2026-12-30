@@ -1,0 +1,17 @@
+{
+  "id": 1929,
+  "title": "Como Criar e Configurar a Chave do Google Maps no Facity Controle?",
+  "slug": "como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle",
+  "system": "painel-administrativo",
+  "systemLabel": "Painel administrativo",
+  "wpUrl": "https://manual.facity.com.br/como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle/",
+  "docUrl": "/docs/painel-administrativo/wp-1929",
+  "categories": [
+    "Configurações"
+  ],
+  "tags": [],
+  "datePublished": "2026-01-06T16:09:29",
+  "dateModified": "2026-01-06T16:10:12",
+  "content": "Precisa ativar os mapas no seu sistema? Siga este guia rápido para gerar sua chave de API e configurá-la em poucos minutos. PARTE 1: GERAR A CHAVE 1. Acesse: Google Maps Platform [https://mapsplatform.google.com] e clique em Criar Conta. 2. Acesso rápido: Se o Google já reconhecer seu e-mail, clique em Pular por enquanto e depois em Continuar. (Caso não reconheça faça login na sua conta) 3. Clique em Continuar; 4. Termos: Marque a caixa de termos de uso e clique em Concordar e Continuar. 5. Cartão de Crédito: O Google pede um método de pagamento para validar a conta (mas oferece um crédito gratuito todo mês). Clique no “+”, insira os dados do cartão e clique em Iniciar. 6. Copie o código: Quando a chave (um código de letras e números) aparecer, copie e guarde ela. Se não aparecer de imediato, clique no menu Chaves e Credenciais para visualizá-la. 2. COLOCANDO A CHAVE NO SISTEMA FACITY CONTROLE Agora, você precisa “avisar” ao seu sistema qual é a sua chave. 1. Login: Acesse o seu painel do Facity Controle. 2. Configurações: No menu lateral, clique em Configurações 3. No final da página que abrir, clique novamente no botão Configurações. 4. Busca: No campo de pesquisa, digite a palavra Maps. 5. Editar: Você verá duas opções de API 6. Clique no ícone verde (lápis/editar) em cada uma delas. 7. Colar e Salvar: Apague o que estiver no campo, cole a sua nova chave e clique em Salvar. Pronto! O seu Google Maps já deve estar funcionando.",
+  "description": "Precisa ativar os mapas no seu sistema? Siga este guia rápido para gerar sua chave de API e configurá-la em poucos minutos.\n\n\n\n\n\nPARTE 1: GERAR A CHAVE\n\n 1. Acesse: Google Maps Platform [https://mapsplatform.google.com]\n    e clique em Criar Conta.\n\n2. Acesso rápido: Se o Google já reconhecer seu e-"
+}

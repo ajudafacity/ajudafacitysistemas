@@ -1,0 +1,17 @@
+{
+  "id": 2073,
+  "title": "Como pausar e ativar uma borda?",
+  "slug": "como-pausar-e-ativar-uma-borda",
+  "system": "painel-administrativo",
+  "systemLabel": "Painel administrativo",
+  "wpUrl": "https://manual.facity.com.br/como-pausar-e-ativar-uma-borda/",
+  "docUrl": "/docs/painel-administrativo/wp-2073",
+  "categories": [
+    "Cadastros"
+  ],
+  "tags": [],
+  "datePublished": "2026-10-26T23:00:33",
+  "dateModified": "2026-10-26T23:00:33",
+  "content": "PASSO 1: ACESSE O SISTEMA Abra o Facity Controle no seu computador e faça login informando o nome da empresa, usuário e senha. > ⚠️ Atenção: Digite todos os dados em letras minúsculas. PASSO 2: ACESSE OS PRODUTOS No menu principal, clique em Cardápio > Produtos e selecione Pizzas. PASSO 3: EDITE O PRODUTO Localize a pizzas e clique no botão verde de edição. PASSO 4: LOCALIZE O GRUPO DE BORDAS Acesse a aba Grupos de Opc e localize o Grupo PASSO 5: ABRA AS OPÇÕES DE BORDA Clique no botão Opções para visualizar a lista completa com todas as bordas cadastradas. PASSO 6: ALTERAR O STATUS (PAUSAR OU ATIVAR) Localize a borda que deseja modificar e escolha a ação: * ⏸️ Para pausar (inativar): Clique no botão com o ícone de Pause. * ▶️ Para ativar: Clique no botão com o ícone de Play. Pausar ou ativar bordas no Facity Controle é um processo simples feito dentro da aba de produtos em Cardápio. Ao localizar o grupo de Bordas nas opções do produto, basta utilizar os botões de Pause para inativar ou Play para ativar o item desejado de forma imediata.",
+  "description": "PASSO 1: ACESSE O SISTEMA\n\nAbra o Facity Controle no seu computador e faça login informando o nome da empresa, usuário e senha.\n\n> ⚠️ Atenção: Digite todos os dados em letras minúsculas.\n\n\nPASSO 2: ACESSE OS PRODUTOS\n\nNo menu principal, clique em Cardápio > Produtos e selecione Pizzas.\n\n\nPASSO 3: ED"
+}

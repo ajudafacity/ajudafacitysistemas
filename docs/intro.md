@@ -1,32 +1,35 @@
 ---
 title: Bem-vindo ao Manual Facity Sistemas
 slug: /intro
+sidebar_position: 0
 ---
 
-# Bem-vindo ao Manual Facity Sistemas!
+# Bem-vindo ao Manual Facity Sistemas
 
-Este manual foi desenvolvido para ajudar você a navegar pelas funcionalidades do **Facity Sistemas**. Aqui você encontrará tutoriais, dicas e guias detalhados para usar o sistema da melhor maneira possível.
+Este é um **espelho automático** do [Manual Facity](https://manual.facity.com.br), mantido como base de conhecimento para suporte. O conteúdo é sincronizado diariamente com o WordPress.
 
-## O que você encontrará aqui?
+:::tip Manual oficial
+Para a versão completa e atualizada, acesse o **[Manual oficial no WordPress](https://manual.facity.com.br)**.
+:::
 
-- **Guias de Configuração**: Saiba como configurar seu sistema rapidamente.
-- **Tutoriais**: Passo a passo para executar tarefas específicas.
-- **FAQs**: Respostas às perguntas mais comuns.
-- **Recursos Avançados**: Explore funcionalidades avançadas do sistema.
+## Navegue por sistema
 
-## Comece por aqui
+Escolha o sistema que você está usando:
 
-Se você é novo no **Facity Sistemas**, recomendamos começar pelos seguintes guias:
+- **[Primeiros passos](/docs/category/primeiros-passos)** — Configure sua loja e faça a primeira venda
+- **[Painel administrativo](/docs/category/painel-administrativo)** — Cardápio, configurações, equipe e relatórios
+- **[Facity POS](/docs/category/facity-pos)** — Caixa, vendas, mesas e delivery no ponto de venda
+- **[App Garçom](/docs/category/app-garcom)** — Instale e use o aplicativo dos garçons
+- **[Link de Delivery](/docs/category/link-de-delivery)** — Cardápio digital e pedidos online
 
-- [Como configurar o sistema](/docs/cadastros/como-aceitar-pedido-do-aplicativo-)
-- [Guia completo de funcionalidades](/docs/cadastros/como-adicionar-bordas-em-um-produto-tipo-pizza-)
+## Precisa de ajuda?
 
-## Dúvidas?
+Se não encontrar o que precisa aqui, entre em contato:
 
-Caso tenha dúvidas ou precise de mais informações, entre em contato conosco:
-
-- **Suporte Técnico**: [contato@facity.com.br](mailto:contato@facity.com.br)
+- **WhatsApp Suporte**: [Clique para conversar](https://wa.me/5541996076903?text=Olá%20eu%20preciso%20de%20suporte%20técnico%20pois%20estou%20com%20o%20seguinte%20problema%3A%20)
+- **E-mail**: [contato@facity.com.br](mailto:contato@facity.com.br)
 - **Telefone**: (41) 99607-6903
-- **WhatsApp**: [Clique aqui para enviar uma mensagem](https://wa.me/5541996076903)
 
-Explore à vontade e aproveite tudo o que o **Facity Sistemas** tem a oferecer!
+---
+
+<small>Este espelho é atualizado automaticamente. Última versão do manual disponível em [manual.facity.com.br](https://manual.facity.com.br).</small>

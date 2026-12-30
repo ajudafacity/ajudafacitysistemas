@@ -1,0 +1,158 @@
+---
+title: "Como controlar o Caixa no Facity POS: abertura, suprimento, sangria, listagem e fechamento"
+description: "O controle de Caixa no Facity POS reúne tudo o que o operador precisa durante o turno: Abertura de Caixa, Suprimento, Sangria, consulta e reimpressão na List..."
+slug: wp-2106
+sidebar_label: "Como controlar o Caixa no Facity POS: abertura, suprimento, sangria, listagem e fechamento"
+sidebar_position: 2106
+keywords:
+  - facity-pos
+  - facity
+  - cadastros
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-controlar-o-caixa-no-facity-pos/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/facity-pos">{"Facity POS"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    <p>O controle de <strong>Caixa no Facity POS</strong> reúne tudo o que o operador precisa durante o turno: <strong>Abertura de Caixa</strong>, <strong>Suprimento</strong>, <strong>Sangria</strong>, consulta e reimpressão na <strong>Listagem de Vendas</strong>, ajuste da <strong>Senha de Retirada</strong> e <strong>Fechamento de Caixa</strong>. Este guia está organizado em duas camadas: primeiro o passo a passo visual para o dia a dia e, na sequência, o guia detalhado com rotas, regras de permissão, casos especiais e perguntas frequentes.</p>
+
+<h2>Camada 1 — Guia rápido visual (passo a passo básico)</h2>
+
+<h3>1. Como abrir o caixa</h3>
+<ol>
+  <li>Acesse o <strong>Facity POS</strong> com o seu usuário. Quando o caixa estiver fechado, o sistema abre diretamente a tela <strong>Abertura de caixa</strong> (<code>/openingcashier</code>).</li>
+  <li>Na barra superior, confira o nome do terminal (ex.: <em>Terminal 1</em>) e o usuário logado.</li>
+  <li>Em <strong>Usuário da abertura</strong>, verifique o campo <strong>Usuário</strong> (preenchido automaticamente com o operador logado).</li>
+  <li>Em <strong>Fundo de troco</strong>, informe no campo <strong>Valor</strong> o dinheiro físico disponível na gaveta para troco (começa em <code>R$0,00</code>).</li>
+  <li>Clique em <strong>ABRIR CAIXA</strong> (ou em <strong>DESLOGAR</strong> para sair sem abrir).</li>
+  <li>Na confirmação <em>"Abrir o caixa? Confirma a abertura de caixa?"</em>, clique em <strong>Confirmar</strong>.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/caixa_abertura.webp" alt="Animação da tela Abertura de caixa no Facity POS destacando Usuário da abertura, campo Fundo de troco e clique no botão ABRIR CAIXA" width="1280" height="714"/><figcaption>Na tela Abertura de caixa, confira o operador, preencha o Fundo de troco e clique em ABRIR CAIXA.</figcaption></figure>
+
+<h3>2. Como fazer Suprimento de Caixa (entrada de dinheiro)</h3>
+<ol>
+  <li>Com o Facity POS aberto, clique no ícone de menu (<strong>☰</strong>) no canto superior direito da barra azul.</li>
+  <li>No menu lateral direito, clique em <strong>+ Suprimento de Caixa</strong>.</li>
+  <li>Informe o valor que entrou na gaveta no campo <strong>Valor</strong>.</li>
+  <li>Descreva o motivo no campo <strong>Observação</strong> (ex.: <em>"Reforço de moedas para troco"</em>).</li>
+  <li>Clique em <strong>Confirmar</strong> para somar o valor ao saldo em dinheiro do caixa.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/anim_01_suprimento_v2.webp" alt="Animação no Facity POS abrindo o menu lateral direito pelo ícone de três barras, clicando em Suprimento de Caixa e destacando os campos Valor, Observação e Confirmar" width="1280" height="714"/><figcaption>Abra o menu lateral (☰), clique em Suprimento de Caixa, informe Valor e Observação e clique em Confirmar.</figcaption></figure>
+
+<h3>3. Como fazer Sangria de Caixa (retirada de dinheiro)</h3>
+<ol>
+  <li>Clique no ícone de menu (<strong>☰</strong>) no canto superior direito da barra azul.</li>
+  <li>Clique em <strong>− Sangria de Caixa</strong>.</li>
+  <li>Informe o valor retirado no campo <strong>Valor</strong>.</li>
+  <li>Preencha o campo <strong>Observação</strong> com o destino da retirada (ex.: <em>"Pagamento entrega de gelo"</em> ou <em>"Retirada para cofre"</em>).</li>
+  <li>Clique em <strong>Confirmar</strong> para abater o valor do saldo de dinheiro na gaveta.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/anim_02_sangria_v2.webp" alt="Animação no Facity POS abrindo o menu lateral direito pelo ícone de três barras, clicando em Sangria de Caixa e destacando Valor, Observação e Confirmar" width="1280" height="714"/><figcaption>Para registrar retiradas durante o turno, acesse ☰ → Sangria de Caixa, informe Valor e Observação e confirme.</figcaption></figure>
+
+<h3>4. Como consultar vendas e ajustar a Senha de Retirada</h3>
+<ol>
+  <li>Abra o menu lateral direito (<strong>☰</strong>) e clique em <strong>Listagem de Vendas</strong> (<code>/saleslist</code>).</li>
+  <li>À esquerda, clique no cartão da venda desejada para ver no painel direito (<strong>Venda código: &#8230;</strong>) os itens, adicionais, <strong>Responsável</strong>, <strong>Pagamentos</strong>, <strong>Cliente</strong> e totais.</li>
+  <li>Se precisar reimprimir ou exportar, use os ícones <strong>Imprimir Venda</strong> (impressora) ou <strong>Exportar Venda</strong> (documento) no topo do painel direito.</li>
+  <li>Para ajustar a numeração da senha de retirada, abra o menu <strong>☰</strong>, clique em <strong>Senha de Retirada</strong>, ajuste o número no modal <strong>Alterar contagem da senha</strong> com <strong>−</strong> / <strong>+</strong> (ou digitando direto) e clique em <strong>CONFIRMAR</strong>.</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/caixa_listagem_e_senha.webp" alt="Animação no Facity POS abrindo o menu lateral direito, acessando Listagem de Vendas com detalhes da venda e ícones Imprimir e Exportar, e depois abrindo o modal Senha de Retirada" width="1280" height="714"/><figcaption>Pelo menu ☰, acesse Listagem de Vendas para conferir, imprimir ou exportar vendas, e Senha de Retirada para ajustar a contagem.</figcaption></figure>
+
+<h3>5. Como conferir e Fechar o Caixa</h3>
+<ol>
+  <li>Abra o menu lateral direito (<strong>☰</strong>) e clique em <strong>Fechar Caixa</strong> (abre <code>/closingcashier</code>).</li>
+  <li>Confira o quadro <strong>DADOS DE ABERTURA</strong> (<em>Usuário de abertura</em>, <em>Data e hora de abertura</em> e <em>Valor de abertura</em>).</li>
+  <li>Confira o quadro <strong>RESUMO FINAL</strong> (<em>Total de Dinheiro em Caixa</em> e <em>Total Geral</em>) e o quadro <strong>VENDAS E EVENTOS:</strong> (<em>Total de Vendas</em> e <em>Trocos</em>), comparando com a gaveta e com os comprovantes das maquininhas.</li>
+  <li>Clique no botão <strong>Fechar Caixa</strong> (ou em <strong>Cancelar</strong> para sair sem fechar).</li>
+  <li>Na confirmação <em>"Fechar o caixa? Confirma o fechamento do caixa?"</em>, clique em <strong>Sim</strong>.</li>
+  <li>O sistema exibe <em>"Bom Trabalho! Caixa fechado com sucesso!"</em>, desconecta o usuário automaticamente e retorna para a tela de login (<code>/login</code>).</li>
+</ol>
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/anim_03_fechar_caixa_v2.webp" alt="Animação no Facity POS abrindo o menu lateral direito pelo ícone de três barras, clicando em Fechar Caixa e destacando Dados de Abertura, Resumo Final e botão Fechar Caixa" width="1280" height="714"/><figcaption>Na tela Fechamento de caixa, confira os valores calculados e clique em Fechar Caixa para encerrar o turno.</figcaption></figure>
+
+<hr/>
+
+<h2>Camada 2 — Guia detalhado e avançado (regras, campos e FAQ)</h2>
+
+<h3>Rotas e estrutura exata do Menu Lateral Direito (☰)</h3>
+<ul>
+  <li><strong>Bloco superior (Caixa e Vendas):</strong> <code>+ Suprimento de Caixa</code>, <code>− Sangria de Caixa</code>, <code>Listagem de Vendas</code> (<code>/saleslist</code>), <code>Fechar Caixa</code> (<code>/closingcashier</code>) e <code>Senha de Retirada</code> (modal sem URL própria).</li>
+  <li><strong>Bloco central — <code>Abertura | Fechamento</code>:</strong> controles independentes de <code>Delivery</code>, <code>Retirada</code> e <code>Mesas</code> com os botões <code>ABERTO</code>, <code>FECHADO</code> e <code>AUTO</code>.</li>
+  <li><strong>Rodapé (Sistema):</strong> <code>Configurações</code> (engrenagem), <code>Suporte</code> (WhatsApp), <code>Sincronizar</code> (setas circulares), <code>Acessar Controle Administrativo</code> (monitor) e <code>Deslogar</code> (saída).</li>
+</ul>
+
+<h3>Regras de comportamento e campos exatos</h3>
+<ul>
+  <li><strong>Abertura de caixa (<code>/openingcashier</code>):</strong> exibe apenas <code>Usuário da abertura</code> (<code>Usuário</code>), <code>Fundo de troco</code> (<code>Valor</code>, inicia em <code>R$0,00</code>) e os botões <code>DESLOGAR</code> e <code>ABRIR CAIXA</code>. Não há seleção de terminal nem campo de observação nessa tela.</li>
+  <li><strong>Fechamento de caixa (<code>/closingcashier</code>) é somente leitura:</strong> o POS mostra os valores calculados (<code>DADOS DE ABERTURA</code>, <code>RESUMO FINAL</code> com ícones informativos <code>i</code>, <code>VENDAS E EVENTOS:</code> e linha de pagamentos) e <strong>não possui campo</strong> para digitar a contagem manual da gaveta.</li>
+  <li><strong>Listagem de Vendas (<code>/saleslist</code>):</strong> interface baseada em <strong>cartões</strong>, sem tabela de colunas e sem barra de filtros. Cada cartão exibe tipo da venda (ex.: <em>Delivery</em>), <code>Código:</code>, <code>Cliente:</code>, data/hora e <code>Total:</code>. No painel direito, as únicas ações são <strong>Imprimir Venda</strong> e <strong>Exportar Venda</strong> — <strong>não existe botão de cancelar venda</strong> nessa tela.</li>
+  <li><strong>Modal <code>Permissão necessária!</code> (Código de liberação):</strong> quando o <strong>caixa está fechado</strong> e um usuário <strong>sem permissão de abrir caixa</strong> tenta entrar no POS, o sistema exibe o alerta <em>"Sem conexão!"</em>, redireciona para <code>/login</code> e abre o modal <strong>Permissão necessária!</strong> (<em>"Por favor digite um código de liberação com permissão"</em>), com o campo <code>Código de liberação</code> (mascarado) e os botões <code>Cancelar</code> e <code>Confirmar</code>. O <strong>Código de liberação</strong> de um usuário autorizado fica cadastrado no Painel Administrativo, em <strong>Usuários → editar usuário → aba Conta</strong>; a permissão de abrir caixa faz parte do perfil <strong>Caixa</strong> (etapa <strong>Perfil</strong>).</li>
+</ul>
+
+<h3>Casos especiais e solução de problemas</h3>
+<ul>
+  <li><strong>Sistema pediu "Código de liberação" logo ao entrar no POS:</strong> o caixa está fechado e o usuário logado não tem permissão para abri-lo. Digite o código de liberação de um gerente/administrador autorizado ou habilite o perfil <strong>Caixa</strong> para esse usuário no Painel Administrativo.</li>
+  <li><strong>Diferença entre o dinheiro físico e o <code>Total de Dinheiro em Caixa</code>:</strong> antes de clicar em <strong>Fechar Caixa</strong>, confira se alguma retirada deixou de ser lançada como <strong>Sangria</strong>, se algum reforço de troco faltou no <strong>Suprimento</strong> e revise as vendas em dinheiro na <strong>Listagem de Vendas</strong>.</li>
+  <li><strong>Sair do sistema após fechar o caixa:</strong> ao confirmar <strong>Sim</strong> no fechamento, o logout é automático. Para continuar vendendo no turno seguinte, faça login novamente e realize uma nova <strong>Abertura de caixa</strong>.</li>
+</ul>
+
+<h3>Perguntas frequentes (FAQ)</h3>
+<p><strong>1. Por que o Facity POS pediu "Código de liberação" ao entrar?</strong><br/>
+Isso ocorre quando o <strong>caixa está fechado</strong> e o usuário que está tentando entrar <strong>não tem permissão para abrir caixa</strong>. Informe o código de liberação de um usuário autorizado ou ative o perfil <strong>Caixa</strong> no Painel Administrativo (<em>Usuários → editar usuário → Perfil</em>).</p>
+
+<p><strong>2. Onde digito o valor que contei na gaveta ao fechar o caixa?</strong><br/>
+A tela <strong>Fechamento de caixa</strong> é somente leitura: ela apresenta os totais calculados pelo sistema e não possui campo manual para digitar a contagem.</p>
+
+<p><strong>3. Onde confiro e reimprimo uma venda se o caixa não bater?</strong><br/>
+Abra o menu <strong>☰ → Listagem de Vendas</strong>, clique no cartão da venda desejada e clique no ícone de impressora (<strong>Imprimir Venda</strong>) no topo do painel <strong>Venda código: &#8230;</strong>. Ao lado dele fica o botão <strong>Exportar Venda</strong>.</p>
+
+<p><strong>4. Consigo cancelar uma venda pela Listagem de Vendas?</strong><br/>
+Não. A tela <strong>Listagem de Vendas</strong> (<code>/saleslist</code>) permite apenas consultar os detalhes, imprimir e exportar — não há botão de cancelamento nessa tela.</p>
+
+<p><strong>5. Como altero o número da Senha de Retirada?</strong><br/>
+Acesse <strong>☰ → Senha de Retirada</strong>. No modal <strong>Alterar contagem da senha</strong>, use os botões <strong>−</strong> e <strong>+</strong> (ou digite o número) e clique em <strong>CONFIRMAR</strong>.</p>
+
+<h3>Veja também</h3>
+<ul>
+  <li><a href="https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/">Como lançar e gerenciar pedidos de Delivery no Facity POS</a></li>
+  <li><a href="https://manual.facity.com.br/como-gerar-relatorios-de-fechamentos-de-caixa/">Como gerar relatórios de fechamentos de caixa</a></li>
+  <li><a href="https://manual.facity.com.br/como-cadastrar-um-usuario-caixa/">Como cadastrar um usuário Caixa</a></li>
+  <li><a href="https://manual.facity.com.br/como-usar-relatorio-de-vendas/">Como gerar relatório de vendas</a></li>
+  <li><a href="https://manual.facity.com.br/como-configurar-senhas-de-retirada/">Como configurar senhas de retirada</a></li>
+</ul>
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+  ` }} />
+</>

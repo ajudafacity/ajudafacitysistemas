@@ -1,0 +1,17 @@
+{
+  "id": 302,
+  "title": "Como configurar taxas de entrega (bairro)?",
+  "slug": "como-configurar-taxas-de-entrega-bairro",
+  "system": "painel-administrativo",
+  "systemLabel": "Painel administrativo",
+  "wpUrl": "https://manual.facity.com.br/como-configurar-taxas-de-entrega-bairro/",
+  "docUrl": "/docs/painel-administrativo/wp-302",
+  "categories": [
+    "Configurações"
+  ],
+  "tags": [],
+  "datePublished": "2022-10-21T21:44:23",
+  "dateModified": "2025-11-21T18:37:57",
+  "content": "Passo a passo simples para configurar taxas de entrega por bairro no Facity Controle: Passo 1: Abra o Facity Controle no seu computador. Insira o nome da sua empresa, login e senha em letras minúsculas. Passo 2: Clique em “Configurações” no menu administrativo e busque “Taxas De Entrega (Bairro)”. Passo 3: Clique em “Novo”. Passo 4: Digite o nome do bairro que deseja adicionar. Clique em “OK” para salvar a configuração. Pronto! Agora você pode cobrar taxas de entrega diferentes para cada bairro cadastrado no Facity Controle.",
+  "description": "Passo a passo simples para configurar taxas de entrega por bairro no Facity Controle:\n\nPasso 1: Abra o Facity Controle no seu computador. Insira o nome da sua empresa, login e senha em letras minúsculas.\n\nPasso 2: Clique em “Configurações” no menu administrativo e busque “Taxas De Entrega (Bairro)”."
+}

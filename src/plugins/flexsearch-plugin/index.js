@@ -72,9 +72,8 @@ module.exports = function flexsearchPlugin(context, options) {
                     .replace(/\s+/g, ' ')
                     .trim();
                   
-                  if (content.length > 5000) {
-                    content = content.substring(0, 5000) + '...';
-                  }
+                  // Indexar conteúdo completo para busca (sem limite)
+                  // Isso permite encontrar texto na Camada 2 e FAQ dos artigos
                   
                   if (title && content) {
                     searchDocs.push({
@@ -117,9 +116,7 @@ module.exports = function flexsearchPlugin(context, options) {
               .replace(/\s+/g, ' ')
               .trim();
             
-            if (content.length > 5000) {
-              content = content.substring(0, 5000) + '...';
-            }
+            // Indexar conteúdo completo (sem limite de caracteres)
             
             const url = filePath.replace(outDir, '').replace(/\\/g, '/');
             
