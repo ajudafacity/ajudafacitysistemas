@@ -1,68 +1,24 @@
 #!/usr/bin/env node
 /**
- * Script para verificar redirecionamentos
+ * Script para verificar redirecionamentos após o build
  * 
- * Este script é TOLERANTE A FALHAS para não bloquear o deploy diário:
- * - Se um destino não existir mais (artigo removido), usa fallback
- * - Se um artigo mudou de seção, encontra a nova localização
- * - Apenas AVISA sobre problemas, não falha o build
+ * Este script DEVE FALHAR se houver problemas, porque com a resolução
+ * dinâmica em tempo de build, qualquer erro indica um defeito real:
+ * - Arquivo de redirect não gerado
+ * - Destino não existe no build
  * 
- * O script atualiza automaticamente os destinos nos arquivos de redirecionamento
- * quando artigos mudam de seção, mantendo os redirecionamentos funcionando.
+ * A resolução de destinos acontece em scripts/resolve-redirects.js
+ * durante o build, então este script apenas valida o resultado.
  */
 
 const fs = require('fs-extra');
 const path = require('path');
 
 const BUILD_DIR = path.join(__dirname, '..', 'build');
-const DOCS_DIR = path.join(__dirname, '..', 'docs');
-const REDIRECTS_FILE = path.join(__dirname, '..', 'redirects.json');
 const REDIRECTS_META_FILE = path.join(__dirname, '..', 'redirects-meta.json');
 
-const FALLBACK_URL = '/docs/intro';
-
 /**
- * Encontra o novo caminho de um artigo pelo ID do WordPress
- * Usado quando um artigo muda de seção
- */
-function findCurrentPathForWpId(wpId) {
-  if (!wpId) return null;
-  
-  const systems = fs.readdirSync(DOCS_DIR).filter(d => {
-    const dirPath = path.join(DOCS_DIR, d);
-    return fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory();
-  });
-  
-  for (const system of systems) {
-    const fileName = `wp-${wpId}.mdx`;
-    const filePath = path.join(DOCS_DIR, system, fileName);
-    if (fs.existsSync(filePath)) {
-      return `/docs/${system}/wp-${wpId}`;
-    }
-  }
-  return null;
-}
-
-/**
- * Verifica se um destino existe no build
- */
-function checkDestinationExistsInBuild(toUrl) {
-  const normalizedPath = toUrl.replace(/^\//, '');
-  const possiblePaths = [
-    path.join(BUILD_DIR, normalizedPath, 'index.html'),
-    path.join(BUILD_DIR, normalizedPath + '.html'),
-  ];
-  
-  for (const p of possiblePaths) {
-    if (fs.existsSync(p)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-/**
- * Verifica se um arquivo de redirecionamento foi criado
+ * Verifica se um arquivo de redirecionamento foi criado no build
  */
 function checkRedirectFileExists(fromUrl) {
   const normalizedPath = fromUrl.replace(/^\//, '');
@@ -80,197 +36,166 @@ function checkRedirectFileExists(fromUrl) {
 }
 
 /**
- * Verifica e atualiza os redirecionamentos
- * Retorna true se tudo está OK, false se há problemas críticos
+ * Verifica se o destino existe no build
  */
-function verifyAndUpdateRedirects() {
+function checkDestinationExistsInBuild(toUrl) {
+  const normalizedPath = toUrl.replace(/^\//, '');
+  const possiblePaths = [
+    path.join(BUILD_DIR, normalizedPath, 'index.html'),
+    path.join(BUILD_DIR, normalizedPath + '.html'),
+  ];
+  
+  for (const p of possiblePaths) {
+    if (fs.existsSync(p)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Lê o destino real de um arquivo de redirect
+ */
+function getRedirectDestination(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  
+  const content = fs.readFileSync(filePath, 'utf8');
+  
+  // Extrair destino do meta refresh ou JavaScript
+  const metaMatch = content.match(/url=([^"'>\s]+)/i);
+  if (metaMatch) return metaMatch[1];
+  
+  const jsMatch = content.match(/window\.location\.href\s*=\s*['"]([^'"]+)['"]/);
+  if (jsMatch) return jsMatch[1].replace(/['"]\s*\+.*$/, '');
+  
+  return null;
+}
+
+/**
+ * Verifica todos os redirecionamentos no build
+ */
+function verifyRedirects() {
   console.log('\n═══════════════════════════════════════════════');
-  console.log('🔍 VERIFICAÇÃO DE REDIRECIONAMENTOS');
+  console.log('🔍 VERIFICAÇÃO DE REDIRECIONAMENTOS (pós-build)');
   console.log('═══════════════════════════════════════════════\n');
   
-  if (!fs.existsSync(REDIRECTS_FILE)) {
-    console.log('ℹ️  Arquivo redirects.json não encontrado. Nenhum redirecionamento configurado.');
-    return true;
+  if (!fs.existsSync(BUILD_DIR)) {
+    console.error('❌ Diretório de build não encontrado. Execute npm run build primeiro.');
+    process.exit(1);
   }
   
-  // Carregar redirecionamentos e metadados
-  const redirects = fs.readJsonSync(REDIRECTS_FILE);
-  const redirectsMeta = fs.existsSync(REDIRECTS_META_FILE) 
-    ? fs.readJsonSync(REDIRECTS_META_FILE) 
-    : redirects.map(r => ({ ...r, wpId: null }));
+  if (!fs.existsSync(REDIRECTS_META_FILE)) {
+    console.log('ℹ️  Arquivo redirects-meta.json não encontrado. Nenhum redirecionamento configurado.');
+    process.exit(0);
+  }
   
-  if (redirects.length === 0) {
+  const meta = fs.readJsonSync(REDIRECTS_META_FILE);
+  
+  if (meta.length === 0) {
     console.log('ℹ️  Nenhum redirecionamento configurado.');
-    return true;
+    process.exit(0);
   }
   
-  let updated = 0;
-  let usedFallback = 0;
   let redirectFilesOk = 0;
-  let redirectFilesMissing = 0;
   let destinationsOk = 0;
+  const errors = [];
   
-  const warnings = [];
-  const updatedRedirects = [];
-  const updatedMeta = [];
-  
-  // Criar mapa de metadados por 'from'
-  const metaByFrom = {};
-  for (const meta of redirectsMeta) {
-    metaByFrom[meta.from] = meta;
-  }
-  
-  for (const redirect of redirects) {
-    const meta = metaByFrom[redirect.from] || { wpId: null };
-    let currentTo = redirect.to;
-    let wasUpdated = false;
+  for (const item of meta) {
+    // 1. Verificar se arquivo de redirect foi gerado
+    const redirectCheck = checkRedirectFileExists(item.from);
+    if (!redirectCheck.exists) {
+      errors.push({
+        type: 'redirect_missing',
+        from: item.from,
+        expected: redirectCheck.path,
+      });
+      continue;
+    }
+    redirectFilesOk++;
     
-    // Se temos o wpId, verificar se o artigo ainda existe e onde
-    if (meta.wpId) {
-      const currentPath = findCurrentPathForWpId(meta.wpId);
-      
-      if (currentPath) {
-        // Artigo existe - verificar se mudou de lugar
-        if (currentPath !== redirect.to) {
-          warnings.push({
-            type: 'moved',
-            from: redirect.from,
-            oldTo: redirect.to,
-            newTo: currentPath,
-            wpId: meta.wpId,
-          });
-          currentTo = currentPath;
-          wasUpdated = true;
-          updated++;
-        }
-      } else {
-        // Artigo foi removido - usar fallback
-        if (redirect.to !== FALLBACK_URL) {
-          warnings.push({
-            type: 'removed',
-            from: redirect.from,
-            oldTo: redirect.to,
-            wpId: meta.wpId,
-          });
-          currentTo = FALLBACK_URL;
-          wasUpdated = true;
-          usedFallback++;
-        }
-      }
-    } else {
-      // Sem wpId - verificar se o destino existe no build
-      // Se não existir, usar fallback
-      if (fs.existsSync(BUILD_DIR) && !checkDestinationExistsInBuild(redirect.to)) {
-        if (redirect.to !== FALLBACK_URL) {
-          warnings.push({
-            type: 'destination_missing',
-            from: redirect.from,
-            oldTo: redirect.to,
-          });
-          currentTo = FALLBACK_URL;
-          wasUpdated = true;
-          usedFallback++;
-        }
-      }
+    // 2. Verificar para onde o redirect aponta
+    const actualDestination = getRedirectDestination(redirectCheck.path);
+    if (!actualDestination) {
+      errors.push({
+        type: 'redirect_invalid',
+        from: item.from,
+        path: redirectCheck.path,
+      });
+      continue;
     }
     
-    // Adicionar redirecionamento (possivelmente atualizado) à lista
-    updatedRedirects.push({ from: redirect.from, to: currentTo });
-    updatedMeta.push({ from: redirect.from, to: currentTo, wpId: meta.wpId || null });
-    
-    // Verificar se o destino final existe
-    if (fs.existsSync(BUILD_DIR)) {
-      if (checkDestinationExistsInBuild(currentTo)) {
-        destinationsOk++;
-      }
-    } else {
-      destinationsOk++; // Sem build, assumir OK
+    // 3. Verificar se o destino existe no build
+    // Remover query string e hash para verificação
+    const cleanDestination = actualDestination.split('?')[0].split('#')[0];
+    if (!checkDestinationExistsInBuild(cleanDestination)) {
+      errors.push({
+        type: 'destination_missing',
+        from: item.from,
+        to: cleanDestination,
+      });
+      continue;
     }
-  }
-  
-  // Se houve atualizações, salvar os arquivos
-  if (updated > 0 || usedFallback > 0) {
-    fs.writeJsonSync(REDIRECTS_FILE, updatedRedirects, { spaces: 2 });
-    fs.writeJsonSync(REDIRECTS_META_FILE, updatedMeta, { spaces: 2 });
-    console.log(`📝 Arquivos de redirecionamento atualizados com ${updated + usedFallback} mudança(s)\n`);
-  }
-  
-  // Verificar arquivos de redirect no build (se existir)
-  if (fs.existsSync(BUILD_DIR)) {
-    for (const redirect of updatedRedirects) {
-      const check = checkRedirectFileExists(redirect.from);
-      if (check.exists) {
-        redirectFilesOk++;
-      } else {
-        redirectFilesMissing++;
-      }
-    }
-  } else {
-    redirectFilesOk = updatedRedirects.length;
+    destinationsOk++;
   }
   
   // Relatório
   console.log('📊 RESUMO:');
-  console.log(`   Total de redirecionamentos: ${redirects.length}`);
+  console.log(`   Total de redirecionamentos: ${meta.length}`);
+  console.log(`   Arquivos de redirect gerados: ${redirectFilesOk}`);
   console.log(`   Destinos válidos: ${destinationsOk}`);
-  if (fs.existsSync(BUILD_DIR)) {
-    console.log(`   Arquivos de redirect gerados: ${redirectFilesOk}`);
-    if (redirectFilesMissing > 0) {
-      console.log(`   ⚠️  Arquivos de redirect faltando: ${redirectFilesMissing}`);
-    }
-  }
-  if (updated > 0) {
-    console.log(`   🔄 Artigos que mudaram de seção: ${updated}`);
-  }
-  if (usedFallback > 0) {
-    console.log(`   📍 Redirecionados para fallback: ${usedFallback}`);
-  }
   console.log('');
   
-  // Mostrar avisos
-  if (warnings.length > 0) {
-    console.log('📋 ALTERAÇÕES AUTOMÁTICAS:\n');
+  if (errors.length > 0) {
+    console.log('❌ ERROS ENCONTRADOS:\n');
     
-    const moved = warnings.filter(w => w.type === 'moved');
-    if (moved.length > 0) {
-      console.log('   Artigos que mudaram de seção (destino atualizado):');
-      for (const w of moved) {
-        console.log(`      wp-${w.wpId}: ${w.oldTo} → ${w.newTo}`);
+    const redirectMissing = errors.filter(e => e.type === 'redirect_missing');
+    if (redirectMissing.length > 0) {
+      console.log('   Arquivos de redirect não gerados:');
+      for (const err of redirectMissing.slice(0, 10)) {
+        console.log(`      ${err.from}`);
+      }
+      if (redirectMissing.length > 10) {
+        console.log(`      ... e mais ${redirectMissing.length - 10}`);
       }
       console.log('');
     }
     
-    const removed = warnings.filter(w => w.type === 'removed');
-    if (removed.length > 0) {
-      console.log('   Artigos removidos (redirecionados para fallback):');
-      for (const w of removed) {
-        console.log(`      wp-${w.wpId}: ${w.oldTo} → ${FALLBACK_URL}`);
+    const redirectInvalid = errors.filter(e => e.type === 'redirect_invalid');
+    if (redirectInvalid.length > 0) {
+      console.log('   Arquivos de redirect inválidos:');
+      for (const err of redirectInvalid.slice(0, 10)) {
+        console.log(`      ${err.from}`);
       }
       console.log('');
     }
     
-    const destMissing = warnings.filter(w => w.type === 'destination_missing');
+    const destMissing = errors.filter(e => e.type === 'destination_missing');
     if (destMissing.length > 0) {
-      console.log('   Destinos não encontrados (redirecionados para fallback):');
-      for (const w of destMissing) {
-        console.log(`      ${w.from}: ${w.oldTo} → ${FALLBACK_URL}`);
+      console.log('   Destinos não encontrados no build:');
+      for (const err of destMissing.slice(0, 10)) {
+        console.log(`      ${err.from} → ${err.to}`);
+      }
+      if (destMissing.length > 10) {
+        console.log(`      ... e mais ${destMissing.length - 10}`);
       }
       console.log('');
     }
+    
+    console.log('═══════════════════════════════════════════════');
+    console.log('❌ VERIFICAÇÃO FALHOU - corrija os erros acima');
+    console.log('═══════════════════════════════════════════════\n');
+    process.exit(1);
   }
   
-  // Sempre sucesso - não bloquear o deploy
   console.log('═══════════════════════════════════════════════');
-  console.log('✅ VERIFICAÇÃO CONCLUÍDA - redirecionamentos prontos');
+  console.log('✅ VERIFICAÇÃO PASSOU - todos os redirecionamentos OK');
   console.log('═══════════════════════════════════════════════\n');
-  
-  return true;
+  process.exit(0);
 }
 
 // Executar se chamado diretamente
 if (require.main === module) {
-  verifyAndUpdateRedirects();
-  process.exit(0); // Sempre sair com sucesso
+  verifyRedirects();
 }
 
-module.exports = { verifyAndUpdateRedirects };
+module.exports = { verifyRedirects };

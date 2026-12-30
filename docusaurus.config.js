@@ -71,14 +71,16 @@ const config = {
       };
     },
     // Plugin de redirecionamentos para URLs antigas
-    // Gera páginas HTML com meta refresh para redirecionar de URLs antigas para novas
+    // Resolve destinos dinamicamente baseado no estado atual de docs/
+    // - Se artigo mudou de seção: aponta para nova localização
+    // - Se artigo foi removido: aponta para /docs/intro (fallback)
     // Funciona em qualquer hosting estático (GitHub Pages, etc)
     [
       '@docusaurus/plugin-client-redirects',
       {
-        redirects: require('./redirects.json'),
+        // Resolve redirecionamentos em tempo de build, não de arquivos estáticos
+        redirects: require('./scripts/resolve-redirects.js').resolveRedirects(),
         createRedirects(existingPath) {
-          // Não criar redirecionamentos adicionais automaticamente
           return undefined;
         },
       },
