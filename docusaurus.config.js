@@ -70,6 +70,19 @@ const config = {
         },
       };
     },
+    // Plugin de redirecionamentos para URLs antigas
+    // Gera páginas HTML com meta refresh para redirecionar de URLs antigas para novas
+    // Funciona em qualquer hosting estático (GitHub Pages, etc)
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: require('./redirects.json'),
+        createRedirects(existingPath) {
+          // Não criar redirecionamentos adicionais automaticamente
+          return undefined;
+        },
+      },
+    ],
   ],
   // themes: [
   //   ['@docusaurus/theme-classic', {customCss: [require.resolve('./src/css/custom.css')]}],

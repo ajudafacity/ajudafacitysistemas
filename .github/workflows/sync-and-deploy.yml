@@ -141,6 +141,10 @@ jobs:
         run: npm run build
         timeout-minutes: 10
 
+      - name: Verificar redirecionamentos
+        run: npm run verify-redirects
+        timeout-minutes: 2
+
       - name: Criar arquivo CNAME
         run: echo 'manual.facitydelivery.com' > ./build/CNAME
 

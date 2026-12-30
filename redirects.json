@@ -1,0 +1,466 @@
+[
+  {
+    "from": "/docs/cadastros/como-baixar-e-instalar-app-dos-garcons-da-versao-online-",
+    "to": "/docs/app-garcom/wp-1052"
+  },
+  {
+    "from": "/docs/configuracoes/como-adicionar-o-app-do-garcom-no-ios-",
+    "to": "/docs/app-garcom/wp-1705"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-usuario-garcom-",
+    "to": "/docs/app-garcom/wp-410"
+  },
+  {
+    "from": "/docs/cadastros/como-usar-o-app-dos-garcons-",
+    "to": "/docs/app-garcom/wp-462"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-usurario-garcom-pelo-celular-",
+    "to": "/docs/app-garcom/wp-696"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-comissao-garcom-",
+    "to": "/docs/app-garcom/wp-902"
+  },
+  {
+    "from": "/docs/cadastros/como-autorizar-a-integracao-com-ifood-",
+    "to": "/docs/painel-administrativo/wp-1910"
+  },
+  {
+    "from": "/docs/cadastros/como-configurar-senhas-de-retirada-",
+    "to": "/docs/painel-administrativo/wp-1469"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-chave-do-google-maps-e-configurar-taxa-de-entrega--km--",
+    "to": "/docs/painel-administrativo/wp-368"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-opcionais-e-colocar-na-secao-",
+    "to": "/docs/painel-administrativo/wp-258"
+  },
+  {
+    "from": "/docs/cadastros/como-integrar-o-mercado-pago-no-sistema-facity-",
+    "to": "/docs/painel-administrativo/wp-1593"
+  },
+  {
+    "from": "/docs/cadastros/guia-passo-a-passo--como-aproveitar-ao-maximo-os-sistemas-facity-controle",
+    "to": "/docs/painel-administrativo/wp-1880"
+  },
+  {
+    "from": "/docs/cadastros/mapa-de-urls-para-facebook-pixel",
+    "to": "/docs/painel-administrativo/wp-1097"
+  },
+  {
+    "from": "/docs/configuracoes/como-alterar-tempo-estimado-",
+    "to": "/docs/painel-administrativo/wp-1491"
+  },
+  {
+    "from": "/docs/configuracoes/como-baixar-e-instalar-o-sistema-facity-",
+    "to": "/docs/primeiros-passos/wp-1526"
+  },
+  {
+    "from": "/docs/configuracoes/como-configurar-formas-de-pagamento-",
+    "to": "/docs/painel-administrativo/wp-841"
+  },
+  {
+    "from": "/docs/configuracoes/como-configurar-taxas-de-entrega--bairro--",
+    "to": "/docs/painel-administrativo/wp-302"
+  },
+  {
+    "from": "/docs/configuracoes/como-configurar-tempo-estimado-",
+    "to": "/docs/painel-administrativo/wp-850"
+  },
+  {
+    "from": "/docs/configuracoes/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador-",
+    "to": "/docs/resolver-problemas/wp-1069"
+  },
+  {
+    "from": "/docs/cadastros/como-aceitar-pedidos-delivery-no-facity-pos-",
+    "to": "/docs/facity-pos/wp-1891"
+  },
+  {
+    "from": "/docs/cadastros/como-fazer-um-novo-pedido-mesa-no-facity-pos-",
+    "to": "/docs/facity-pos/wp-428"
+  },
+  {
+    "from": "/docs/cadastros/como-funciona-um-novo-pedido--delivery--no-facity-pos-",
+    "to": "/docs/facity-pos/wp-489"
+  },
+  {
+    "from": "/docs/cadastros/como-funciona-o-pedido-balcao--no-facity-pos-",
+    "to": "/docs/facity-pos/wp-508"
+  },
+  {
+    "from": "/docs/cadastros/como-funciona-uma-nova-venda--direta--do-facity-pos-",
+    "to": "/docs/facity-pos/wp-522"
+  },
+  {
+    "from": "/docs/impressoras/como-configurar-o-facity-impressor-",
+    "to": "/docs/resolver-problemas/wp-1619"
+  },
+  {
+    "from": "/docs/instalacao/como-baixar-e-instalar-app-dos-garcons-da-versao-online-",
+    "to": "/docs/app-garcom/wp-1052"
+  },
+  {
+    "from": "/docs/instalacao/como-baixar-e-instalar-o-anydesk-",
+    "to": "/docs/primeiros-passos/wp-448"
+  },
+  {
+    "from": "/docs/instalacao/como-baixar-e-instalar-o-sistema-facity-",
+    "to": "/docs/primeiros-passos/wp-1526"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-um-link-no-stories-do-instagram-para-acessar-o-cardapio-digital-",
+    "to": "/docs/link-de-delivery/wp-1353"
+  },
+  {
+    "from": "/docs/cadastros/como-excluir-secoes-categorias-e-produtos-",
+    "to": "/docs/painel-administrativo/wp-1040"
+  },
+  {
+    "from": "/docs/configuracoes/mapa-de-urls-para-facebook-pixel",
+    "to": "/docs/painel-administrativo/wp-1097"
+  },
+  {
+    "from": "/docs/cadastros/como-alterar-foto-de-um-produto-",
+    "to": "/docs/painel-administrativo/wp-1101"
+  },
+  {
+    "from": "/docs/cadastros/como-alterar-foto-de-uma-secao-",
+    "to": "/docs/painel-administrativo/wp-1111"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-o-pixel-no-sistema-facity-",
+    "to": "/docs/painel-administrativo/wp-1168"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-opcionais-ao-sabor-em-produto-tipo-pizza-",
+    "to": "/docs/painel-administrativo/wp-1175"
+  },
+  {
+    "from": "/docs/cadastros/como-limitar-permissoes-dos-usuarios-",
+    "to": "/docs/painel-administrativo/wp-1215"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-produtos-pelo-celular-",
+    "to": "/docs/painel-administrativo/wp-132"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-bordas-em-um-produto-tipo-pizza-",
+    "to": "/docs/painel-administrativo/wp-1335"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-um-produto-tipo-hamburguer-",
+    "to": "/docs/painel-administrativo/wp-1367"
+  },
+  {
+    "from": "/docs/cadastros/novas-variaveis-disponiveis-no-bot-para-fornecer-informacoes-atualizadas-do-sistema",
+    "to": "/docs/painel-administrativo/wp-1401"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-taxas-de-servico-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-1407"
+  },
+  {
+    "from": "/docs/cadastros/como-permitir-quantidade-fracionada-em-um-produto-",
+    "to": "/docs/painel-administrativo/wp-1439"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-ou-alterar-os-valores-em-combos-",
+    "to": "/docs/painel-administrativo/wp-1454"
+  },
+  {
+    "from": "/docs/configuracoes/como-configurar-senhas-de-retirada-",
+    "to": "/docs/painel-administrativo/wp-1469"
+  },
+  {
+    "from": "/docs/cadastros/como-alterar-tempo-estimado-",
+    "to": "/docs/painel-administrativo/wp-1491"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-produto-tipo-pizza-promocional-sendo-um-produto-simples-",
+    "to": "/docs/painel-administrativo/wp-1499"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-uma-conta-no-mercado-pago-",
+    "to": "/docs/painel-administrativo/wp-1568"
+  },
+  {
+    "from": "/docs/integracoes/como-integrar-o-mercado-pago-no-sistema-facity-",
+    "to": "/docs/painel-administrativo/wp-1593"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-seu-estoque-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-1643"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-lanches-pelo-celular-",
+    "to": "/docs/painel-administrativo/wp-166"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-conta-e-usar-o-google-analytics-no-sistema-",
+    "to": "/docs/painel-administrativo/wp-1660"
+  },
+  {
+    "from": "/docs/configuracoes/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas-",
+    "to": "/docs/painel-administrativo/wp-1765"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-um-novo-sabor-a-sua-pizza-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-1803"
+  },
+  {
+    "from": "/docs/cadastros/guide-with-pos-facity-com-br",
+    "to": "/docs/painel-administrativo/wp-1805"
+  },
+  {
+    "from": "/docs/configuracoes/novos-atalhos-do-teclado-no-sistema-facity",
+    "to": "/docs/painel-administrativo/wp-1813"
+  },
+  {
+    "from": "/docs/cadastros/como-alterar-os-precos-das-pizzas-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-1817"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo-",
+    "to": "/docs/painel-administrativo/wp-1843"
+  },
+  {
+    "from": "/docs/integracoes/como-autorizar-a-integracao-com-ifood-",
+    "to": "/docs/painel-administrativo/wp-1910"
+  },
+  {
+    "from": "/docs/configuracoes/como-liberar-o-acesso-a-rede-local-no-google-chrome-para-usar-a-balanca-integrada",
+    "to": "/docs/painel-administrativo/wp-1920"
+  },
+  {
+    "from": "/docs/configuracoes/como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-1929"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-opcionais-em-uma-secao-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-1972"
+  },
+  {
+    "from": "/docs/cadastros/como-ativar-e-inativar-um-sabor-de-pizza-",
+    "to": "/docs/painel-administrativo/wp-2010"
+  },
+  {
+    "from": "/docs/configuracoes/como-abrir-ou-fechar-sua-loja-no-facity-controle-",
+    "to": "/docs/painel-administrativo/wp-2024"
+  },
+  {
+    "from": "/docs/cadastros/como-inativar-e-ativar-um-opcional-",
+    "to": "/docs/painel-administrativo/wp-2031"
+  },
+  {
+    "from": "/docs/configuracoes/como-verificar-sua-empresa-na-meta-e-vincular-o-whatsapp-business",
+    "to": "/docs/painel-administrativo/wp-2034"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-lanches-",
+    "to": "/docs/painel-administrativo/wp-207"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-opcionais-e-colocar-no-produto-",
+    "to": "/docs/painel-administrativo/wp-258"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-produto-tipo-pizza-com-borda-e-sabores-",
+    "to": "/docs/painel-administrativo/wp-272"
+  },
+  {
+    "from": "/docs/cadastros/como-configurar-taxas-de-entrega--bairro--",
+    "to": "/docs/painel-administrativo/wp-302"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-um-cupom-de-desconto-",
+    "to": "/docs/painel-administrativo/wp-311"
+  },
+  {
+    "from": "/docs/cadastros/como-sortear-um-pedido-",
+    "to": "/docs/painel-administrativo/wp-320"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-e-usar-notificacoes-",
+    "to": "/docs/painel-administrativo/wp-328"
+  },
+  {
+    "from": "/docs/cadastros/como-criar-auto-respostas-e-instalar-o-facity-bot-",
+    "to": "/docs/painel-administrativo/wp-338"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-secoes-categorias-",
+    "to": "/docs/painel-administrativo/wp-35"
+  },
+  {
+    "from": "/docs/configuracoes/como-criar-chave-do-google-maps-e-configurar-taxa-de-entrega--km--",
+    "to": "/docs/painel-administrativo/wp-368"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-usuario-caixa-",
+    "to": "/docs/painel-administrativo/wp-385"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-usuario-administrativo-",
+    "to": "/docs/painel-administrativo/wp-396"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-usuario-entregador--motoboy-",
+    "to": "/docs/painel-administrativo/wp-419"
+  },
+  {
+    "from": "/docs/cadastros/como-aceitar-pedido-do-aplicativo-",
+    "to": "/docs/painel-administrativo/wp-477"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-usuario-caixa-pelo-celular-",
+    "to": "/docs/painel-administrativo/wp-550"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-produtos-",
+    "to": "/docs/painel-administrativo/wp-6"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-usuario-administrativo-pelo-celular-",
+    "to": "/docs/painel-administrativo/wp-684"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-um-usuario-entregador--motoboy-pelo-celular-",
+    "to": "/docs/painel-administrativo/wp-707"
+  },
+  {
+    "from": "/docs/cadastros/como-alterar-o-preco-de-um-produto-",
+    "to": "/docs/painel-administrativo/wp-727"
+  },
+  {
+    "from": "/docs/cadastros/como-inativar-um-produto-",
+    "to": "/docs/painel-administrativo/wp-739"
+  },
+  {
+    "from": "/docs/cadastros/como-inativar-uma-secao-categoria-",
+    "to": "/docs/painel-administrativo/wp-749"
+  },
+  {
+    "from": "/docs/cadastros/como-adicionar-um-produto-tipo-acai-",
+    "to": "/docs/painel-administrativo/wp-759"
+  },
+  {
+    "from": "/docs/cadastros/como-cadastrar-combos-",
+    "to": "/docs/painel-administrativo/wp-800"
+  },
+  {
+    "from": "/docs/configuracoes/como-configurar-informacoes-da-empresa-",
+    "to": "/docs/painel-administrativo/wp-821"
+  },
+  {
+    "from": "/docs/configuracoes/como-configurar-horario-de-atendimento-",
+    "to": "/docs/painel-administrativo/wp-833"
+  },
+  {
+    "from": "/docs/cadastros/como-configurar-formas-de-pagamento-",
+    "to": "/docs/painel-administrativo/wp-841"
+  },
+  {
+    "from": "/docs/cadastros/como-configurar-tempo-estimado-",
+    "to": "/docs/painel-administrativo/wp-850"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorio-de-vendas-",
+    "to": "/docs/painel-administrativo/wp-857"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-vendas-por-secao-",
+    "to": "/docs/painel-administrativo/wp-871"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-delivery-",
+    "to": "/docs/painel-administrativo/wp-889"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorio-de-comissao-de-entregador--motoboy-",
+    "to": "/docs/painel-administrativo/wp-909"
+  },
+  {
+    "from": "/docs/cadastros/como-editar-um-usuario-",
+    "to": "/docs/painel-administrativo/wp-913"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-taxas-de-servico-",
+    "to": "/docs/painel-administrativo/wp-927"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-fechamentos-de-caixa-",
+    "to": "/docs/painel-administrativo/wp-935"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-produtos--venda--",
+    "to": "/docs/painel-administrativo/wp-938"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-formas-de-pagamento-",
+    "to": "/docs/painel-administrativo/wp-947"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-vendas-por-tipo-de-pedido-",
+    "to": "/docs/painel-administrativo/wp-954"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-entradas-por-materia-prima-",
+    "to": "/docs/painel-administrativo/wp-972"
+  },
+  {
+    "from": "/docs/relatorios/como-gerar-relatorios-de-ultimas-entradas-por-materia-prima-",
+    "to": "/docs/painel-administrativo/wp-979"
+  },
+  {
+    "from": "/docs/cadastros/como-baixar-e-instalar-o-sistema-facity-",
+    "to": "/docs/primeiros-passos/wp-1526"
+  },
+  {
+    "from": "/docs/cadastros/como-baixar-e-instalar-o-anydesk-",
+    "to": "/docs/primeiros-passos/wp-448"
+  },
+  {
+    "from": "/docs/cadastros/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador-",
+    "to": "/docs/resolver-problemas/wp-1069"
+  },
+  {
+    "from": "/docs/cadastros/como-configurar-o-facity-impressor-",
+    "to": "/docs/resolver-problemas/wp-1619"
+  },
+  {
+    "from": "/docs/configuracoes/como-descobrir-o-ip-da-impressora-termica-",
+    "to": "/docs/resolver-problemas/wp-1998"
+  },
+  {
+    "from": "/docs/impressoras/como-vincular-impressoras-de-producao-na-secao-categoria-",
+    "to": "/docs/resolver-problemas/wp-295"
+  },
+  {
+    "from": "/docs/category/cadastros",
+    "to": "/docs/category/painel-administrativo"
+  },
+  {
+    "from": "/docs/category/configuracoes",
+    "to": "/docs/category/painel-administrativo"
+  },
+  {
+    "from": "/docs/category/impressoras",
+    "to": "/docs/category/resolver-problemas"
+  },
+  {
+    "from": "/docs/category/instalacao",
+    "to": "/docs/category/primeiros-passos"
+  },
+  {
+    "from": "/docs/category/integracoes",
+    "to": "/docs/category/painel-administrativo"
+  },
+  {
+    "from": "/docs/category/relatorios",
+    "to": "/docs/category/painel-administrativo"
+  }
+]
