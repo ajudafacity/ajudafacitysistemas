@@ -2,27 +2,38 @@
 /**
  * Script para gerar redirecionamentos de URLs antigas para novas
  * 
+ * IMPORTANTE: Este script é de USO ÚNICO durante a migração inicial.
+ * Após o merge, ele NÃO deve ser executado novamente, pois apagaria
+ * o mapeamento histórico. O arquivo redirects.json deve ser mantido
+ * manualmente ou protegido contra sobrescrita.
+ * 
+ * Se precisar adicionar novos redirecionamentos no futuro, edite
+ * o arquivo redirects.json diretamente.
+ * 
  * Este script:
- * 1. Analisa os arquivos antigos no commit base
+ * 1. Analisa os arquivos antigos no commit base da migração
  * 2. Mapeia para os novos destinos baseado no ID do WordPress
  * 3. Gera configuração para o plugin de redirecionamento do Docusaurus
- * 4. Cria também páginas de categoria antigas redirecionando para novas
  */
 
 const fs = require('fs-extra');
 const path = require('path');
 const { execSync } = require('child_process');
 
+// Commit base da migração - NÃO ALTERAR após merge
 const BASE_COMMIT = '1d041463aac52010fcef1f5ddd5bbeea8bf3b00c';
 const DOCS_DIR = path.join(__dirname, '..', 'docs');
+const REDIRECTS_FILE = path.join(__dirname, '..', 'redirects.json');
+const REDIRECTS_META_FILE = path.join(__dirname, '..', 'redirects-meta.json');
 
-// Mapeamento manual de títulos para IDs WordPress
-// Baseado na análise dos arquivos deletados e renomeados
+// Mapeamento de títulos antigos para IDs WordPress
+// Usado para arquivos deletados que eram duplicatas
 const TITLE_TO_WP_ID = {
   'Como autorizar a integração com ifood?': 1910,
   'Como configurar senhas de retirada?': 1469,
   'Como criar chave do Google Maps e configurar taxa de entrega (Km)?': 368,
-  'Como criar opcionais e colocar na seção?': 258, // Similar ao "colocar no produto"
+  // "Como criar opcionais e colocar na seção?" -> wp-1972 (NÃO wp-258 que é "no produto")
+  'Como criar opcionais e colocar na seção?': 1972,
   'Como integrar o Mercado Pago no Sistema Facity?': 1593,
   'Guia Passo a Passo: Como aproveitar ao máximo os Sistemas Facity Controle': 1880,
   'Mapa de URLS para Facebook Pixel': 1097,
@@ -37,22 +48,31 @@ const TITLE_TO_WP_ID = {
   'Como baixar e instalar o Anydesk?': 448,
 };
 
-// Mapeamento de categorias antigas para novas
-const CATEGORY_REDIRECTS = {
-  '/docs/category/cadastros': '/docs/category/painel-administrativo',
-  '/docs/category/configuracoes': '/docs/category/painel-administrativo',
-  '/docs/category/impressoras': '/docs/category/resolver-problemas',
-  '/docs/category/instalacao': '/docs/category/primeiros-passos',
-  '/docs/category/integracoes': '/docs/category/painel-administrativo',
-  '/docs/category/relatorios': '/docs/category/painel-administrativo',
-};
+/**
+ * Verifica se o arquivo redirects.json já existe e tem conteúdo
+ * Para evitar sobrescrita acidental após o merge
+ */
+function checkExistingRedirects() {
+  if (fs.existsSync(REDIRECTS_FILE)) {
+    const existing = fs.readJsonSync(REDIRECTS_FILE);
+    if (existing.length > 0) {
+      console.log('\n⚠️  ATENÇÃO: O arquivo redirects.json já existe com', existing.length, 'redirecionamentos.');
+      console.log('   Este script é de USO ÚNICO durante a migração inicial.');
+      console.log('   Para adicionar novos redirecionamentos, edite o arquivo diretamente.');
+      console.log('\n   Use --force para sobrescrever (CUIDADO: perderá o mapeamento histórico).\n');
+      
+      if (!process.argv.includes('--force')) {
+        process.exit(0);
+      }
+      console.log('   --force detectado, sobrescrevendo...\n');
+    }
+  }
+}
 
 /**
  * Converte caminho de arquivo para URL do Docusaurus
  */
 function filePathToUrl(filePath) {
-  // Remove extensão e converte para URL
-  // docs/cadastros/como-aceitar-pedido.mdx -> /docs/cadastros/como-aceitar-pedido
   return '/' + filePath.replace(/\.mdx?$/, '').replace(/\\/g, '/');
 }
 
@@ -102,11 +122,11 @@ function getTitleFromOldFile(filePath) {
  * Gera todos os redirecionamentos
  */
 function generateRedirects() {
-  const redirects = [];
+  const redirects = [];      // Para o plugin (apenas from/to)
+  const redirectsMeta = [];  // Metadados com wpId para verify-redirects
   const report = {
     renamed: [],
     deleted: [],
-    categories: [],
     noMatch: [],
   };
 
@@ -133,8 +153,11 @@ function generateRedirects() {
         const newUrl = wpId ? findNewFileForWpId(wpId) : filePathToUrl(newPath);
         
         if (newUrl) {
+          // Plugin só aceita from/to
           redirects.push({ from: oldUrl, to: newUrl });
-          report.renamed.push({ old: oldUrl, new: newUrl });
+          // Metadados separados para o verify
+          redirectsMeta.push({ from: oldUrl, to: newUrl, wpId: wpId });
+          report.renamed.push({ old: oldUrl, new: newUrl, wpId });
         }
       }
     }
@@ -148,43 +171,45 @@ function generateRedirects() {
         const title = getTitleFromOldFile(oldPath);
         
         // Tentar encontrar pelo título
+        let wpId = null;
         let newUrl = null;
         if (title && TITLE_TO_WP_ID[title]) {
-          newUrl = findNewFileForWpId(TITLE_TO_WP_ID[title]);
+          wpId = TITLE_TO_WP_ID[title];
+          newUrl = findNewFileForWpId(wpId);
         }
         
         if (newUrl) {
           redirects.push({ from: oldUrl, to: newUrl });
-          report.deleted.push({ old: oldUrl, new: newUrl, title });
+          redirectsMeta.push({ from: oldUrl, to: newUrl, wpId: wpId });
+          report.deleted.push({ old: oldUrl, new: newUrl, title, wpId });
         } else if (oldPath.startsWith('docs/') && !oldPath.startsWith('blog/')) {
-          // Fallback para a categoria correspondente
-          const category = oldPath.split('/')[1];
-          const fallbackUrl = CATEGORY_REDIRECTS[`/docs/category/${category}`] || '/docs/intro';
-          redirects.push({ from: oldUrl, to: fallbackUrl });
-          report.noMatch.push({ old: oldUrl, fallback: fallbackUrl, title: title || 'unknown' });
+          // Fallback para a página inicial do manual
+          redirects.push({ from: oldUrl, to: '/docs/intro' });
+          redirectsMeta.push({ from: oldUrl, to: '/docs/intro', wpId: null });
+          report.noMatch.push({ old: oldUrl, fallback: '/docs/intro', title: title || 'unknown' });
         }
       }
     }
   }
 
-  // Adicionar redirecionamentos de categorias
-  for (const [from, to] of Object.entries(CATEGORY_REDIRECTS)) {
-    redirects.push({ from, to });
-    report.categories.push({ from, to });
-  }
+  // NÃO adicionar redirecionamentos de categorias antigas - elas nunca existiram no site
 
-  return { redirects, report };
+  return { redirects, redirectsMeta, report };
 }
 
 /**
  * Gera o arquivo de configuração de redirecionamentos
  */
 function generateRedirectsConfig() {
-  const { redirects, report } = generateRedirects();
+  checkExistingRedirects();
   
-  // Gerar arquivo JSON de redirecionamentos
-  const redirectsPath = path.join(__dirname, '..', 'redirects.json');
-  fs.writeJsonSync(redirectsPath, redirects, { spaces: 2 });
+  const { redirects, redirectsMeta, report } = generateRedirects();
+  
+  // Gerar arquivo JSON para o plugin (apenas from/to)
+  fs.writeJsonSync(REDIRECTS_FILE, redirects, { spaces: 2 });
+  
+  // Gerar arquivo de metadados para o verify-redirects
+  fs.writeJsonSync(REDIRECTS_META_FILE, redirectsMeta, { spaces: 2 });
   
   // Gerar relatório
   console.log('\n═══════════════════════════════════════════════');
@@ -193,22 +218,24 @@ function generateRedirectsConfig() {
   
   console.log(`✅ Arquivos renomeados: ${report.renamed.length}`);
   console.log(`✅ Arquivos deletados com correspondente: ${report.deleted.length}`);
-  console.log(`✅ Categorias redirecionadas: ${report.categories.length}`);
   console.log(`⚠️  Sem correspondente direto (fallback): ${report.noMatch.length}`);
   console.log(`📊 Total de redirecionamentos: ${redirects.length}\n`);
   
   if (report.noMatch.length > 0) {
-    console.log('⚠️  Arquivos sem correspondente direto:');
+    console.log('⚠️  Arquivos sem correspondente direto (redirecionados para /docs/intro):');
     for (const item of report.noMatch) {
       console.log(`   ${item.old}`);
-      console.log(`      Título: ${item.title}`);
-      console.log(`      Fallback: ${item.fallback}\n`);
+      console.log(`      Título: ${item.title}\n`);
     }
   }
   
-  console.log(`\n📄 Arquivo gerado: ${redirectsPath}`);
+  console.log(`\n📄 Arquivos gerados:`);
+  console.log(`   ${REDIRECTS_FILE} (para o plugin)`);
+  console.log(`   ${REDIRECTS_META_FILE} (metadados para verificação)`);
+  console.log('\n⚠️  IMPORTANTE: Este script é de uso único. Não execute novamente após o merge.');
+  console.log('   Para adicionar novos redirecionamentos, edite os arquivos diretamente.\n');
   
-  return { redirects, report };
+  return { redirects, redirectsMeta, report };
 }
 
 // Executar se chamado diretamente

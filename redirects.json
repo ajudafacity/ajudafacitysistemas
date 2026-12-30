@@ -37,7 +37,7 @@
   },
   {
     "from": "/docs/cadastros/como-criar-opcionais-e-colocar-na-secao-",
-    "to": "/docs/painel-administrativo/wp-258"
+    "to": "/docs/painel-administrativo/wp-1972"
   },
   {
     "from": "/docs/cadastros/como-integrar-o-mercado-pago-no-sistema-facity-",
@@ -438,29 +438,5 @@
   {
     "from": "/docs/impressoras/como-vincular-impressoras-de-producao-na-secao-categoria-",
     "to": "/docs/resolver-problemas/wp-295"
-  },
-  {
-    "from": "/docs/category/cadastros",
-    "to": "/docs/category/painel-administrativo"
-  },
-  {
-    "from": "/docs/category/configuracoes",
-    "to": "/docs/category/painel-administrativo"
-  },
-  {
-    "from": "/docs/category/impressoras",
-    "to": "/docs/category/resolver-problemas"
-  },
-  {
-    "from": "/docs/category/instalacao",
-    "to": "/docs/category/primeiros-passos"
-  },
-  {
-    "from": "/docs/category/integracoes",
-    "to": "/docs/category/painel-administrativo"
-  },
-  {
-    "from": "/docs/category/relatorios",
-    "to": "/docs/category/painel-administrativo"
   }
 ]
