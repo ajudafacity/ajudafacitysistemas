@@ -1,0 +1,10 @@
+{
+  "label": "Equipe e usuários",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "title": "Equipe e usuários",
+    "description": "Crie o acesso de cada funcionário e defina o que cada pessoa pode fazer no sistema.",
+    "slug": "/category/equipe-e-usuarios"
+  }
+}

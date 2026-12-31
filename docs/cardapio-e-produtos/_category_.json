@@ -1,0 +1,10 @@
+{
+  "label": "Cardápio e produtos",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "title": "Cardápio e produtos",
+    "description": "Monte seu cardápio com seções, produtos, fotos, opcionais, pizzas e combos, e controle o estoque.",
+    "slug": "/category/cardapio-e-produtos"
+  }
+}

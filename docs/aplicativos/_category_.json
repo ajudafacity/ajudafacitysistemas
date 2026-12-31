@@ -1,0 +1,10 @@
+{
+  "label": "Aplicativos",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "title": "Aplicativos",
+    "description": "Instale e use o App Garçom no celular e divulgue seu cardápio digital.",
+    "slug": "/category/aplicativos"
+  }
+}

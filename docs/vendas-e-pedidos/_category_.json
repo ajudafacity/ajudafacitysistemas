@@ -1,0 +1,10 @@
+{
+  "label": "Vendas e pedidos",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "title": "Vendas e pedidos",
+    "description": "Lance e acompanhe pedidos de delivery, balcão e mesas, e receba os pagamentos.",
+    "slug": "/category/vendas-e-pedidos"
+  }
+}

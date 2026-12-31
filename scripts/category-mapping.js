@@ -1,173 +1,289 @@
 /**
- * Mapeamento de artigos WordPress para sistemas na sidebar do Docusaurus.
- * 
- * COMO FUNCIONA:
- * 1. O script verifica primeiro se o ID do post está em `postOverrides`
- * 2. Se não, verifica se o título contém palavras-chave de `titleKeywords` 
- * 3. Se não, usa a categoria do WordPress mapeada em `wpCategoryToSystem`
- * 4. Se nada corresponder, vai para "outros"
- * 
+ * Mapeamento de artigos WordPress para as 10 áreas da Central de Ajuda
+ * (mesmas áreas da página inicial do manual.facity.com.br).
+ *
+ * COMO FUNCIONA (nesta ordem):
+ * a) Se o post tiver uma categoria do WordPress cujo slug é uma das áreas
+ *    (o slug "impressora" do WP corresponde à área "impressao"), usa a primeira delas.
+ * b) Senão, usa o mapa fixo por ID do post (postAreaById), gerado a partir da
+ *    proposta de reorganização. Necessário enquanto o WordPress ainda usa as
+ *    categorias antigas.
+ * c) Senão, usa as categorias antigas do WordPress (legacyCategoryToArea).
+ *    Em último caso, "comece-por-aqui".
+ *
+ * A área NUNCA é decidida pelas palavras do título.
+ *
  * PARA EDITAR:
- * - Adicione IDs específicos em `postOverrides` quando a lógica automática não funcionar
- * - Adicione palavras-chave em `titleKeywords` para detectar sistemas pelo título
- * - Os rótulos em `systemLabels` definem os nomes exibidos na sidebar (com acentos)
+ * - Os rótulos em areaLabels e as descrições em areaDescriptions aparecem na sidebar
+ *   e nas páginas de cada área.
+ * - A ordem em areaOrder define a ordem na sidebar.
  */
 
 const categoryMapping = {
-  // Rótulos exibidos na sidebar (com acentos corretos)
-  systemLabels: {
-    'primeiros-passos': 'Primeiros passos',
-    'painel-administrativo': 'Painel administrativo',
-    'facity-pos': 'Facity POS',
-    'app-garcom': 'App Garçom',
-    'link-de-delivery': 'Link de Delivery',
-    'resolver-problemas': 'Resolver problemas',
-    'perguntas-frequentes': 'Perguntas frequentes (FAQ)',
-    'outros': 'Outros artigos',
+  // Rótulos exibidos na sidebar
+  areaLabels: {
+    'comece-por-aqui': 'Comece por aqui',
+    'operacao-diaria': 'Operação diária',
+    'vendas-e-pedidos': 'Vendas e pedidos',
+    'cardapio-e-produtos': 'Cardápio e produtos',
+    'aplicativos': 'Aplicativos',
+    'configuracoes': 'Configurações',
+    'equipe-e-usuarios': 'Equipe e usuários',
+    'impressao': 'Impressão',
+    'relatorios': 'Relatórios',
+    'divulgacao-e-integracoes': 'Divulgação e integrações',
+  },
+
+  // Descrições das páginas de cada área
+  areaDescriptions: {
+    'comece-por-aqui': 'Comece aqui: instale o sistema, preencha os dados da loja e prepare tudo para o primeiro atendimento.',
+    'operacao-diaria': 'Rotina do dia: abrir e fechar o caixa e a loja, cuidar das mesas e usar atalhos.',
+    'vendas-e-pedidos': 'Lance e acompanhe pedidos de delivery, balcão e mesas, e receba os pagamentos.',
+    'cardapio-e-produtos': 'Monte seu cardápio com seções, produtos, fotos, opcionais, pizzas e combos, e controle o estoque.',
+    'aplicativos': 'Instale e use o App Garçom no celular e divulgue seu cardápio digital.',
+    'configuracoes': 'Ajuste os dados da loja, horários, formas de pagamento, taxas de entrega e o Facity POS.',
+    'equipe-e-usuarios': 'Crie o acesso de cada funcionário e defina o que cada pessoa pode fazer no sistema.',
+    'impressao': 'Configure as impressoras do caixa e da produção e descubra o endereço da impressora.',
+    'relatorios': 'Consulte vendas, fechamentos de caixa, comissões e entregas para acompanhar o movimento da loja.',
+    'divulgacao-e-integracoes': 'Crie promoções, envie mensagens aos clientes e conecte a Facity ao WhatsApp, iFood e Mercado Pago.',
   },
 
   // Ordem de exibição na sidebar
-  systemOrder: [
-    'primeiros-passos',
-    'painel-administrativo', 
-    'facity-pos',
-    'app-garcom',
-    'link-de-delivery',
-    'resolver-problemas',
-    'perguntas-frequentes',
-    'outros',
+  areaOrder: [
+    'comece-por-aqui',
+    'operacao-diaria',
+    'vendas-e-pedidos',
+    'cardapio-e-produtos',
+    'aplicativos',
+    'configuracoes',
+    'equipe-e-usuarios',
+    'impressao',
+    'relatorios',
+    'divulgacao-e-integracoes',
   ],
 
-  // Mapeamento de categorias do WordPress para sistemas
-  // Chave: nome da categoria no WP (case-insensitive)
-  // Valor: slug do sistema no Docusaurus
-  wpCategoryToSystem: {
-    'cadastros': 'painel-administrativo',
-    'configurações': 'painel-administrativo',
-    'configuracoes': 'painel-administrativo',
-    'relatórios': 'painel-administrativo',
-    'relatorios': 'painel-administrativo',
-    'impressoras': 'resolver-problemas',
-    'instalação': 'primeiros-passos',
-    'instalacao': 'primeiros-passos',
-    'integrações': 'painel-administrativo',
-    'integracoes': 'painel-administrativo',
+  // a) Slugs de categoria do WordPress que já são áreas.
+  //    No WP a área Impressão mantém o slug "impressora".
+  //    ATENÇÃO: "configuracoes", "relatorios" e "impressora" também são slugs de
+  //    categorias ANTIGAS que ainda existem no WP. Enquanto a reorganização do WP
+  //    não acontecer, esses três slugs NÃO contam como área (senão 10 artigos
+  //    iriam para a área errada). Depois da reorganização, basta mudar
+  //    legacyAreaSlugsActive para true.
+  legacyAreaSlugsActive: false,
+  ambiguousAreaSlugs: ['configuracoes', 'relatorios', 'impressora'],
+
+  wpAreaSlugToArea: {
+    'comece-por-aqui': 'comece-por-aqui',
+    'operacao-diaria': 'operacao-diaria',
+    'vendas-e-pedidos': 'vendas-e-pedidos',
+    'cardapio-e-produtos': 'cardapio-e-produtos',
+    'aplicativos': 'aplicativos',
+    'configuracoes': 'configuracoes',
+    'equipe-e-usuarios': 'equipe-e-usuarios',
+    'impressora': 'impressao',
+    'impressao': 'impressao',
+    'relatorios': 'relatorios',
+    'divulgacao-e-integracoes': 'divulgacao-e-integracoes',
   },
 
-  // Palavras-chave no título que forçam um sistema específico
-  // Verificadas antes do mapeamento de categoria
-  // Ordem importa: a primeira correspondência vence
-  titleKeywords: [
-    // Facity POS - detectar artigos do POS mesmo em categoria errada
-    { keywords: ['facity pos', 'no pos', 'do pos'], system: 'facity-pos' },
-    { keywords: ['caixa no facity', 'abertura de caixa', 'fechamento de caixa', 'fechar o caixa', 'abrir o caixa'], system: 'facity-pos' },
-    { keywords: ['mesas e cartões', 'mesas e cartoes', 'gerenciar mesas'], system: 'facity-pos' },
-    { keywords: ['balcão e venda', 'balcao e venda', 'venda direta'], system: 'facity-pos' },
-    { keywords: ['delivery no facity pos', 'pedidos de delivery'], system: 'facity-pos' },
-    
-    // App Garçom
-    { keywords: ['app garçom', 'app garcom', 'app dos garçons', 'app dos garcons', 'garçom'], system: 'app-garcom' },
-    
-    // Link de Delivery / Cardápio Digital
-    { keywords: ['cardápio digital', 'cardapio digital', 'link de delivery', 'delivery online'], system: 'link-de-delivery' },
-    { keywords: ['link no stories', 'stories do instagram'], system: 'link-de-delivery' },
-    
-    // Resolver problemas
-    { keywords: ['não imprime', 'nao imprime', 'impressora não', 'impressora nao'], system: 'resolver-problemas' },
-    { keywords: ['não consigo', 'nao consigo', 'problema'], system: 'resolver-problemas' },
-    { keywords: ['ip da impressora'], system: 'resolver-problemas' },
-    
-    // Primeiros passos
-    { keywords: ['baixar e instalar', 'como instalar'], system: 'primeiros-passos' },
-    { keywords: ['primeiros passos', 'começar', 'comecar'], system: 'primeiros-passos' },
-  ],
-
-  // Sobrescritas específicas por ID do post WordPress
-  // Use quando a lógica automática não funciona para um artigo específico
-  // Formato: wpPostId: 'sistema-slug'
-  postOverrides: {
-    // Artigos do POS que estão na categoria Cadastros no WP
-    2106: 'facity-pos', // Como controlar o Caixa no Facity POS
-    2108: 'facity-pos', // Como gerenciar Mesas e Cartões no Facity POS
-    2110: 'facity-pos', // Como abrir e fechar a loja no Facity POS
-    2134: 'facity-pos', // Como lançar e gerenciar pedidos de Delivery no Facity POS
-    2160: 'facity-pos', // Como usar Balcão e Venda Direta no Facity POS
-    2162: 'facity-pos', // Como configurar o Facity POS
-    
-    // Artigos de cadastro/painel administrativo
-    2177: 'painel-administrativo', // Como cadastrar um produto simples (Coca-Cola)
-    2254: 'painel-administrativo', // Como cadastrar um Hambúrguer
-    2273: 'painel-administrativo', // Como cadastrar um Açaí
-    
-    // App Garçom
-    1891: 'facity-pos', // Como Aceitar Pedidos Delivery no Facity POS (apesar do título antigo)
+  // b) Mapa fixo por ID do post WordPress (área principal da proposta de reorganização)
+  postAreaById: {
+    6: 'cardapio-e-produtos',
+    35: 'cardapio-e-produtos',
+    132: 'cardapio-e-produtos',
+    166: 'cardapio-e-produtos',
+    207: 'cardapio-e-produtos',
+    258: 'cardapio-e-produtos',
+    272: 'cardapio-e-produtos',
+    295: 'impressao',
+    302: 'configuracoes',
+    311: 'divulgacao-e-integracoes',
+    320: 'divulgacao-e-integracoes',
+    328: 'divulgacao-e-integracoes',
+    338: 'divulgacao-e-integracoes',
+    368: 'configuracoes',
+    385: 'equipe-e-usuarios',
+    396: 'equipe-e-usuarios',
+    410: 'equipe-e-usuarios',
+    419: 'equipe-e-usuarios',
+    428: 'vendas-e-pedidos',
+    448: 'comece-por-aqui',
+    462: 'aplicativos',
+    477: 'vendas-e-pedidos',
+    489: 'vendas-e-pedidos',
+    508: 'vendas-e-pedidos',
+    522: 'vendas-e-pedidos',
+    550: 'equipe-e-usuarios',
+    684: 'equipe-e-usuarios',
+    696: 'equipe-e-usuarios',
+    707: 'equipe-e-usuarios',
+    727: 'cardapio-e-produtos',
+    739: 'cardapio-e-produtos',
+    749: 'cardapio-e-produtos',
+    759: 'cardapio-e-produtos',
+    800: 'cardapio-e-produtos',
+    821: 'comece-por-aqui',
+    833: 'configuracoes',
+    841: 'configuracoes',
+    850: 'configuracoes',
+    857: 'relatorios',
+    871: 'relatorios',
+    889: 'relatorios',
+    902: 'relatorios',
+    909: 'relatorios',
+    913: 'equipe-e-usuarios',
+    927: 'relatorios',
+    935: 'relatorios',
+    938: 'relatorios',
+    947: 'relatorios',
+    954: 'relatorios',
+    972: 'relatorios',
+    979: 'relatorios',
+    1040: 'cardapio-e-produtos',
+    1052: 'aplicativos',
+    1069: 'divulgacao-e-integracoes',
+    1097: 'divulgacao-e-integracoes',
+    1101: 'cardapio-e-produtos',
+    1111: 'cardapio-e-produtos',
+    1168: 'divulgacao-e-integracoes',
+    1175: 'cardapio-e-produtos',
+    1215: 'equipe-e-usuarios',
+    1335: 'cardapio-e-produtos',
+    1353: 'aplicativos',
+    1367: 'cardapio-e-produtos',
+    1401: 'divulgacao-e-integracoes',
+    1407: 'configuracoes',
+    1439: 'cardapio-e-produtos',
+    1454: 'cardapio-e-produtos',
+    1469: 'configuracoes',
+    1491: 'configuracoes',
+    1499: 'cardapio-e-produtos',
+    1526: 'comece-por-aqui',
+    1568: 'divulgacao-e-integracoes',
+    1593: 'divulgacao-e-integracoes',
+    1619: 'impressao',
+    1643: 'cardapio-e-produtos',
+    1660: 'divulgacao-e-integracoes',
+    1705: 'aplicativos',
+    1765: 'divulgacao-e-integracoes',
+    1803: 'cardapio-e-produtos',
+    1805: 'comece-por-aqui',
+    1813: 'operacao-diaria',
+    1817: 'cardapio-e-produtos',
+    1843: 'cardapio-e-produtos',
+    1880: 'comece-por-aqui',
+    1891: 'vendas-e-pedidos',
+    1910: 'divulgacao-e-integracoes',
+    1920: 'configuracoes',
+    1929: 'configuracoes',
+    1972: 'cardapio-e-produtos',
+    1998: 'impressao',
+    2010: 'cardapio-e-produtos',
+    2024: 'operacao-diaria',
+    2031: 'cardapio-e-produtos',
+    2034: 'divulgacao-e-integracoes',
+    2073: 'cardapio-e-produtos',
+    2106: 'operacao-diaria',
+    2108: 'operacao-diaria',
+    2110: 'operacao-diaria',
+    2134: 'vendas-e-pedidos',
+    2160: 'vendas-e-pedidos',
+    2162: 'configuracoes',
+    2177: 'cardapio-e-produtos',
+    2254: 'cardapio-e-produtos',
+    2273: 'cardapio-e-produtos',
+    2314: 'vendas-e-pedidos',
   },
+
+  // c) Categorias antigas do WordPress (por slug) → área
+  legacyCategoryToArea: {
+    'cadastros': 'cardapio-e-produtos',
+    'instalacao': 'comece-por-aqui',
+    'integracoes': 'divulgacao-e-integracoes',
+    'impressora': 'impressao',
+    'impressoras': 'impressao',
+    'configuracoes': 'configuracoes',
+    'relatorios': 'relatorios',
+  },
+
+  defaultArea: 'comece-por-aqui',
 };
 
+function normalizeSlug(value) {
+  return String(value || '')
+    .toLowerCase()
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 /**
- * Determina o sistema de um artigo baseado no ID, título e categorias.
+ * Determina a área de um artigo.
  * @param {number} wpPostId - ID do post no WordPress
- * @param {string} title - Título do artigo
- * @param {string[]} categories - Array de nomes de categorias do WordPress
- * @returns {string} - Slug do sistema (ex: 'facity-pos')
+ * @param {Array<{slug?: string, name?: string}|string>} categories - Categorias do WordPress
+ *   (objetos com slug, ou slugs/nomes em texto)
+ * @returns {string} - Slug da área (ex: 'cardapio-e-produtos')
  */
-function getSystemForPost(wpPostId, title, categories = []) {
-  // 1. Verificar sobrescrita por ID
-  if (categoryMapping.postOverrides[wpPostId]) {
-    return categoryMapping.postOverrides[wpPostId];
-  }
+function getAreaForPost(wpPostId, categories = []) {
+  const slugs = (categories || []).map(c =>
+    normalizeSlug(typeof c === 'string' ? c : (c && (c.slug || c.name)) || '')
+  );
 
-  // 2. Verificar palavras-chave no título
-  const titleLower = (title || '').toLowerCase();
-  for (const rule of categoryMapping.titleKeywords) {
-    for (const keyword of rule.keywords) {
-      if (titleLower.includes(keyword.toLowerCase())) {
-        return rule.system;
+  // a) Categoria do WP que já é uma das áreas (a primeira vence)
+  for (const slug of slugs) {
+    if (categoryMapping.wpAreaSlugToArea[slug]) {
+      if (!categoryMapping.legacyAreaSlugsActive && categoryMapping.ambiguousAreaSlugs.includes(slug)) {
+        continue;
       }
+      return categoryMapping.wpAreaSlugToArea[slug];
     }
   }
 
-  // 3. Mapear pela categoria do WordPress (primeira categoria)
-  if (categories.length > 0) {
-    const primaryCategory = categories[0].toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-    
-    for (const [wpCat, system] of Object.entries(categoryMapping.wpCategoryToSystem)) {
-      const wpCatNormalized = wpCat.toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-      
-      if (primaryCategory === wpCatNormalized || primaryCategory.includes(wpCatNormalized)) {
-        return system;
-      }
+  // b) Mapa fixo por ID
+  const byId = categoryMapping.postAreaById[Number(wpPostId)];
+  if (byId) {
+    return byId;
+  }
+
+  // c) Categorias antigas
+  for (const slug of slugs) {
+    if (categoryMapping.legacyCategoryToArea[slug]) {
+      return categoryMapping.legacyCategoryToArea[slug];
     }
   }
 
-  // 4. Fallback
-  return 'outros';
+  return categoryMapping.defaultArea;
 }
 
 /**
- * Retorna o rótulo de exibição para um sistema.
- * @param {string} systemSlug - Slug do sistema
- * @returns {string} - Rótulo formatado com acentos
+ * Retorna o rótulo de exibição para uma área.
  */
-function getSystemLabel(systemSlug) {
-  return categoryMapping.systemLabels[systemSlug] || systemSlug;
+function getAreaLabel(areaSlug) {
+  return categoryMapping.areaLabels[areaSlug] || areaSlug;
 }
 
 /**
- * Retorna a ordem dos sistemas para a sidebar.
- * @returns {string[]} - Array de slugs na ordem correta
+ * Retorna a descrição de uma área.
  */
-function getSystemOrder() {
-  return categoryMapping.systemOrder;
+function getAreaDescription(areaSlug) {
+  return categoryMapping.areaDescriptions[areaSlug] || `Tutoriais e guias de ${getAreaLabel(areaSlug)}`;
+}
+
+/**
+ * Retorna a ordem das áreas para a sidebar.
+ */
+function getAreaOrder() {
+  return categoryMapping.areaOrder;
 }
 
 module.exports = {
   categoryMapping,
-  getSystemForPost,
-  getSystemLabel,
-  getSystemOrder,
+  getAreaForPost,
+  getAreaLabel,
+  getAreaDescription,
+  getAreaOrder,
+  // Nomes antigos mantidos como apelidos
+  getSystemForPost: (wpPostId, _title, categories = []) => getAreaForPost(wpPostId, categories),
+  getSystemLabel: getAreaLabel,
+  getSystemOrder: getAreaOrder,
 };

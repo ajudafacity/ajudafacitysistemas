@@ -1,0 +1,10 @@
+{
+  "label": "Impressão",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "title": "Impressão",
+    "description": "Configure as impressoras do caixa e da produção e descubra o endereço da impressora.",
+    "slug": "/category/impressao"
+  }
+}

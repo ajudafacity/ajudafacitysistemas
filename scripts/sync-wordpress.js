@@ -16,7 +16,7 @@ const { GraphQLClient, gql } = require('graphql-request');
 const fs = require('fs-extra');
 const path = require('path');
 const { convert } = require('html-to-text');
-const { getSystemForPost, getSystemLabel, getSystemOrder } = require('./category-mapping');
+const { getAreaForPost, getAreaLabel, getAreaDescription, getAreaOrder } = require('./category-mapping');
 
 const WP_ENDPOINT = 'https://manual.facity.com.br/graphql';
 const WP_BASE_URL = 'https://manual.facity.com.br';
@@ -46,6 +46,7 @@ const POSTS_QUERY = gql`
         categories {
           nodes {
             name
+            slug
             databaseId
           }
         }
@@ -106,15 +107,22 @@ function sanitizeFileName(name) {
 /**
  * Remove HTML e retorna texto limpo para descrição.
  */
-function htmlToText(html) {
+const BASE_SKIP_SELECTORS = [
+  { selector: 'img', format: 'skip' },
+  { selector: 'style', format: 'skip' },
+  { selector: 'script', format: 'skip' },
+  { selector: 'aside.fac-suporte', format: 'skip' },
+];
+
+// skipHidden: usado só na description, para não incluir o bloco oculto
+// <div class="facity-ia-ref" hidden>. O llms-full.txt continua com esse bloco.
+function htmlToText(html, { skipHidden = false } = {}) {
+  const selectors = skipHidden
+    ? [...BASE_SKIP_SELECTORS, { selector: '[hidden]', format: 'skip' }]
+    : BASE_SKIP_SELECTORS;
   return convert(html || '', {
     wordwrap: false,
-    selectors: [
-      { selector: 'img', format: 'skip' },
-      { selector: 'style', format: 'skip' },
-      { selector: 'script', format: 'skip' },
-      { selector: 'aside.fac-suporte', format: 'skip' },
-    ],
+    selectors,
   });
 }
 
@@ -122,7 +130,7 @@ function htmlToText(html) {
  * Gera descrição escapada para YAML.
  */
 function getDescriptionEscaped(html) {
-  const text = htmlToText(html)
+  const text = htmlToText(html, { skipHidden: true })
     .replace(/\s+/g, ' ')
     .trim();
   const description = text.length > 160 ? `${text.slice(0, 157)}...` : text;
@@ -250,7 +258,7 @@ function generateMdxContent(post, system) {
   const escapedContent = escapeForTemplateLiteral(normalizedContent);
   const description = getDescriptionEscaped(post.content);
   const wpUrl = post.link || `${WP_BASE_URL}${post.uri}`;
-  const systemLabel = getSystemLabel(system);
+  const systemLabel = getAreaLabel(system);
   
   // Gerar slug único baseado no ID do WordPress
   const docSlug = `wp-${post.databaseId}`;
@@ -296,7 +304,7 @@ function generateJsonContent(post, system) {
     title: post.title,
     slug: post.slug,
     system: system,
-    systemLabel: getSystemLabel(system),
+    systemLabel: getAreaLabel(system),
     wpUrl: post.link || `${WP_BASE_URL}${post.uri}`,
     docUrl: `/docs/${system}/wp-${post.databaseId}`,
     categories: post.categories?.nodes?.map(c => c.name) || [],
@@ -312,14 +320,14 @@ function generateJsonContent(post, system) {
  * Gera arquivo _category_.json para uma pasta de sistema.
  */
 function generateCategoryJson(systemSlug, position) {
-  const label = getSystemLabel(systemSlug);
+  const label = getAreaLabel(systemSlug);
   return {
     label: label,
     position: position,
     link: {
       type: 'generated-index',
       title: label,
-      description: `Tutoriais e guias de ${label}`,
+      description: getAreaDescription(systemSlug),
       slug: `/category/${systemSlug}`,
     },
   };
@@ -329,7 +337,7 @@ function generateCategoryJson(systemSlug, position) {
  * Gera llms.txt (índice) e llms-full.txt (conteúdo completo).
  */
 function generateLlmsFiles(posts, postsBySystem) {
-  const systemOrder = getSystemOrder();
+  const systemOrder = getAreaOrder();
   
   // llms.txt - índice organizado por sistema
   let llmsIndex = `# Manual Facity Sistemas
@@ -356,7 +364,7 @@ Para o conteúdo completo, acesse /llms-full.txt
     const systemPosts = postsBySystem[system] || [];
     if (systemPosts.length === 0) continue;
 
-    const label = getSystemLabel(system);
+    const label = getAreaLabel(system);
     
     llmsIndex += `### ${label}\n`;
     llmsFull += `# ${label}\n\n`;
@@ -367,7 +375,7 @@ Para o conteúdo completo, acesse /llms-full.txt
       
       llmsFull += `## ${post.title}\n`;
       llmsFull += `- ID WordPress: ${post.databaseId}\n`;
-      llmsFull += `- Sistema: ${label}\n`;
+      llmsFull += `- Área: ${label}\n`;
       llmsFull += `- URL original: ${wpUrl}\n`;
       llmsFull += `- Atualizado: ${post.modifiedGmt || post.dateGmt}\n\n`;
       
@@ -389,7 +397,7 @@ function cleanupRemovedDocs(currentWpIds) {
   let removed = 0;
 
   // Percorrer todas as pastas de sistema
-  const systemOrder = getSystemOrder();
+  const systemOrder = getAreaOrder();
   for (const system of systemOrder) {
     const systemDir = path.join(DOCS_DIR, system);
     if (!fs.existsSync(systemDir)) continue;
@@ -460,6 +468,53 @@ function cleanupLegacyDocs() {
 }
 
 /**
+ * Remove cópias de artigos que ficaram em outra pasta (mudança de área)
+ * e pastas de áreas/sistemas antigos que não fazem mais parte da estrutura.
+ * Sem isso, um artigo movido de área ficaria duplicado e o caminho antigo continuaria existindo.
+ */
+function cleanupMisplacedDocs(postsBySystem) {
+  const areaOrder = getAreaOrder();
+  const expectedDir = new Map();
+  for (const area of Object.keys(postsBySystem)) {
+    for (const post of postsBySystem[area] || []) {
+      expectedDir.set(`wp-${post.databaseId}.mdx`, area);
+    }
+  }
+  let removed = 0;
+  for (const dir of fs.readdirSync(DOCS_DIR)) {
+    const dirPath = path.join(DOCS_DIR, dir);
+    if (!fs.statSync(dirPath).isDirectory()) continue;
+    for (const file of fs.readdirSync(dirPath)) {
+      if (!/^wp-\d+\.mdx$/.test(file)) continue;
+      if (expectedDir.get(file) !== dir) {
+        fs.removeSync(path.join(dirPath, file));
+        removed++;
+      }
+    }
+    if (!areaOrder.includes(dir)) {
+      const left = fs.readdirSync(dirPath);
+      if (left.every(f => f === '_category_.json')) {
+        fs.removeSync(dirPath);
+        console.log(`   🗑️  Pasta antiga removida: docs/${dir}/`);
+      }
+    }
+  }
+  if (fs.existsSync(JSON_DIR)) {
+    for (const dir of fs.readdirSync(JSON_DIR)) {
+      const dirPath = path.join(JSON_DIR, dir);
+      if (!fs.statSync(dirPath).isDirectory()) continue;
+      for (const file of fs.readdirSync(dirPath)) {
+        const m = file.match(/^wp-(\d+)\.json$/);
+        if (m && expectedDir.get(`wp-${m[1]}.mdx`) !== dir) fs.removeSync(path.join(dirPath, file));
+      }
+      if (!areaOrder.includes(dir) && fs.readdirSync(dirPath).length === 0) fs.removeSync(dirPath);
+    }
+  }
+  return removed;
+}
+
+
+/**
  * Função principal de sincronização.
  */
 async function syncWordPress() {
@@ -479,7 +534,7 @@ async function syncWordPress() {
     // 2. Organizar posts por sistema
     const postsBySystem = {};
     const allJsonDocs = [];
-    const systemOrder = getSystemOrder();
+    const systemOrder = getAreaOrder();
 
     // Inicializar arrays para cada sistema
     for (const system of systemOrder) {
@@ -489,8 +544,8 @@ async function syncWordPress() {
     console.log('📂 Organizando posts por sistema...');
     
     for (const post of posts) {
-      const categories = post.categories?.nodes?.map(c => c.name) || [];
-      const system = getSystemForPost(post.databaseId, post.title, categories);
+      const categories = post.categories?.nodes || [];
+      const system = getAreaForPost(post.databaseId, categories);
       
       if (!postsBySystem[system]) {
         postsBySystem[system] = [];
@@ -502,7 +557,7 @@ async function syncWordPress() {
     for (const system of systemOrder) {
       const count = postsBySystem[system]?.length || 0;
       if (count > 0) {
-        console.log(`   ${getSystemLabel(system)}: ${count} artigos`);
+        console.log(`   ${getAreaLabel(system)}: ${count} artigos`);
       }
     }
     console.log('');
@@ -560,6 +615,11 @@ async function syncWordPress() {
     }
 
     console.log(`   ✅ ${created} novos, ${updated} atualizados\n`);
+
+    const misplaced = cleanupMisplacedDocs(postsBySystem);
+    if (misplaced > 0) {
+      console.log(`   🗑️  ${misplaced} cópia(s) em pasta antiga removida(s)\n`);
+    }
 
     // 5. Remover docs que não existem mais no WP
     console.log('🔍 Verificando documentos removidos do WordPress...');
