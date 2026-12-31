@@ -17,14 +17,18 @@
     "fetch-unified-json": "node scripts/fetchPostUnifiedJson.js",
     "fetch-unified-txt": "node scripts/fetchPostUnifiedTXT.js",
     "fetch-unified-md": "node scripts/fetchPostUnifiedMD.js",
-    "update-manual": "node scripts/fetchPostsWithjson.js",
+    "update-manual": "node scripts/sync-wordpress.js",
+    "sync": "node scripts/sync-wordpress.js",
     "check-deploy": "node scripts/verificar-deploy.js",
     "normalize-search": "node scripts/normalizeSearchIndex.js",
     "test-search": "npm run build && npm run serve",
-    "test-normalization": "node scripts/test-search-normalization.js"
+    "test-normalization": "node scripts/test-search-normalization.js",
+    "verify-redirects": "node scripts/verify-redirects.js",
+    "generate-redirects": "node scripts/generate-redirects.js"
   },
   "dependencies": {
     "@docusaurus/core": "3.5.2",
+    "@docusaurus/plugin-client-redirects": "^3.5.2",
     "@docusaurus/preset-classic": "3.5.2",
     "@mdx-js/react": "^3.0.0",
     "axios": "^1.7.7",

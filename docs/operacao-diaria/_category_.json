@@ -1,0 +1,10 @@
+{
+  "label": "Operação diária",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "title": "Operação diária",
+    "description": "Rotina do dia: abrir e fechar o caixa e a loja, cuidar das mesas e usar atalhos.",
+    "slug": "/category/operacao-diaria"
+  }
+}

@@ -1,0 +1,178 @@
+name: Sincronização e Deploy do Manual Facity
+
+# Gatilhos:
+# 1. Agendamento diário às 06:00 UTC (03:00 Brasília)
+# 2. Push na branch main
+# 3. Disparo manual via GitHub UI
+# 4. repository_dispatch para webhook do WordPress
+on:
+  schedule:
+    # 06:00 UTC = 03:00 Brasília (horário padrão)
+    # Horário escolhido para ser fora do pico de uso
+    - cron: '0 6 * * *'
+  
+  push:
+    branches: [main]
+    # Não rodar em commits do próprio bot (evita loop)
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+  
+  workflow_dispatch:
+    # Permite executar manualmente com opções
+    inputs:
+      skip_sync:
+        description: 'Pular sincronização (só rebuild)'
+        required: false
+        default: 'false'
+        type: boolean
+      force_full_sync:
+        description: 'Forçar sincronização completa'
+        required: false
+        default: 'false'
+        type: boolean
+
+  repository_dispatch:
+    # Permite webhook externo (WordPress pode chamar via API do GitHub)
+    # Exemplo de chamada:
+    # curl -X POST \
+    #   -H "Accept: application/vnd.github+json" \
+    #   -H "Authorization: Bearer $GITHUB_TOKEN" \
+    #   https://api.github.com/repos/ajudafacity/ajudafacitysistemas/dispatches \
+    #   -d '{"event_type":"wordpress_publish","client_payload":{"post_id":"123"}}'
+    types: [wordpress_publish, wordpress_update, manual_sync]
+
+# Evita execuções simultâneas - cancela a anterior se uma nova começar
+concurrency:
+  group: sync-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write  # Para commit e push
+  pages: write     # Para deploy no GitHub Pages
+  id-token: write  # Para autenticação no Pages
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    outputs:
+      has_changes: ${{ steps.check_changes.outputs.has_changes }}
+      sync_status: ${{ steps.sync.outputs.status }}
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0  # Histórico completo para comparação
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+        timeout-minutes: 5
+
+      - name: Sincronizar com WordPress
+        id: sync
+        if: github.event.inputs.skip_sync != 'true'
+        run: |
+          echo "🚀 Iniciando sincronização..."
+          node scripts/sync-wordpress.js
+          echo "status=success" >> $GITHUB_OUTPUT
+        timeout-minutes: 10
+
+      - name: Verificar mudanças
+        id: check_changes
+        run: |
+          git add -A
+          if git diff --staged --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "ℹ️ Nenhuma mudança detectada"
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "✅ Mudanças detectadas:"
+            git diff --staged --stat
+          fi
+
+      - name: Commit mudanças
+        if: steps.check_changes.outputs.has_changes == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          
+          # Mensagem de commit com detalhes
+          COMMIT_MSG="sync: atualização automática do manual"
+          
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            EVENT_TYPE="${{ github.event.action }}"
+            POST_ID="${{ github.event.client_payload.post_id }}"
+            if [ -n "$POST_ID" ]; then
+              COMMIT_MSG="sync: webhook WordPress (post $POST_ID)"
+            else
+              COMMIT_MSG="sync: webhook WordPress ($EVENT_TYPE)"
+            fi
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            COMMIT_MSG="sync: sincronização diária agendada"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            COMMIT_MSG="sync: sincronização manual"
+          fi
+          
+          git commit -m "$COMMIT_MSG"
+          
+          # Push com retry para lidar com problemas de rede
+          for i in 1 2 3 4; do
+            if git push origin main; then
+              echo "✅ Push realizado com sucesso"
+              break
+            fi
+            echo "⚠️ Tentativa $i falhou, aguardando..."
+            sleep $((i * 4))
+          done
+        timeout-minutes: 3
+
+      - name: Build do Docusaurus
+        run: npm run build
+        timeout-minutes: 10
+
+      - name: Verificar redirecionamentos
+        run: npm run verify-redirects
+        timeout-minutes: 2
+
+      - name: Criar arquivo CNAME
+        run: echo 'manual.facitydelivery.com' > ./build/CNAME
+
+      - name: Upload artifact para Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./build
+
+  deploy:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    
+    # Deploy para GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy para GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Job para manter o workflow ativo (evitar desativação por inatividade)
+  keep-alive:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    steps:
+      - name: Keep workflow alive
+        run: |
+          echo "✅ Workflow executado em $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "Este job mantém o workflow ativo mesmo sem mudanças no repositório."

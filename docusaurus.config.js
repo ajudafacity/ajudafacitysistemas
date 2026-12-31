@@ -34,7 +34,7 @@ const config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'pt-BR',
-    locales: ['pt-BR','en'],
+    locales: ['pt-BR'],
   },
 
   presets: [
@@ -49,21 +49,7 @@ const config = {
           // editUrl:
           //   'https://github.com/ajudafacity/ajudafacitysistemas/edit/main/',
         },
-        // blog: {
-        //   showReadingTime: true,
-        //   feedOptions: {
-        //     type: ['rss', 'atom'],
-        //     xslt: true,
-        //   },
-        //   // Please change this to your repo.
-        //   // Remove this to remove the "edit this page" links.
-        //   editUrl:
-        //     'https://github.com/ajudafacity/ajudafacitysistemas/edit/main/blog/',
-        //   // Useful options to enforce blogging best practices
-        //   onInlineTags: 'warn',
-        //   onInlineAuthors: 'warn',
-        //   onUntruncatedBlogPosts: 'warn',
-        // },
+        blog: false, // Blog desativado - este é um espelho do manual WordPress
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -84,6 +70,21 @@ const config = {
         },
       };
     },
+    // Plugin de redirecionamentos para URLs antigas
+    // Resolve destinos dinamicamente baseado no estado atual de docs/
+    // - Se artigo mudou de seção: aponta para nova localização
+    // - Se artigo foi removido: aponta para /docs/intro (fallback)
+    // Funciona em qualquer hosting estático (GitHub Pages, etc)
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        // Resolve redirecionamentos em tempo de build, não de arquivos estáticos
+        redirects: require('./scripts/resolve-redirects.js').resolveRedirects(),
+        createRedirects(existingPath) {
+          return undefined;
+        },
+      },
+    ],
   ],
   // themes: [
   //   ['@docusaurus/theme-classic', {customCss: [require.resolve('./src/css/custom.css')]}],
@@ -125,46 +126,58 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Docs',
+            title: 'Manual',
             items: [
               {
-                label: 'Tutorial',
+                label: 'Início',
                 to: '/docs/intro',
+              },
+              {
+                label: 'Manual oficial (WordPress)',
+                href: 'https://manual.facity.com.br',
               },
             ],
           },
           {
-            title: 'Redes',
+            title: 'Sistemas',
             items: [
               {
-                label: 'Nosso site',
-                href: 'https://www.facity.com.br',
+                label: 'Painel administrativo',
+                to: '/docs/category/painel-administrativo',
               },
               {
-                label: 'Facebook',
-                href: 'https://www.facebook.com/facitysistemas',
+                label: 'Facity POS',
+                to: '/docs/category/facity-pos',
+              },
+              {
+                label: 'App Garçom',
+                to: '/docs/category/app-garcom',
+              },
+              {
+                label: 'Link de Delivery',
+                to: '/docs/category/link-de-delivery',
+              },
+            ],
+          },
+          {
+            title: 'Facity',
+            items: [
+              {
+                label: 'Site oficial',
+                href: 'https://www.facity.com.br',
               },
               {
                 label: 'Instagram',
                 href: 'https://www.instagram.com/facitysistemas/',
               },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
               {
-                label: 'Manual',
-                href: 'https://manual.facity.com.br',
+                label: 'WhatsApp Suporte',
+                href: 'https://wa.me/5541996076903',
               },
-              // {
-              //   label: 'GitHub',
-              //   href: 'https://github.com/facebook/docusaurus',
-              // },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        copyright: `© ${new Date().getFullYear()} Facity Sistemas. Espelho automático do <a href="https://manual.facity.com.br" target="_blank" rel="noopener">Manual Facity</a>.`,
       },
       prism: {
         theme: prismThemes.github,

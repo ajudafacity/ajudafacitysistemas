@@ -1,0 +1,10 @@
+{
+  "label": "Configurações",
+  "position": 6,
+  "link": {
+    "type": "generated-index",
+    "title": "Configurações",
+    "description": "Ajuste os dados da loja, horários, formas de pagamento, taxas de entrega e o Facity POS.",
+    "slug": "/category/configuracoes"
+  }
+}
