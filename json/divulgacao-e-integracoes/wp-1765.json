@@ -1,17 +1,17 @@
 {
   "id": 1765,
-  "title": "Como as mensagens vão para o motoboy com as taxas configuradas?",
+  "title": "Como fazer o entregador receber o pedido e a localização do cliente",
   "slug": "como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas",
   "system": "divulgacao-e-integracoes",
   "systemLabel": "Divulgação e integrações",
   "wpUrl": "https://manual.facity.com.br/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas/",
   "docUrl": "/docs/divulgacao-e-integracoes/wp-1765",
   "categories": [
-    "Configurações"
+    "Divulgação e integrações"
   ],
   "tags": [],
   "datePublished": "2024-10-11T01:13:25",
-  "dateModified": "2024-10-11T22:45:55",
+  "dateModified": "2026-12-31T16:15:20",
   "content": "Passo 1: Acesse o Facity Controle * Abra o Facity Controle no seu computador. * Faça login com seu usuário e senha, ambos em letras minúsculas. Passo 2: Cadastrando o motoboy: * Clique em “usuários” e depois clique em “novo” Passo 3: Adicionando as informações: * Coloque o nome do motoboy; * Adicione o numero com o DDD; * Clique em próxima; Passo 4: Adicionando nome e senha: * Coloque o mesmo nome do motoboy; * Coloque uma senha e repita ela; * Clique em Próxima; Passo 5: Selecionando a função correta; * Clique em cima de Motoboy; * Clique em concluir para finalizar; Depois de concluir esses passos, vamos ver como as mensagens chegam ao motoboy. Para simular isso, você pode fazer um pedido de delivery seguindo os passos abaixo: Passo 1: Coloque o nome da sua empresa no navegador; Exemplo: nomedasuaempresa.facitydelivery.com.br * Clique em Delivery; * Selecione qualquer pedido do seu cardápio; * Siga os passos a passos até concluir o pedido; Passo 2: Aceitando o pedido e selecionando o motoboy no Facity Pos; * Aceite o pedido; * Clique no ícone de capacete para selecionar o Motoboy; * Selecione o Entregador/Motoboy; Passo 3: Chegando a mensagem: * Após selecionar o Motoboy; * Chegará uma mensagem com o pedido para ele e a localização do Google Maps; * Clicando no link o Motoboy vai ter as melhores rotas para chegar até o destino; Esse processo facilita a comunicação entre a empresa e o motoboy, tornando as entregas mais rápidas e eficientes. Com esses passos, fica mais simples gerenciar os entregadores e melhorar a experiência dos clientes.",
   "description": "Passo 1: Acesse o Facity Controle\n\n * Abra o Facity Controle no seu computador.\n * Faça login com seu usuário e senha, ambos em letras minúsculas.\n\nPasso 2: Cadastrando o motoboy:\n\n * Clique em “usuários” e depois clique em “novo”\n\nPasso 3: Adicionando as informações:\n\n * Coloque o nome do motoboy;\n"
 }

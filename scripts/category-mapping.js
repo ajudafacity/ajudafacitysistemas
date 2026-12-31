@@ -3,11 +3,11 @@
  * (mesmas áreas da página inicial do manual.facity.com.br).
  *
  * COMO FUNCIONA (nesta ordem):
- * a) Se o post tiver uma categoria do WordPress cujo slug é uma das áreas
- *    (o slug "impressora" do WP corresponde à área "impressao"), usa a primeira delas.
- * b) Senão, usa o mapa fixo por ID do post (postAreaById), gerado a partir da
- *    proposta de reorganização. Necessário enquanto o WordPress ainda usa as
- *    categorias antigas.
+ * a) Se o post tiver categorias do WordPress cujo slug é uma das áreas
+ *    (o slug "impressora" do WP corresponde à área "impressao"):
+ *    - uma só → usa essa área;
+ *    - várias → se postAreaById apontar para uma delas, usa o ID; senão a primeira.
+ * b) Senão, usa o mapa fixo por ID do post (postAreaById).
  * c) Senão, usa as categorias antigas do WordPress (legacyCategoryToArea).
  *    Em último caso, "comece-por-aqui".
  *
@@ -64,12 +64,11 @@ const categoryMapping = {
 
   // a) Slugs de categoria do WordPress que já são áreas.
   //    No WP a área Impressão mantém o slug "impressora".
-  //    ATENÇÃO: "configuracoes", "relatorios" e "impressora" também são slugs de
-  //    categorias ANTIGAS que ainda existem no WP. Enquanto a reorganização do WP
-  //    não acontecer, esses três slugs NÃO contam como área (senão 10 artigos
-  //    iriam para a área errada). Depois da reorganização, basta mudar
-  //    legacyAreaSlugsActive para true.
-  legacyAreaSlugsActive: false,
+  //    Com legacyAreaSlugsActive=true (após a reorganização do WP), os slugs
+  //    "configuracoes", "relatorios" e "impressora" também contam como área.
+  //    Se um post tiver várias categorias-área, e postAreaById apontar para uma
+  //    delas, usa o mapa por ID (área principal); senão, a primeira vence.
+  legacyAreaSlugsActive: true,
   ambiguousAreaSlugs: ['configuracoes', 'relatorios', 'impressora'],
 
   wpAreaSlugToArea: {
@@ -229,14 +228,26 @@ function getAreaForPost(wpPostId, categories = []) {
     normalizeSlug(typeof c === 'string' ? c : (c && (c.slug || c.name)) || '')
   );
 
-  // a) Categoria do WP que já é uma das áreas (a primeira vence)
+  // a) Categorias do WP que já são áreas
+  const matchedAreas = [];
   for (const slug of slugs) {
     if (categoryMapping.wpAreaSlugToArea[slug]) {
       if (!categoryMapping.legacyAreaSlugsActive && categoryMapping.ambiguousAreaSlugs.includes(slug)) {
         continue;
       }
-      return categoryMapping.wpAreaSlugToArea[slug];
+      const area = categoryMapping.wpAreaSlugToArea[slug];
+      if (!matchedAreas.includes(area)) matchedAreas.push(area);
     }
+  }
+  if (matchedAreas.length === 1) {
+    return matchedAreas[0];
+  }
+  if (matchedAreas.length > 1) {
+    const byIdAmong = categoryMapping.postAreaById[Number(wpPostId)];
+    if (byIdAmong && matchedAreas.includes(byIdAmong)) {
+      return byIdAmong;
+    }
+    return matchedAreas[0];
   }
 
   // b) Mapa fixo por ID
