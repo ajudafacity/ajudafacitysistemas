@@ -1,17 +1,17 @@
 {
   "id": 1643,
-  "title": "Como cadastrar seu Estoque no Facity Controle?",
+  "title": "Como cadastrar matérias-primas no estoque e vincular aos produtos",
   "slug": "como-cadastrar-seu-estoque-no-facity-controle",
   "system": "cardapio-e-produtos",
   "systemLabel": "Cardápio e produtos",
   "wpUrl": "https://manual.facity.com.br/como-cadastrar-seu-estoque-no-facity-controle/",
   "docUrl": "/docs/cardapio-e-produtos/wp-1643",
   "categories": [
-    "Cadastros"
+    "Cardápio e produtos"
   ],
   "tags": [],
   "datePublished": "2024-06-23T20:54:36",
-  "dateModified": "2024-06-23T20:54:36",
+  "dateModified": "2026-12-31T16:15:28",
   "content": "Passo 1: Acesse o Facity Controle * Abra o Facity Controle no seu computador. * Faça login com seu usuário e senha, ambos em letras minúsculas. Passo 2: Acesse o menu de Estoque * Clique em “Estoque”. * Selecione “Matérias-Primas”. Passo 3: Adicione uma nova matéria-prima * Clique em “Novo”. Passo 4: Cadastre cada produto * Preencha as informações: Nome do produto, quantidade e unidade. * Clique em “Ok” para salvar. * Repita para todos os produtos. Faça esse processo de cadastramento com todos os produtos do seu estoque primeiro para depois vincular ele ao produto já cadastrado no sistema. Exemplo de como colocar a “Quantidade”: Passo 5: Vincule o estoque aos produtos * Clique em “Produtos”. * Encontre o produto desejado e clique em “Editar”. Passo 6: Edite a entre em Ficha Técnica * Clique em “Ficha Técnica”. * Clique em “Novo”. Passo 7: Adicione a matéria-prima * Selecione a matéria-prima correspondente. * Insira a quantidade a ser diminuída (1.000 é igual a 1). * O produto está agora vinculado ao seu estoque. Passo 8: Adicione entradas de estoque * Vá para “Estoque” > “Entradas” > “Novo” > “Matérias-Primas”. * Clique em “Inserir” e preencha as informações. Pronto! Agora você sabe como cadastrar seu estoque no Facity Controle.",
   "description": "Passo 1: Acesse o Facity Controle\n\n * Abra o Facity Controle no seu computador.\n * Faça login com seu usuário e senha, ambos em letras minúsculas.\n\nPasso 2: Acesse o menu de Estoque\n\n * Clique em “Estoque”.\n * Selecione “Matérias-Primas”.\n\nPasso 3: Adicione uma nova matéria-prima\n\n * Clique em “Novo"
 }

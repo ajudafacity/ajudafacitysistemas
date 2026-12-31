@@ -1,17 +1,17 @@
 {
   "id": 1813,
-  "title": "Novos atalhos do teclado no Sistema Facity",
+  "title": "Como usar os atalhos do Facity POS para imprimir, transferir e bloquear mesas",
   "slug": "novos-atalhos-do-teclado-no-sistema-facity",
   "system": "operacao-diaria",
   "systemLabel": "Operação diária",
   "wpUrl": "https://manual.facity.com.br/novos-atalhos-do-teclado-no-sistema-facity/",
   "docUrl": "/docs/operacao-diaria/wp-1813",
   "categories": [
-    "Configurações"
+    "Operação diária"
   ],
   "tags": [],
   "datePublished": "2025-02-22T20:58:06",
-  "dateModified": "2025-02-22T20:58:06",
+  "dateModified": "2026-12-31T16:14:52",
   "content": "A nova atualização do sistema Facity traz atalhos de teclado que tornam o uso da plataforma mais ágil e prático. Confira como usá-los: Abrir o Facity POS: Primeiro, entre no sistema Facity POS. Imprimir uma Comanda: Para imprimir rapidamente, pressione as teclas ALT + P no seu teclado. Transferir uma Mesa: Quando precisar transferir uma mesa, basta pressionar ALT + T. Bloquear uma Mesa: Para bloquear uma mesa , pressione ALT + B. Esses atalhos são simples, mas vão ajudar a otimizar seu tempo enquanto usa o sistema!",
   "description": "A nova atualização do sistema Facity traz atalhos de teclado que tornam o uso da plataforma mais ágil e prático. Confira como usá-los:\n\nAbrir o Facity POS:\nPrimeiro, entre no sistema Facity POS.\n\nImprimir uma Comanda:\nPara imprimir rapidamente, pressione as teclas ALT + P no seu teclado.\n\nTransferir"
 }

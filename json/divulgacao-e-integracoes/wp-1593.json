@@ -1,17 +1,17 @@
 {
   "id": 1593,
-  "title": "Como integrar o Mercado Pago no Sistema Facity?",
+  "title": "Como integrar o Mercado Pago à Facity para receber pagamentos por Pix",
   "slug": "como-integrar-o-mercado-pago-no-sistema-facity",
   "system": "divulgacao-e-integracoes",
   "systemLabel": "Divulgação e integrações",
   "wpUrl": "https://manual.facity.com.br/como-integrar-o-mercado-pago-no-sistema-facity/",
   "docUrl": "/docs/divulgacao-e-integracoes/wp-1593",
   "categories": [
-    "Integrações"
+    "Divulgação e integrações"
   ],
   "tags": [],
   "datePublished": "2024-05-03T19:30:13",
-  "dateModified": "2025-11-20T22:51:33",
+  "dateModified": "2026-12-31T16:16:02",
   "content": "LEMBRETE IMPORTANTE: CRIAÇÃO DE CHAVE ALEATÓRIA NO MERCADO PAGO Passos para Criar a Chave Aleatória: 1. Após criar sua conta no Mercado Pago, siga os seguintes passos: * Acesse a seção “Área PIX” * Clique em “Gerenciar chaves PIX” * Selecione “Cadastrar chave” * Escolha “Chave Aleatória” * Confirme e finalize o processo Importância da Chave Aleatória: É fundamental criar esta chave antes de prosseguir com o processo de vinculação ao Sistema Facity. Isso evita possíveis erros ou problemas na integração. Integrar o Mercado Pago ao sistema Facity é simples e rápido, seguindo estes passos: Passo 1: Abra o Facity Controle no seu computador e insira o nome da empresa, login e senha, utilizando letras minúsculas. Passo 2: No menu lateral à esquerda, clique em “Integrações” e depois em “Mercado Pago”. Passo 3: Clique em “Renovar”. Caso seja solicitada uma senha, entre em contato com o Suporte Facity para obtê-la e continuar com a integração de forma tranquila. Passo 4: Se você já possui uma conta no Mercado Pago, insira o email da sua conta e clique em “Ok” para prosseguir. Se não possui uma conta, siga o link fornecido para criar uma conta no Mercado Pago. 👉 https://manual.facity.com.br/como-criar-uma-conta-no-mercado-pago/ [http://👉 https://manual.facity.com.br/como-criar-uma-conta-no-mercado-pago/] Passo 5: Clique em “Autorizar” para prosseguir com a integração. Passo 6: Após clicar em autorizar, uma nova página será aberta no seu navegador. Siga as etapas para entrar na sua conta do Mercado Pago: * Coloque seu E-mail; * Coloque sua senha; * Clique em “Iniciar sessão” Passo 7: Clique na caixa que aparece no final do texto e depois em “continuar”. Passo 8: Selecione “Autorizar este aplicativo”. Passo 9: Após autorizar, uma tela de confirmação irá aparecer, concluindo a integração. Passo 10: Para ativar essa forma de pagamento: * Volte para o Facity Controle; * Clique em configurações; * Selecione Forma de pagamento; Passo 11: Após realizar a integração, a opção “Pix Online” estará disponível. Para ativá-la, clique em “Ativar”. Com este simples e objetivo passo a passo, você pode integrar facilmente o Mercado Pago ao seu sistema Facity.",
   "description": "LEMBRETE IMPORTANTE: CRIAÇÃO DE CHAVE ALEATÓRIA NO MERCADO PAGO\n\nPassos para Criar a Chave Aleatória:\n\n 1. Após criar sua conta no Mercado Pago, siga os seguintes passos:\n    * Acesse a seção “Área PIX”\n    * Clique em “Gerenciar chaves PIX”\n    * Selecione “Cadastrar chave”\n    * Escolha “Chave Ale"
 }
