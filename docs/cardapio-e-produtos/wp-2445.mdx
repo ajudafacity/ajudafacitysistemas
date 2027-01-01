@@ -1,0 +1,525 @@
+---
+title: "Como cadastrar combos na Facity: guia completo (com exemplo real)"
+description: "GUIA COMPLETO: CADASTRO DE COMBO DO INÍCIO AO FIM Neste guia, vamos cadastrar um combo completo na Facity, do começo ao fim: criar o combo, colocar a foto, i..."
+slug: wp-2445
+sidebar_label: "Como cadastrar combos na Facity: guia completo (com exemplo real)"
+sidebar_position: 2445
+keywords:
+  - cardapio-e-produtos
+  - facity
+  - cardápio e produtos
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-cadastrar-combos-facity-guia-completo/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/cardapio-e-produtos">{"Cardápio e produtos"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    
+<style>.entry-content h2[id],.post-content h2[id],h2[id]{scroll-margin-top:130px}</style>
+
+
+
+<h2 class="wp-block-heading" id="inicio">Guia completo: cadastro de combo do início ao fim</h2>
+
+
+
+<p>Neste guia, vamos cadastrar um combo completo na Facity, do começo ao fim: criar o combo, colocar a foto, incluir os produtos, conferir o preço e definir quando ele pode ser vendido. No final, vamos montar o combo no <strong>Link de Delivery</strong> para conferir como ele aparece para o cliente.</p>
+
+
+
+<p>Você pode seguir o guia inteiro, na ordem, ou ir direto à parte que precisa. Cada seção funciona sozinha e avisa o que já precisa estar pronto antes.</p>
+
+
+
+<h3 class="wp-block-heading">Nosso exemplo</h3>
+
+
+
+<p>Vamos montar um combo para uma pessoa, com uma pizza broto e um refrigerante:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Nome:</strong> Combo Pizza Individual</li>
+<li><strong>Descrição:</strong> Pizza broto de um sabor tradicional + Coca-Cola. Ideal para uma pessoa.</li>
+<li><strong>Seção:</strong> Pizzas Artesanais</li>
+<li><strong>Itens do combo:</strong> Pizza Artesanal, tamanho Broto, da classe Tradicionais, por <strong>R$ 27,00</strong>, e Coca-Cola por <strong>R$ 7,00</strong>.</li>
+<li><strong>Preço do combo:</strong> <strong>R$ 34,00</strong>, que é a soma de R$ 27,00 + R$ 7,00.</li></ul>
+
+
+
+<p>Separados, a Pizza Artesanal Broto tradicional custa R$ 30,00 e a Coca-Cola custa R$ 9,90, total de R$ 39,90. No combo, o cliente paga R$ 34,00. Use os produtos, a seção e os preços da sua loja. O passo a passo é o mesmo.</p>
+
+
+
+<h2 class="wp-block-heading" id="indice">Índice</h2>
+
+
+
+<ol class="wp-block-list"><li><a href="#o-que-e-combo">O que é um combo</a>: a diferença entre combo e produto, e o que precisa estar cadastrado antes.</li>
+<li><a href="#criar-combo">Criar o combo</a>: abrir a tela de Combos e cadastrar o nome, a descrição e a seção.</li>
+<li><a href="#foto">Foto do combo</a>: colocar a foto e salvar.</li>
+<li><a href="#itens-e-precos">Itens e preços</a>: adicionar a pizza e a Coca-Cola e conferir o preço de R$ 34,00.</li>
+<li><a href="#disponibilidade">Disponibilidade</a>: escolher quando o combo pode ser vendido e como desativá-lo.</li>
+<li><a href="#resultado">Resultado no Delivery</a>: o cliente escolhe o sabor da pizza e o combo chega ao carrinho por R$ 34,00.</li>
+<li><a href="#duvidas">Dúvidas frequentes</a>.</li></ol>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="o-que-e-combo">O que é um combo</h2>
+
+
+
+<p>Esta é a primeira parte do guia. Você ainda não precisa ter criado nada do combo. Precisa apenas ter, já cadastrados, os produtos que vão entrar nele.</p>
+
+
+
+<p>Um <strong>combo</strong> junta produtos que já existem no seu cardápio e vende tudo junto por um preço combinado. No nosso exemplo, o Combo Pizza Individual junta a Pizza Artesanal Broto e a Coca-Cola.</p>
+
+
+
+<p>O combo <strong>não</strong> é cadastrado em Produtos. Ele tem um cadastro próprio, em <strong>CARDÁPIO</strong> e depois <strong>3 Combos</strong>. A pizza, por exemplo, é um produto. O combo usa essa pizza e a Coca-Cola, que já precisam estar cadastradas.</p>
+
+
+
+<h3 class="wp-block-heading">Antes de começar</h3>
+
+
+
+<ul class="wp-block-list"><li>Tenha cadastrados os produtos que vão entrar no combo. No exemplo, a <strong>Pizza Artesanal</strong>, com o tamanho Broto e a classe Tradicionais, e a <strong>Coca-Cola</strong>.</li>
+<li>Tenha uma seção ativa onde o combo vai aparecer. No exemplo, usamos <strong>Pizzas Artesanais</strong>. Se a seção estiver inativa, o combo não aparece para o cliente.</li>
+<li>Deixe salva no computador a foto que você quer usar no combo.</li></ul>
+
+
+
+<p>Os itens do combo são <strong>fixos</strong>. O cliente não troca a Coca-Cola por outra bebida dentro deste combo. Ele pode escolher o sabor da pizza, porque a pizza já tem sabores cadastrados. Se você quiser deixar o cliente escolher a bebida, veja a dúvida sobre isso em <a href="#duvidas">Dúvidas frequentes</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="criar-combo">Criar o combo</h2>
+
+
+
+<p>Para esta parte, os produtos do combo e a seção já precisam existir. Se quiser entender antes o que é um combo, veja <a href="#o-que-e-combo">O que é um combo</a>.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Abrir a tela de Combos</h3>
+
+
+
+<ol class="wp-block-list"><li>Entre no Painel Administrativo da sua loja.</li>
+<li>No menu escuro da esquerda, clique em <strong>CARDÁPIO</strong>. O menu abre e mostra as opções.</li>
+<li>Clique em <strong>Combos</strong> (na tela, aparece como <strong>3 Combos</strong>).</li>
+<li>A tela <strong>Combos</strong> abre, com a lista dos combos que já existem na sua loja.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_01_abrir_combos.webp" alt="Animação no Painel da Facity abrindo o menu CARDÁPIO e clicando em Combos para abrir a lista de combos" width="1280" height="714"/><figcaption class="wp-element-caption">No menu da esquerda, clique em CARDÁPIO e depois em Combos.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Cadastrar o Combo Pizza Individual</h3>
+
+
+
+<ol class="wp-block-list"><li>Na tela <strong>Combos</strong>, clique no botão <strong>NOVO COMBO</strong>, no alto da tela, à direita.</li>
+<li>Abre a janela <strong>Combo</strong>. Clique no campo <strong>Nome*</strong> e digite <code>Combo Pizza Individual</code>.</li>
+<li>Clique no campo <strong>Descrição</strong> e digite <code>Pizza broto de um sabor tradicional + Coca-Cola. Ideal para uma pessoa.</code> A descrição é opcional, mas ajuda o cliente a entender o que vem no combo.</li>
+<li>Os campos <strong>Código</strong> e <strong>Código de Barras</strong> podem ficar vazios.</li>
+<li>Clique no campo <strong>Unidade*</strong> e confira se está selecionado <strong>Unidade</strong>.</li>
+<li>Clique no campo <strong>Seção*</strong>, role a lista e escolha <strong>Pizzas Artesanais</strong>. <strong>Confira essa escolha</strong>: o campo pode vir com outra seção, e o combo precisa ficar na seção certa e ativa.</li>
+<li>Deixe <strong>Tipo de Entrega*</strong> como <strong>Normal</strong>, <strong>Permite quantidade*</strong> como <strong>Sim</strong> e <strong>Status*</strong> como <strong>Ativo</strong>. Esses já são os valores que vêm preenchidos.</li>
+<li>Clique no botão azul <strong>OK</strong>.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong> para fechá-la.</li>
+<li>Confira se <strong>Combo Pizza Individual</strong> aparece na lista. Neste momento, o preço aparece como <strong>R$ 0,00</strong>, porque os produtos ainda não foram adicionados. Isso é normal.</li></ol>
+
+
+
+<p>A janela de criação não tem campo de preço nem campo de foto. O preço será formado pelos produtos, na seção <a href="#itens-e-precos">Itens e preços</a>. A foto é colocada depois, na edição do combo.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_02_criar_combo.webp" alt="Animação clicando em NOVO COMBO, digitando Combo Pizza Individual e a descrição, escolhendo a seção Pizzas Artesanais e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO COMBO, preencha o nome e a descrição, escolha a seção Pizzas Artesanais e clique em OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 3 — Abrir o combo para editar</h3>
+
+
+
+<ol class="wp-block-list"><li>Na lista de combos, encontre a linha <strong>Combo Pizza Individual</strong>.</li>
+<li>Na coluna <strong>AÇÕES</strong>, à direita, clique no <strong>lápis verde (Editar)</strong>.</li>
+<li>A tela de edição abre, com três abas no alto: <strong>COMBO</strong>, <strong>DISPONIBILIDADE</strong> e <strong>PRODUTOS</strong>.</li>
+<li>Clique na aba <strong>PRODUTOS</strong>. A lista ainda está vazia, porque nenhum produto foi adicionado.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_03_abrir_edicao.webp" alt="Animação clicando no lápis verde do Combo Pizza Individual e abrindo a aba PRODUTOS, ainda vazia" width="1280" height="714"/><figcaption class="wp-element-caption">Abra o combo pelo lápis verde e clique na aba PRODUTOS.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="foto">Foto do combo</h2>
+
+
+
+<p>Para esta parte, você já precisa ter criado o combo. Se ainda não criou, veja <a href="#criar-combo">Criar o combo</a>. A foto só pode ser colocada depois que o combo existe, na tela de edição.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Escolher a foto e salvar</h3>
+
+
+
+<ol class="wp-block-list"><li>Na edição do <strong>Combo Pizza Individual</strong>, clique na aba <strong>COMBO</strong>.</li>
+<li>No alto, à esquerda, encontre o quadro <strong>Imagem do Produto</strong>. Clique em <strong>SELECIONAR</strong>.</li>
+<li>Abre a janela para escolher a imagem. Clique em <strong>SELECIONAR IMAGEM</strong>.</li>
+<li>Na janela do seu computador, procure a foto do combo, clique nela e confirme.</li>
+<li>A foto aparece na janela de recorte. Confira se o combo inteiro está dentro da área de recorte.</li>
+<li>Clique em <strong>CONCLUIR</strong>. Se quiser desistir, use <strong>CANCELAR</strong>.</li>
+<li>Confira se a foto aparece no quadro <strong>Imagem do Produto</strong>.</li>
+<li>Clique em <strong>SALVAR</strong>, na parte de baixo da página. <strong>Esse clique é obrigatório</strong>: sem ele, a foto não fica guardada.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong> para fechá-la.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_04_adicionar_foto_salvar.webp" alt="Animação na aba COMBO clicando em SELECIONAR, escolhendo a foto do combo, clicando em CONCLUIR e depois em SALVAR" width="1280" height="714"/><figcaption class="wp-element-caption">Na aba COMBO, clique em SELECIONAR, escolha a foto, clique em CONCLUIR e depois em SALVAR.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="itens-e-precos">Itens e preços</h2>
+
+
+
+<p>Para esta parte, você já precisa ter o combo criado. Se ainda não criou, veja <a href="#criar-combo">Criar o combo</a>. Os produtos que vão entrar no combo também já precisam estar cadastrados.</p>
+
+
+
+<p>O preço do combo é a <strong>soma dos valores que você define para cada item dentro do combo</strong>. Esses valores podem ser diferentes do preço normal do produto. No exemplo, a pizza entra por R$ 27,00 e a Coca-Cola por R$ 7,00. O combo fica <strong>R$ 34,00</strong>.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Adicionar a pizza</h3>
+
+
+
+<ol class="wp-block-list"><li>Na edição do combo, clique na aba <strong>PRODUTOS</strong>.</li>
+<li>Clique no botão <strong>NOVO</strong>.</li>
+<li>Abre a janela <strong>Produto</strong>. Clique no campo <strong>Produto*</strong>, digite <code>Pizza Artesanal</code> e clique em <strong>Pizza Artesanal</strong>.</li>
+<li>Como a pizza tem tamanhos, aparecem os campos <strong>Tamanho</strong> e <strong>Classe</strong>.</li>
+<li>Em <strong>Tamanho</strong>, escolha <strong>Broto</strong>.</li>
+<li>Em <strong>Classe</strong>, escolha <strong>Tradicionais</strong>. Assim, o cliente poderá escolher um sabor dessa classe, como Calabresa ou Margherita.</li>
+<li>O campo <strong>Preço*</strong> veio com <strong>25,00</strong>. Apague esse valor e digite somente <code>2700</code>. O sistema mostra <strong>27,00</strong>.</li>
+<li>Deixe o <strong>Status</strong> como <strong>Ativo</strong>.</li>
+<li>Clique em <strong>OK</strong>.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong>.</li>
+<li>Confira se a lista mostra <strong>Pizza Artesanal (Broto)</strong>, com preço <strong>R$ 27,00</strong> e status <strong>Ativo</strong>.</li></ol>
+
+
+
+<p><strong>Atenção:</strong> escolher o tamanho não muda o preço sozinho. Confira o campo <strong>Preço*</strong> e informe o valor que esse item terá dentro do combo.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_05_adicionar_pizza.webp" alt="Animação na aba PRODUTOS clicando em NOVO, escolhendo Pizza Artesanal, tamanho Broto e classe Tradicionais, informando o preço 27,00 e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO, escolha a Pizza Artesanal, o tamanho Broto e a classe Tradicionais, informe 27,00 e clique em OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Adicionar a Coca-Cola</h3>
+
+
+
+<ol class="wp-block-list"><li>Ainda na aba <strong>PRODUTOS</strong>, clique novamente em <strong>NOVO</strong>.</li>
+<li>No campo <strong>Produto*</strong>, digite <code>Coca-Cola</code> e clique em <strong>Coca-Cola</strong>.</li>
+<li>O campo <strong>Preço*</strong> veio com o preço normal da bebida, <strong>9,90</strong>. Apague esse valor e digite somente <code>700</code>. O sistema mostra <strong>7,00</strong>.</li>
+<li>Deixe o <strong>Status</strong> como <strong>Ativo</strong>.</li>
+<li>Clique em <strong>OK</strong>.</li>
+<li>Na mensagem de confirmação, clique em <strong>OK</strong>.</li>
+<li>Confira a lista: <strong>Pizza Artesanal (Broto) — R$ 27,00</strong> e <strong>Coca-Cola — R$ 7,00</strong>, as duas <strong>Ativo</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_06_adicionar_coca_cola.webp" alt="Animação clicando em NOVO, escolhendo Coca-Cola, alterando o preço de 9,90 para 7,00 e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO, escolha a Coca-Cola, altere o preço para 7,00 e clique em OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 3 — Conferir o preço do combo</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique na aba <strong>COMBO</strong>.</li>
+<li>Confira o campo <strong>Preço</strong>. Ele mostra <strong>34,00</strong>.</li>
+<li>Esse campo não pode ser digitado. O sistema soma sozinho os preços dos itens: R$ 27,00 + R$ 7,00 = R$ 34,00.</li>
+<li>Confira também se <strong>Permitir balcão</strong>, <strong>Permitir na mesa</strong>, <strong>Permitir na venda direta</strong> e <strong>Permitir delivery</strong> estão <strong>Ativo</strong>, para o combo aparecer nesses lugares.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_07_conferir_preco.webp" alt="Animação abrindo a aba COMBO e mostrando o preço calculado de 34,00 e os locais de venda ativos" width="1280" height="714"/><figcaption class="wp-element-caption">Na aba COMBO, confira o preço de 34,00 e se os locais de venda estão ativos.</figcaption></figure>
+
+
+
+<p>Para mudar o preço do combo, altere o valor de cada item dentro dele. Não existe um campo separado para digitar o preço fechado do combo.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="disponibilidade">Disponibilidade</h2>
+
+
+
+<p>Para esta parte, você já precisa ter o combo criado. Se ainda não criou, veja <a href="#criar-combo">Criar o combo</a>. O ideal é também já ter colocado os itens, para o combo não ficar com preço R$ 0,00.</p>
+
+
+
+<p>A disponibilidade diz <strong>em que momentos</strong> o cliente pode comprar o combo. No nosso exemplo, o combo fica disponível sempre.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Deixar o combo sempre disponível</h3>
+
+
+
+<ol class="wp-block-list"><li>Na edição do combo, clique na aba <strong>DISPONIBILIDADE</strong>.</li>
+<li>A tela mostra o texto <strong>"Aqui você define em que momentos os clientes poderão comprar este item"</strong>.</li>
+<li>Há duas opções: <strong>Sempre Disponível</strong> e <strong>Disponível em dias e horários específicos</strong>.</li>
+<li>Se você escolher dias e horários específicos, aparecem os campos para marcar os dias e o horário. Use essa opção só se o combo for vendido apenas em alguns dias, como uma promoção de terça.</li>
+<li>No nosso exemplo, deixe marcado <strong>Sempre Disponível</strong>.</li>
+<li>Clique em <strong>SALVAR</strong>.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_08_definir_disponibilidade.webp" alt="Animação na aba DISPONIBILIDADE mostrando a opção de dias e horários específicos, voltando para Sempre Disponível e clicando em SALVAR" width="1280" height="714"/><figcaption class="wp-element-caption">Na aba DISPONIBILIDADE, deixe Sempre Disponível e clique em SALVAR.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Como desativar o combo</h3>
+
+
+
+<p>Se quiser tirar o combo do cardápio sem apagá-lo, desative-o. Assim você pode ativá-lo de novo depois.</p>
+
+
+
+<ol class="wp-block-list"><li>Abra a lista <strong>Combos</strong> e clique no <strong>lápis verde</strong> do combo.</li>
+<li>Na aba <strong>COMBO</strong>, encontre o campo <strong>Status</strong>.</li>
+<li>Para desativar, escolha <strong>Inativo</strong>. No exemplo, o combo continuou <strong>Ativo</strong>, porque ele deve seguir à venda.</li>
+<li>Clique em <strong>SALVAR</strong>.</li>
+<li>Na mensagem de confirmação, clique em <strong>OK</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_12_status_do_combo.webp" alt="Animação abrindo o campo Status do combo, mostrando as opções Ativo e Inativo, mantendo Ativo e clicando em SALVAR" width="1280" height="714"/><figcaption class="wp-element-caption">No campo Status, escolha Inativo para tirar o combo do cardápio, ou mantenha Ativo para continuar vendendo. Depois clique em SALVAR.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="resultado">Resultado no Delivery</h2>
+
+
+
+<p>Para conferir o resultado, o combo já precisa estar completo: criado, com foto, com os itens e com o preço somado. Se faltar alguma parte, volte pelo <a href="#indice">índice</a>.</p>
+
+
+
+<p>Você não precisa cadastrar o combo de novo em cada aplicativo. O mesmo cadastro aparece no Link de Delivery e também nos outros aplicativos da Facity, como o App Garçom e o Facity POS. Abaixo, vamos montar o combo no Link de Delivery, sem finalizar o pedido.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Abrir o combo e escolher o sabor da pizza</h3>
+
+
+
+<ol class="wp-block-list"><li>Abra o Link de Delivery da sua loja. Se aparecer a tela de boas-vindas, escolha <strong>Delivery</strong> ou <strong>Vou Buscar</strong>.</li>
+<li>Na tela <strong>Seções</strong>, clique em <strong>Pizzas Artesanais</strong>.</li>
+<li>Confira o card <strong>Combo Pizza Individual</strong>, com a descrição, a foto e o preço <strong>R$ 34,00</strong>, e clique nele.</li>
+<li>A montagem do combo abre, com as etapas <strong>1 Pizza Artesanal</strong>, <strong>2 Coca-Cola</strong> e <strong>3 Revisão</strong>.</li>
+<li>Na pizza, aparece <strong>Tamanho: Broto</strong> e o texto <strong>"Escolha o sabor"</strong>. Clique em <strong>Escolher sabor</strong>.</li>
+<li>Aparece <strong>"Selecione até 1 sabor"</strong>, com os sabores da classe Tradicionais: <strong>Margherita</strong> e <strong>Calabresa</strong>.</li>
+<li>Clique em <strong>Calabresa</strong>.</li>
+<li>Na etapa seguinte, a Calabresa aparece escolhida. Se quiser, o cliente pode incluir adicionais ou observações. Clique em <strong>PROXIMO</strong>.</li>
+<li>Na etapa de opções da pizza, o cliente pode escolher borda ou adicionais, se quiser. No exemplo, não escolhemos nenhum. Clique em <strong>PROXIMO</strong>.</li>
+<li>Confira a revisão da pizza, com o sabor <strong>Calabresa</strong>, e clique em <strong>CONCLUIR</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_09_delivery_escolher_sabor.webp" alt="Animação no Link de Delivery abrindo Pizzas Artesanais, clicando no Combo Pizza Individual, escolhendo o sabor Calabresa e concluindo a pizza do combo" width="1280" height="714"/><figcaption class="wp-element-caption">Abra o Combo Pizza Individual, clique em Escolher sabor, escolha Calabresa e conclua a pizza do combo.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Conferir a Coca-Cola, a revisão e o carrinho</h3>
+
+
+
+<ol class="wp-block-list"><li>A próxima etapa mostra <strong>1x Coca-Cola</strong> e o campo <strong>"Alguma observação?"</strong>. A bebida já faz parte do combo; o cliente não escolhe outra.</li>
+<li>Clique em <strong>PROXIMO</strong>.</li>
+<li>Na <strong>Revisão</strong>, confira <strong>Produtos do combo</strong>: <strong>Pizza Artesanal</strong>, <strong>"Tamanho: Broto · 4 fatias · até 1 sabor"</strong>, <strong>Sabores: Calabresa</strong> e <strong>Coca-Cola</strong>.</li>
+<li>Confira o <strong>Total: R$ 34,00</strong>.</li>
+<li>Clique em <strong>CONCLUIR</strong>.</li>
+<li>O <strong>Carrinho</strong> abre. Confira o bloco <strong>Combo</strong>, com <strong>Combo Pizza Individual — R$ 34,00</strong>, a pizza Broto com sabor Calabresa e a Coca-Cola.</li>
+<li>Confira também o <strong>Total: R$ 34,00</strong> no carrinho. Neste exemplo, o carrinho estava vazio antes, então o total é só o do combo.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/comboc_10_delivery_revisao_carrinho.webp" alt="Animação passando pela Coca-Cola do combo, conferindo a revisão com total de R$ 34,00 e abrindo o carrinho com o Combo Pizza Individual e total de R$ 34,00" width="1280" height="714"/><figcaption class="wp-element-caption">Confira a Coca-Cola, a revisão com total de R$ 34,00 e o carrinho, também com total de R$ 34,00.</figcaption></figure>
+
+
+
+<p>Pronto! O combo está cadastrado e aparece para o cliente com a foto, os itens e o preço de R$ 34,00.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="duvidas">Dúvidas frequentes</h2>
+
+
+
+<p><strong>1. O combo é cadastrado em Produtos?</strong><br/>Não. O combo tem cadastro próprio, em <strong>CARDÁPIO</strong> e depois <strong>Combos</strong>. Em Produtos não existe um tipo chamado Combo. Os produtos que entram no combo precisam estar cadastrados antes, em Produtos.</p>
+
+
+
+<p><strong>2. Por que o combo aparece com R$ 0,00 logo depois de criado?</strong><br/>Porque ainda não há produtos dentro dele. Depois que você adiciona os itens, o preço passa a ser a soma deles. No exemplo, R$ 27,00 + R$ 7,00 = R$ 34,00.</p>
+
+
+
+<p><strong>3. Como mudo o preço do combo?</strong><br/>Altere o preço de cada item dentro do combo, na aba <strong>PRODUTOS</strong>. O campo <strong>Preço</strong> da aba <strong>COMBO</strong> só mostra a soma e não pode ser digitado.</p>
+
+
+
+<p><strong>4. O cliente pode escolher a bebida do combo?</strong><br/>Não neste cadastro. Os itens do combo são fixos: no exemplo, a bebida é sempre a Coca-Cola. O cliente escolhe apenas o que já existe dentro de cada produto, como o sabor da pizza. Uma alternativa simples é criar um produto, por exemplo <strong>Refrigerantes</strong>, com um grupo de opções chamado <strong>Escolha a bebida</strong>, e colocar esse produto dentro do combo. O passo a passo dessa ideia está em <a href="https://manual.facity.com.br/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo/">Como adicionar vários sabores de refrigerante ao seu combo</a>. Outra alternativa é criar um combo para cada bebida.</p>
+
+
+
+<p><strong>5. O cliente escolhe o sabor da pizza do combo?</strong><br/>Sim. No Delivery, ele clica em <strong>Escolher sabor</strong> e escolhe um sabor da classe definida no item, no exemplo a classe Tradicionais.</p>
+
+
+
+<p><strong>6. O preço do item dentro do combo precisa ser igual ao preço normal?</strong><br/>Não. Ao adicionar o item, o sistema sugere o preço normal, mas você pode alterar. No exemplo, a Coca-Cola veio com 9,90 e foi alterada para 7,00, e a pizza foi colocada por 27,00.</p>
+
+
+
+<p><strong>7. O combo não aparece no Delivery. O que conferir?</strong><br/>Confira se o combo está <strong>Ativo</strong>, se a seção dele também está ativa e se <strong>Permitir delivery</strong> está <strong>Ativo</strong>. Confira também a aba <strong>DISPONIBILIDADE</strong>: se houver dias e horários específicos, o combo só aparece nesses momentos.</p>
+
+
+
+<p><strong>8. Como tiro o combo do cardápio sem apagar?</strong><br/>Abra o combo pelo lápis verde, mude o <strong>Status</strong> para <strong>Inativo</strong> e clique em <strong>SALVAR</strong>. Veja <a href="#disponibilidade">Disponibilidade</a>.</p>
+
+
+
+<p><strong>9. Onde coloco a foto do combo?</strong><br/>A janela de criação não tem foto. Depois de criar o combo, abra-o pelo lápis verde, vá na aba <strong>COMBO</strong>, clique em <strong>SELECIONAR</strong>, escolha a foto, clique em <strong>CONCLUIR</strong> e depois em <strong>SALVAR</strong>. Veja <a href="#foto">Foto do combo</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p style="font-size:13px;color:#777">Foto da pizza usada na imagem do combo: <a href="https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg">"Pizza Margherita"</a>, de Valerio Capello, via Wikimedia Commons, licença <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+
+
+<div class="facity-ia-ref" hidden aria-hidden="true" style="display:none">
+<h2>Referência técnica: guia completo de combos</h2>
+<h3>Âncoras do artigo (links para enviar ao cliente)</h3>
+<ul>
+<li>#o-que-e-combo: o que é combo, cadastro próprio em CARDÁPIO, 3 Combos, produtos que precisam existir antes, itens fixos.</li>
+<li>#criar-combo: abrir Combos, NOVO COMBO, nome, descrição, seção, OK; abrir edição pelo lápis verde.</li>
+<li>#foto: aba COMBO, Imagem do Produto, SELECIONAR, SELECIONAR IMAGEM, CONCLUIR, SALVAR.</li>
+<li>#itens-e-precos: aba PRODUTOS, NOVO, Pizza Artesanal Broto Tradicionais R$ 27,00, Coca-Cola R$ 7,00, preço somado R$ 34,00.</li>
+<li>#disponibilidade: aba DISPONIBILIDADE, Sempre Disponível, e como desativar pelo Status Inativo.</li>
+<li>#resultado: Delivery, escolha do sabor Calabresa, revisão e carrinho com total R$ 34,00.</li>
+<li>#duvidas: dúvidas frequentes, inclusive bebida à escolha.</li>
+<li>#indice: índice no topo.</li>
+</ul>
+<h3>Rotas do Painel</h3>
+<ul>
+<li>Combos: /admin/combos</li>
+<li>Editar combo: /admin/combos/edit/{id}</li>
+<li>Combo do exemplo: /admin/combos/edit/5c69df50-a01e-4bbd-ac47-f5b7c0bcb6c4</li>
+</ul>
+<h3>Nomes exatos</h3>
+<ul>
+<li>Menu: CARDÁPIO, 3 Combos. Lista Combos: RECARREGAR, NOVO COMBO. Colunas NOME, DESCRIÇÃO, NOME (a terceira é o preço) e AÇÕES.</li>
+<li>Janela Combo: Nome*, Descrição, Código, Código de Barras, Unidade*, Seção*, Tipo de Entrega* (Normal/Grátis), Permite quantidade* (Sim/Não), Status* (Ativo/Inativo). Sem preço e sem foto. CANCEL e OK.</li>
+<li>Edição: abas COMBO, DISPONIBILIDADE, PRODUTOS.</li>
+<li>Aba COMBO: Imagem do Produto (SELECIONAR, REMOVER), Nome*, Descrição, Código, Código de Barras, Preço (desabilitado), Unidade, Seção, Tipo de Entrega, Permite quantidade, Permitir balcão, Permitir na mesa, Permitir na venda direta, Permitir delivery, Destacar, Status, SALVAR.</li>
+<li>Aba PRODUTOS: NOVO. Janela Produto: Produto*, Status, Preço*. Para composto aparecem Tamanho e Classe. Preço 0,00 é recusado.</li>
+<li>Aba DISPONIBILIDADE: "Aqui você define em que momentos os clientes poderão comprar este item". Sempre Disponível ou Disponível em dias e horários específicos.</li>
+<li>Delivery: card Combo Pizza Individual, R$ 34,00. Etapas 1 Pizza Artesanal, 2 Coca-Cola, 3 Revisão. "Escolher sabor", "Selecione até 1 sabor". Revisão "Total: R$34.00". Carrinho "Total: R$ 34,00".</li>
+</ul>
+<h3>Regra de preço</h3>
+<ul>
+<li>Preço do combo = soma dos preços definidos para cada produto dentro do combo. O campo Preço da aba COMBO é somente leitura.</li>
+<li>Exemplo: Pizza Artesanal Broto R$ 27,00 + Coca-Cola R$ 7,00 = R$ 34,00.</li>
+<li>Avulsos: Broto tradicional R$ 30,00 + Coca-Cola R$ 9,90 = R$ 39,90.</li>
+<li>Adicionais pagos do produto somam ao combo.</li>
+<li>Itens fixos. Não há escolha entre produtos diferentes dentro do combo. Alternativa documentada: produto com grupo de opcionais, artigo https://manual.facity.com.br/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo/</li>
+</ul>
+<h3>Gravação</h3>
+<ul>
+<li>Clipes 09 e 10 do Delivery foram regravados em sessão nova, carrinho vazio, total R$ 34,00. Pedido não finalizado.</li>
+<li>Clipe 11 do Garçom termina no diálogo da mesa e não mostra o combo. Não foi incluído como demonstração.</li>
+<li>POS não foi gravado.</li>
+</ul>
+</div>
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+
+  ` }} />
+</>

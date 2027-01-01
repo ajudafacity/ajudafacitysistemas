@@ -1,0 +1,958 @@
+---
+title: "Como cadastrar pizza na Facity: guia completo (tamanhos, sabores, preços e bordas)"
+description: "GUIA COMPLETO: CADASTRO DE PIZZA DO INÍCIO AO FIM Neste guia, vamos cadastrar uma pizza completa na Facity, do começo ao fim: a seção, o produto com foto, os..."
+slug: wp-2406
+sidebar_label: "Como cadastrar pizza na Facity: guia completo (tamanhos, sabores, preços e bordas)"
+sidebar_position: 2406
+keywords:
+  - cardapio-e-produtos
+  - facity
+  - cardápio e produtos
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-cadastrar-pizza-facity-guia-completo/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/cardapio-e-produtos">{"Cardápio e produtos"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    <style>.entry-content h2[id],.post-content h2[id],h2[id]{scroll-margin-top:130px}</style>
+
+
+<h2 class="wp-block-heading" id="inicio">Guia completo: cadastro de pizza do início ao fim</h2>
+
+
+
+<p>Neste guia, vamos cadastrar uma pizza completa na Facity, do começo ao fim: a seção, o produto com foto, os <strong>tamanhos</strong>, os <strong>sabores</strong>, os <strong>preços</strong> e as <strong>bordas e adicionais</strong>. No final, vamos montar um pedido de exemplo no <strong>Link de Delivery</strong> e no <strong>App Garçom</strong> para conferir se tudo aparece certo para o cliente e para o garçom.</p>
+
+
+
+<p>Você pode seguir o guia inteiro, na ordem, ou ir direto à parte que precisa. Cada seção funciona sozinha e avisa o que já precisa estar pronto antes.</p>
+
+
+
+<h3 class="wp-block-heading">Nosso exemplo</h3>
+
+
+
+<p>Vamos usar uma pizzaria que vende pizza artesanal, com massa de fermentação natural assada no forno a lenha:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Seção:</strong> Pizzas Artesanais</li><li><strong>Produto:</strong> Pizza Artesanal, com foto, do tipo <strong>Composto</strong> e com preço a partir de <strong>R$ 25,00</strong></li></ul>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Tamanho</th><th>Fatias</th><th>Máximo de sabores</th></tr></thead><tbody><tr><td>Broto</td><td>4</td><td>1</td></tr><tr><td>Média</td><td>6</td><td>2</td></tr><tr><td>Grande</td><td>8</td><td>3</td></tr></tbody></table></figure>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Classe</th><th>Sabores</th><th>Broto</th><th>Média</th><th>Grande</th></tr></thead><tbody><tr><td>Tradicionais</td><td>Calabresa e Margherita</td><td>R$ 30,00</td><td>R$ 45,00</td><td>R$ 60,00</td></tr><tr><td>Especiais</td><td>Quatro Queijos e Frango com Catupiry</td><td>R$ 35,00</td><td>R$ 55,00</td><td>R$ 70,00</td></tr></tbody></table></figure>
+
+
+
+<ul class="wp-block-list"><li><strong>Borda recheada</strong> (o cliente escolhe até 1): Catupiry Artesanal R$ 10,00 e Cheddar Artesanal R$ 10,00</li><li><strong>Adicionais</strong> (o cliente escolhe até 3): Bacon Artesanal R$ 6,00 e Azeitona extra R$ 4,00</li></ul>
+
+
+
+<p>Use os nomes, tamanhos, sabores e preços da sua pizzaria. O passo a passo é o mesmo.</p>
+
+
+
+<h2 class="wp-block-heading" id="indice">Índice</h2>
+
+
+
+<ol class="wp-block-list"><li><a href="#criar-produto">Criar o produto</a>: seção, pizza do tipo Composto e foto.</li><li><a href="#tamanhos">Tamanhos</a>: Broto, Média e Grande, com fatias e máximo de sabores.</li><li><a href="#sabores">Sabores</a>: classes Tradicionais e Especiais e os sabores de cada uma.</li><li><a href="#precos">Preços</a>: preço de cada classe em cada tamanho.</li><li><a href="#bordas-adicionais">Bordas e adicionais</a>: grupos de opcionais e suas opções.</li><li><a href="#resultado">Resultado no Delivery e no App Garçom</a>: pedido de exemplo e explicação do total de R$ 71,00.</li><li><a href="#duvidas">Dúvidas frequentes</a>.</li></ol>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="criar-produto">Criar o produto</h2>
+
+
+
+<p>Esta é a primeira etapa do cadastro. Aqui você cria a seção onde a pizza vai ficar, cadastra a pizza como produto do tipo <strong>Composto</strong> e coloca a foto. Se a pizza já estiver criada, vá direto para <a href="#tamanhos">Tamanhos</a>.</p>
+
+
+
+<p><strong>Antes de começar:</strong> deixe salva no computador a foto da pizza que você quer usar. Prefira uma foto nítida, com a pizza inteira aparecendo.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Abrir a tela de Seções</h3>
+
+
+
+<p>As seções organizam o cardápio em grupos, como Pizzas, Bebidas e Sobremesas. A pizza vai ficar dentro de uma seção, por isso começamos por ela.</p>
+
+
+
+<ol class="wp-block-list"><li>Entre no Painel Administrativo da sua loja.</li>
+<li>No menu escuro da esquerda, clique em <strong>CARDÁPIO</strong>. O menu abre e mostra as opções.</li>
+<li>Clique em <strong>Seções | Categorias</strong> (na tela, aparece como <strong>1 Seções | Categorias</strong>).</li>
+<li>A tela <strong>Seções</strong> abre, com a lista das seções que já existem na sua loja.</li></ol>
+
+
+
+<p>Se a sua pizzaria já tem uma seção para as pizzas, como <strong>Pizzas</strong>, você pode usá-la e pular o Passo 2. No nosso exemplo, vamos criar uma seção nova, <strong>Pizzas Artesanais</strong>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_01a_abrir_secoes.webp" alt="Animação no Painel da Facity abrindo o menu CARDÁPIO e clicando em Seções para abrir a tela de Seções" width="1280" height="714"/><figcaption class="wp-element-caption">No menu da esquerda, clique em CARDÁPIO e depois em Seções | Categorias.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Criar a seção "Pizzas Artesanais"</h3>
+
+
+
+<ol class="wp-block-list"><li>Na tela <strong>Seções</strong>, clique no botão <strong>NOVA SEÇÃO</strong>, no alto da tela, à direita.</li>
+<li>Abre a janela <strong>Seção</strong>. Clique no campo <strong>Nome</strong> e digite <code>Pizzas Artesanais</code>.</li>
+<li>Confira o campo <strong>Status</strong>. Ele já vem como <strong>Ativo</strong>. Deixe assim, para a seção aparecer para os clientes.</li>
+<li>O campo <strong>Impressora</strong> já vem como <strong>Produção</strong>. Pode deixar como está.</li>
+<li>Clique no botão azul <strong>OK</strong>.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong> para fechá-la.</li>
+<li>Confira se <strong>Pizzas Artesanais</strong> aparece na lista de seções com o status <strong>Ativo</strong>.</li></ol>
+
+
+
+<p><strong>Atenção:</strong> o nome da seção precisa ter pelo menos <strong>5 letras</strong>. Um nome muito curto, como "Pizz", não é aceito e o sistema mostra <em>"Este campo é obrigatório"</em>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_01b_criar_secao.webp" alt="Animação clicando em NOVA SEÇÃO, digitando Pizzas Artesanais no campo Nome, conferindo o Status Ativo e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVA SEÇÃO, digite Pizzas Artesanais, confira se o Status está Ativo e clique em OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 3 — Abrir o cadastro de um novo produto</h3>
+
+
+
+<ol class="wp-block-list"><li>No menu da esquerda, clique em <strong>CARDÁPIO</strong>. Se o menu já estiver aberto, não precisa clicar de novo.</li>
+<li>Clique em <strong>Produtos</strong> (na tela, aparece como <strong>2 Produtos</strong>).</li>
+<li>A tela <strong>Produtos</strong> abre, com a lista dos produtos já cadastrados.</li>
+<li>Clique no botão <strong>NOVO PRODUTO</strong>, no alto da tela, à direita.</li>
+<li>Abre a janela <strong>Produto</strong>, com os campos do cadastro.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_02_abrir_novo_produto.webp" alt="Animação abrindo o menu CARDÁPIO, clicando em Produtos e depois no botão NOVO PRODUTO para abrir a janela Produto" width="1280" height="714"/><figcaption class="wp-element-caption">Em CARDÁPIO, clique em Produtos e depois em NOVO PRODUTO.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 4 — Preencher o nome e a descrição da pizza</h3>
+
+
+
+<ol class="wp-block-list"><li>Na janela <strong>Produto</strong>, clique no campo <strong>Nome*</strong> e digite <code>Pizza Artesanal</code>. Esse é o nome que o cliente vai ver no cardápio.</li>
+<li>Clique no campo <strong>Descrição</strong> e digite <code>Massa de fermentação natural, assada no forno a lenha</code>. A descrição ajuda o cliente a entender o produto. Ela é opcional, mas recomendada.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_03a_preencher_nome_descricao.webp" alt="Animação digitando o nome Pizza Artesanal e a descrição Massa de fermentação natural, assada no forno a lenha na janela Produto" width="1280" height="714"/><figcaption class="wp-element-caption">Digite o nome Pizza Artesanal e a descrição da pizza.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 5 — Escolher a seção e a unidade</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique no campo <strong>Seção*</strong> para abrir a lista de seções.</li>
+<li>Na lista, clique em <strong>Pizzas Artesanais</strong>. <strong>Confira essa escolha</strong>: o campo pode vir preenchido com outra seção, e a pizza precisa ficar na seção certa.</li>
+<li>Clique no campo <strong>Unidade*</strong> e confira se está selecionado <strong>Unidade</strong>. Normalmente ele já vem assim.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_03b_selecionar_secao.webp" alt="Animação abrindo a lista do campo Seção, escolhendo Pizzas Artesanais e conferindo a Unidade" width="1280" height="714"/><figcaption class="wp-element-caption">Abra a lista do campo Seção, escolha Pizzas Artesanais e confira a Unidade.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 6 — Escolher o tipo "Composto" e informar o preço a partir de</h3>
+
+
+
+<p>A pizza é um produto com tamanhos e sabores. Por isso, ela não é cadastrada como um produto simples, que tem um preço fixo. Na Facity, não existe um tipo chamado "Pizza": a pizza é cadastrada com o tipo <strong>Composto</strong>.</p>
+
+
+
+<ol class="wp-block-list"><li>Clique no campo <strong>Tipo*</strong>. Aparecem duas opções: <strong>Simples</strong> e <strong>Composto</strong>.</li>
+<li>Clique em <strong>Composto</strong>.</li>
+<li>Repare que o campo <strong>Preço*</strong> muda de nome e passa a se chamar <strong>Preço a partir de*</strong>. Isso acontece porque o preço final da pizza depende do tamanho e do sabor escolhidos.</li>
+<li>Clique no campo <strong>Preço a partir de*</strong> e digite somente <strong><code>2500</code></strong>, sem vírgula. O sistema coloca a vírgula automaticamente e mostra <strong><code>25,00</code></strong>.</li></ol>
+
+
+
+<p>O <strong>Preço a partir de</strong> é o menor preço da pizza. No Link de Delivery, ele aparece no card da pizza como <strong>"Apartir de R$ 25,00"</strong>. Informe aqui o preço do tamanho e do sabor mais baratos. Os preços de cada tamanho serão cadastrados mais adiante, na seção <a href="#precos">Preços</a>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_04_escolher_tipo_composto.webp" alt="Animação escolhendo o tipo Composto no campo Tipo, mostrando o campo Preço a partir de e digitando 2500, que aparece como 25,00" width="1280" height="714"/><figcaption class="wp-element-caption">Escolha o tipo Composto. O campo passa a se chamar Preço a partir de; digite 2500 para mostrar 25,00.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 7 — Criar o produto</h3>
+
+
+
+<ol class="wp-block-list"><li>Confira o campo <strong>Status*</strong>. Ele já vem como <strong>Ativo</strong>. Deixe assim.</li>
+<li>Os campos <strong>Tipo de Entrega*</strong> (<strong>Normal</strong>) e <strong>Permite quantidade</strong> (<strong>Sim</strong>) podem ficar como estão.</li>
+<li>Clique no botão azul <strong>OK</strong>, no canto de baixo da janela.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong> para fechá-la.</li>
+<li>Você volta para a lista de produtos. Para encontrar a pizza, clique no campo <strong>Filtrar Nome</strong>, abaixo de <strong>NOME</strong>, e digite <code>Pizza Artesanal</code>.</li>
+<li>Confira se a linha <strong>Pizza Artesanal</strong> aparece, com a seção <strong>Pizzas Artesanais</strong> e o preço <strong>R$ 25,00</strong>.</li></ol>
+
+
+
+<p>A janela de criação do produto tem apenas os botões <strong>CANCEL</strong> e <strong>OK</strong>. Ela não tem campo para foto nem botão <strong>SALVAR</strong>. Por isso, a foto é colocada no próximo passo, na tela de edição do produto.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_05a_criar_produto.webp" alt="Animação conferindo o Status Ativo, clicando em OK para criar a Pizza Artesanal, fechando a confirmação e buscando Pizza Artesanal em Filtrar Nome" width="1280" height="714"/><figcaption class="wp-element-caption">Confira o Status Ativo, clique em OK e depois busque Pizza Artesanal em Filtrar Nome.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 8 — Abrir o produto e escolher a foto</h3>
+
+
+
+<ol class="wp-block-list"><li>Na lista de produtos, encontre a linha <strong>Pizza Artesanal</strong>.</li>
+<li>Na coluna <strong>AÇÕES</strong>, à direita, clique no <strong>lápis verde (Editar)</strong>.</li>
+<li>A tela de edição do produto abre na aba <strong>PRODUTO</strong>.</li>
+<li>No alto, à direita, encontre o quadro <strong>Imagem do Produto</strong>. Abaixo dele, clique em <strong>SELECIONAR</strong> (o botão laranja, ao lado de <strong>REMOVER</strong>).</li>
+<li>Abre uma janela para escolher a imagem. Clique em <strong>SELECIONAR IMAGEM</strong>.</li>
+<li>Na janela do seu computador, procure a pasta onde salvou a foto da pizza, clique na foto e confirme.</li>
+<li>A foto aparece na janela de recorte. Confira se a pizza inteira está dentro da área de recorte.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_05b_selecionar_foto.webp" alt="Animação clicando no lápis verde da Pizza Artesanal, clicando em SELECIONAR em Imagem do Produto e em SELECIONAR IMAGEM para escolher a foto da pizza" width="1280" height="714"/><figcaption class="wp-element-caption">Clique no lápis verde da Pizza Artesanal, depois em SELECIONAR e em SELECIONAR IMAGEM para escolher a foto.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 9 — Concluir a foto e salvar</h3>
+
+
+
+<ol class="wp-block-list"><li>Com a foto na janela de recorte, clique em <strong>CONCLUIR</strong>. Se quiser desistir, use <strong>CANCELAR</strong>.</li>
+<li>De volta à aba <strong>PRODUTO</strong>, confira se a foto da pizza aparece no quadro <strong>Imagem do Produto</strong>. Se escolheu a foto errada, clique em <strong>SELECIONAR</strong> de novo.</li>
+<li>Clique em <strong>SALVAR</strong>, na parte de baixo da página. <strong>Esse clique é obrigatório</strong>: sem ele, a foto não fica guardada.</li>
+<li>Aparece a mensagem <em>"Bom Trabalho! Concluído"</em>. Clique em <strong>OK</strong> para fechá-la.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_05c_salvar_foto.webp" alt="Animação clicando em CONCLUIR na janela de recorte, conferindo a foto da pizza no quadro Imagem do Produto e clicando em SALVAR" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em CONCLUIR, confira a foto da pizza e clique em SALVAR.</figcaption></figure>
+
+
+
+<p>A pizza está criada e com foto. Agora vamos cadastrar os <a href="#tamanhos">tamanhos</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="tamanhos">Tamanhos</h2>
+
+
+
+<p>Para esta parte, você já precisa ter a pizza criada como produto do tipo <strong>Composto</strong>. Se ainda não criou, veja <a href="#criar-produto">Criar o produto</a>.</p>
+
+
+
+<h3 class="wp-block-heading">Para que servem os tamanhos?</h3>
+
+
+
+<p>Na pizzaria, a mesma pizza costuma ser vendida em mais de um tamanho. Cada tamanho tem uma quantidade de <strong>fatias</strong> e um limite de <strong>sabores</strong> que o cliente pode escolher. Por exemplo:</p>
+
+
+
+<ul class="wp-block-list"><li>Uma pizza pequena, de 4 fatias, normalmente aceita <strong>1 sabor</strong>.</li><li>Uma pizza média, de 6 fatias, pode aceitar <strong>2 sabores</strong> (a famosa pizza "meio a meio").</li><li>Uma pizza grande, de 8 fatias, pode aceitar <strong>3 sabores</strong>.</li></ul>
+
+
+
+<p>Quando o cliente escolhe a pizza, a primeira coisa que ele faz é escolher o tamanho. Depois disso, o sistema mostra os sabores disponíveis, respeitando o limite cadastrado para aquele tamanho.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 10 — Abrir a aba TAMANHOS</h3>
+
+
+
+<p>Agora que a pizza está criada e com foto, vamos cadastrar os tamanhos. Se você saiu da tela de edição, volte em <strong>CARDÁPIO</strong>, <strong>Produtos</strong>, busque <strong>Pizza Artesanal</strong> e clique no <strong>lápis verde</strong>.</p>
+
+
+
+<ol class="wp-block-list"><li>Na tela de edição da <strong>Pizza Artesanal</strong>, veja as abas no alto: <strong>PRODUTO</strong>, <strong>GRUPOS DE OPC</strong>, <strong>DISPONIBILIDADE</strong>, <strong>IMPRESSORAS</strong>, <strong>FICHA TÉCNICA</strong>, <strong>CLASSES / SABORES</strong>, <strong>TAMANHOS</strong> e <strong>PREÇOS</strong>.</li>
+<li>Clique na aba <strong>TAMANHOS</strong>.</li>
+<li>A lista de tamanhos abre. Como a pizza acabou de ser criada, ela ainda está vazia.</li></ol>
+
+
+
+<p>As abas <strong>TAMANHOS</strong>, <strong>CLASSES / SABORES</strong> e <strong>PREÇOS</strong> aparecem porque o produto é do tipo <strong>Composto</strong>. Se você não encontrar essas abas, volte à aba <strong>PRODUTO</strong> e confira se o <strong>Tipo</strong> está como <strong>Composto</strong>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_06_abrir_aba_tamanhos.webp" alt="Animação abrindo a Pizza Artesanal pelo lápis verde e clicando na aba TAMANHOS, que ainda está vazia" width="1280" height="714"/><figcaption class="wp-element-caption">Abra a Pizza Artesanal pelo lápis verde e clique na aba TAMANHOS.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 11 — Cadastrar os tamanhos Broto, Média e Grande</h3>
+
+
+
+<p>Cada tamanho é cadastrado separadamente. Vamos começar pelo menor.</p>
+
+
+
+<h4 class="wp-block-heading">11.1 — Cadastrar o tamanho Broto</h3>
+
+
+
+<ol class="wp-block-list"><li>Na aba <strong>TAMANHOS</strong>, clique no botão <strong>NOVO</strong>.</li>
+<li>Abre a janela <strong>Tamanho</strong>. Preencha:<ul><li><strong>Nome*:</strong> digite <code>Broto</code>.</li><li><strong>Quantidade de fatias*:</strong> digite <code>4</code>.</li><li><strong>Quantidade de sabores*:</strong> digite <code>1</code>. Esse número é o <strong>máximo</strong> de sabores que o cliente pode escolher neste tamanho.</li></ul></li>
+<li>O campo <strong>Código</strong> pode ficar vazio. O <strong>Status</strong> já vem como <strong>Ativo</strong>; deixe assim.</li>
+<li>Clique em <strong>OK</strong>.</li>
+<li>Na mensagem <em>"Bom Trabalho! Concluído"</em>, clique em <strong>OK</strong>.</li>
+<li>Confira se <strong>Broto</strong> aparece na lista, com <strong>1</strong> em <strong>SABORES</strong> e <strong>4</strong> em <strong>FATIAS</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_07_cadastrar_broto.webp" alt="Animação clicando em NOVO na aba TAMANHOS e cadastrando o tamanho Broto com 4 fatias e 1 sabor" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO e cadastre o Broto com 4 fatias e 1 sabor.</figcaption></figure>
+
+
+
+<h4 class="wp-block-heading">11.2 — Cadastrar o tamanho Média</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique novamente no botão <strong>NOVO</strong>.</li>
+<li>Na janela <strong>Tamanho</strong>, preencha:<ul><li><strong>Nome*:</strong> digite <code>Média</code>.</li><li><strong>Quantidade de fatias*:</strong> digite <code>6</code>.</li><li><strong>Quantidade de sabores*:</strong> digite <code>2</code>. Com 2 sabores, o cliente pode pedir a pizza meio a meio.</li></ul></li>
+<li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li>
+<li>Confira se <strong>Média</strong> aparece na lista, com <strong>2</strong> em <strong>SABORES</strong> e <strong>6</strong> em <strong>FATIAS</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_08_cadastrar_media.webp" alt="Animação clicando em NOVO e cadastrando o tamanho Média com 6 fatias e 2 sabores" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO e cadastre a Média com 6 fatias e 2 sabores.</figcaption></figure>
+
+
+
+<h4 class="wp-block-heading">11.3 — Cadastrar o tamanho Grande</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique novamente no botão <strong>NOVO</strong>.</li>
+<li>Na janela <strong>Tamanho</strong>, preencha:<ul><li><strong>Nome*:</strong> digite <code>Grande</code>.</li><li><strong>Quantidade de fatias*:</strong> digite <code>8</code>.</li><li><strong>Quantidade de sabores*:</strong> digite <code>3</code>.</li></ul></li>
+<li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_09_cadastrar_grande.webp" alt="Animação clicando em NOVO e cadastrando o tamanho Grande com 8 fatias e 3 sabores" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO e cadastre a Grande com 8 fatias e 3 sabores.</figcaption></figure>
+
+
+
+<h4 class="wp-block-heading">11.4 — Conferir a lista de tamanhos</h3>
+
+
+
+<p>Ao final, a lista da aba <strong>TAMANHOS</strong> deve mostrar os três tamanhos, todos com status <strong>Ativo</strong>:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Broto</strong> — Sabores 1 — Fatias 4</li>
+<li><strong>Média</strong> — Sabores 2 — Fatias 6</li>
+<li><strong>Grande</strong> — Sabores 3 — Fatias 8</li></ul>
+
+
+
+<p>Se algum número ficou errado, clique no <strong>lápis verde</strong> da linha do tamanho para corrigir.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_10_lista_final_tamanhos.webp" alt="Animação mostrando a lista final da aba TAMANHOS com Broto, Média e Grande, com sabores e fatias de cada um" width="1280" height="714"/><figcaption class="wp-element-caption">Confira a lista final: Broto (1 sabor, 4 fatias), Média (2 sabores, 6 fatias) e Grande (3 sabores, 8 fatias).</figcaption></figure>
+
+
+
+<h4 class="wp-block-heading">11.5 — Ver o resultado no Link de Delivery</h3>
+
+
+
+<p>Agora vamos ver como a pizza aparece para o cliente no Link de Delivery, que é o cardápio online da sua loja. Para apenas conferir, não é preciso fazer nenhum pedido.</p>
+
+
+
+<ol class="wp-block-list"><li>Abra o Link de Delivery da sua loja. Se aparecer a tela de boas-vindas, escolha <strong>Delivery</strong> ou <strong>Vou Buscar</strong>.</li>
+<li>Na tela <strong>Seções</strong>, clique em <strong>Pizzas Artesanais</strong>.</li>
+<li>Confira o card <strong>Pizza Artesanal</strong>, com a <strong>foto</strong>, a descrição e o texto <strong>"Apartir de R$ 25,00"</strong>.</li>
+<li>Clique na pizza. Abre a montagem do pedido, que começa pela etapa <strong>1 Tamanhos</strong>.</li>
+<li>Em <strong>"Selecione o tamanho"</strong>, confira os três tamanhos:<ul><li><strong>Broto</strong> — 4 fatias até 1 sabores</li><li><strong>Média</strong> — 6 fatias até 2 sabores</li><li><strong>Grande</strong> — 8 fatias até 3 sabores</li></ul></li></ol>
+
+
+
+<p>Os tamanhos já aparecem para o cliente, mesmo antes de cadastrar os sabores. Se você clicar em um tamanho agora, ainda não vai encontrar sabores para escolher, porque eles serão cadastrados na próxima seção, <a href="#sabores">Sabores</a>, junto com os preços.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizza1_11_resultado_delivery.webp" alt="Animação no Link de Delivery abrindo a seção Pizzas Artesanais, mostrando a Pizza Artesanal com foto e Apartir de R$ 25,00 e abrindo a pizza com os tamanhos Broto, Média e Grande" width="1280" height="714"/><figcaption class="wp-element-caption">No Link de Delivery, abra Pizzas Artesanais e clique na Pizza Artesanal para ver os tamanhos Broto, Média e Grande.</figcaption></figure>
+
+
+
+<p>Pronto! A sua pizza está cadastrada, com foto e com os três tamanhos. O próximo passo é cadastrar os <a href="#sabores">sabores</a> e depois definir os <a href="#precos">preços</a> de cada tamanho.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="sabores">Sabores</h2>
+
+
+
+<p>Para esta parte, você já precisa ter a pizza criada e com os tamanhos cadastrados. Se ainda não fez isso, veja <a href="#criar-produto">Criar o produto</a> e <a href="#tamanhos">Tamanhos</a>.</p>
+
+
+
+<h3 class="wp-block-heading">O que são as classes de sabores?</h3>
+
+
+
+<p>Os sabores da pizza são organizados em <strong>classes</strong>. A classe junta os sabores que têm o <strong>mesmo preço</strong> em cada tamanho. No nosso exemplo:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Tradicionais:</strong> Calabresa e Margherita.</li><li><strong>Especiais:</strong> Quatro Queijos e Frango com Catupiry, que levam ingredientes mais caros.</li></ul>
+
+
+
+<p>O sabor em si não tem campo de preço. O preço é definido depois, por classe e por tamanho, na seção <a href="#precos">Preços</a>. Se um sabor precisa custar diferente dos outros, crie uma classe separada para ele.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Abrir a aba CLASSES / SABORES</h3>
+
+
+
+<ol class="wp-block-list"><li>No Painel Administrativo, abra <strong>CARDÁPIO</strong> e clique em <strong>Produtos</strong>.</li><li>No campo <strong>Filtrar Nome</strong>, digite <code>Pizza Artesanal</code>.</li><li>Na linha da pizza, clique no <strong>lápis verde (Editar)</strong>, na coluna <strong>AÇÕES</strong>.</li><li>No alto da tela, clique na aba <strong>CLASSES / SABORES</strong>.</li><li>A lista de classes abre. Como ainda não há classes, ela está vazia.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_12_abrir_aba_classes.webp" alt="Animação abrindo a Pizza Artesanal pelo lápis verde e clicando na aba CLASSES / SABORES, que ainda está vazia" width="1280" height="714"/><figcaption class="wp-element-caption">Abra a Pizza Artesanal pelo lápis verde e clique na aba CLASSES / SABORES.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Criar a classe Tradicionais</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique no botão <strong>NOVA CLASSE</strong>.</li><li>Abre a janela <strong>Classe</strong>. No campo <strong>Nome*</strong>, digite <code>Tradicionais</code>.</li><li>O campo <strong>Descrição</strong> é opcional. A chave de status já vem como <strong>Ativo</strong>; deixe assim.</li><li>Clique em <strong>OK</strong>.</li><li>Na mensagem <em>"Bom Trabalho! Concluído"</em>, clique em <strong>OK</strong>.</li><li>Confira se <strong>Tradicionais</strong> aparece na lista como <strong>Ativo</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_13a_cadastrar_classe_tradicionais.webp" alt="Animação clicando em NOVA CLASSE, digitando Tradicionais e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVA CLASSE, digite Tradicionais e clique em OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 3 — Cadastrar o sabor Calabresa</h3>
+
+
+
+<ol class="wp-block-list"><li>Na linha da classe <strong>Tradicionais</strong>, clique no botão <strong>SABORES</strong>.</li><li>Abre a tela <strong>"Sabores da classe Tradicionais"</strong>. Clique em <strong>NOVO SABOR</strong>.</li><li>Na janela <strong>Sabor</strong>, preencha:<ul><li><strong>Nome*:</strong> digite <code>Calabresa</code>.</li><li><strong>Descrição:</strong> digite <code>Calabresa, cebola e azeitona</code>. A descrição ajuda o cliente a saber o que vem na pizza.</li></ul></li><li>O <strong>Código</strong> e a <strong>Imagem do Produto</strong> podem ficar vazios. O <strong>Status</strong> já vem como <strong>Ativo</strong>.</li><li>Clique em <strong>OK</strong>.</li><li>Na mensagem <em>"Bom Trabalho! Concluído"</em>, clique em <strong>OK</strong>.</li><li>Confira se <strong>Calabresa</strong> aparece na lista de sabores.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_13bc_calabresa.webp" alt="Animação clicando em SABORES na classe Tradicionais, em NOVO SABOR, digitando Calabresa e a descrição e salvando com OK" width="1280" height="714"/><figcaption class="wp-element-caption">Na classe Tradicionais, clique em SABORES, depois em NOVO SABOR, cadastre a Calabresa e salve com OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 4 — Cadastrar o sabor Margherita</h3>
+
+
+
+<ol class="wp-block-list"><li>Ainda na tela <strong>"Sabores da classe Tradicionais"</strong>, clique novamente em <strong>NOVO SABOR</strong>.</li><li>Preencha:<ul><li><strong>Nome*:</strong> <code>Margherita</code>.</li><li><strong>Descrição:</strong> <code>Mussarela, tomate e manjericão</code>.</li></ul></li><li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li><li>Confira se os dois sabores, <strong>Calabresa</strong> e <strong>Margherita</strong>, aparecem na lista.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_13d_cadastrar_margherita.webp" alt="Animação clicando em NOVO SABOR e cadastrando a Margherita com a descrição Mussarela, tomate e manjericão" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO SABOR e cadastre a Margherita.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 5 — Criar a classe Especiais</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique em <strong>LISTAR CLASSES</strong>, no alto da tela, para voltar à lista de classes.</li><li>Clique em <strong>NOVA CLASSE</strong>.</li><li>No campo <strong>Nome*</strong>, digite <code>Especiais</code>.</li><li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_14a_cadastrar_classe_especiais.webp" alt="Animação clicando em LISTAR CLASSES, em NOVA CLASSE, digitando Especiais e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Volte por LISTAR CLASSES, clique em NOVA CLASSE, digite Especiais e clique em OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 6 — Cadastrar o sabor Quatro Queijos</h3>
+
+
+
+<ol class="wp-block-list"><li>Na linha da classe <strong>Especiais</strong>, clique em <strong>SABORES</strong>.</li><li>Clique em <strong>NOVO SABOR</strong>.</li><li>Preencha:<ul><li><strong>Nome*:</strong> <code>Quatro Queijos</code>.</li><li><strong>Descrição:</strong> <code>Mussarela, provolone, parmesão e catupiry</code>.</li></ul></li><li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_14bc_quatro_queijos.webp" alt="Animação clicando em SABORES na classe Especiais, em NOVO SABOR, cadastrando Quatro Queijos e salvando com OK" width="1280" height="714"/><figcaption class="wp-element-caption">Na classe Especiais, clique em SABORES, depois em NOVO SABOR, cadastre o Quatro Queijos e salve com OK.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 7 — Cadastrar o sabor Frango com Catupiry</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique novamente em <strong>NOVO SABOR</strong>.</li><li>No campo <strong>Nome*</strong>, digite <code>Frango com Catupiry</code>. Neste exemplo, a descrição ficou vazia; se quiser, escreva os ingredientes.</li><li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li><li>Confira se <strong>Quatro Queijos</strong> e <strong>Frango com Catupiry</strong> aparecem na classe Especiais, ambos <strong>Ativo</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_14d_cadastrar_frango_catupiry.webp" alt="Animação clicando em NOVO SABOR, digitando Frango com Catupiry e salvando com OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO SABOR, cadastre o Frango com Catupiry e salve com OK.</figcaption></figure>
+
+
+
+<p>Os sabores estão cadastrados. Agora vamos definir os <a href="#precos">preços</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="precos">Preços</h2>
+
+
+
+<p>Para esta parte, você já precisa ter a pizza com os tamanhos e os sabores cadastrados. Se faltar algo, veja <a href="#tamanhos">Tamanhos</a> e <a href="#sabores">Sabores</a>.</p>
+
+
+
+<p>O preço da pizza é definido por <strong>classe</strong> e por <strong>tamanho</strong>. Todos os sabores da mesma classe custam o mesmo valor em cada tamanho. No nosso exemplo:</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Classe</th><th>Broto</th><th>Média</th><th>Grande</th></tr></thead><tbody><tr><td>Tradicionais</td><td>R$ 30,00</td><td>R$ 45,00</td><td>R$ 60,00</td></tr><tr><td>Especiais</td><td>R$ 35,00</td><td>R$ 55,00</td><td>R$ 70,00</td></tr></tbody></table></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Preencher os preços da classe Tradicionais</h3>
+
+
+
+<ol class="wp-block-list"><li>Na edição da <strong>Pizza Artesanal</strong>, clique na aba <strong>PREÇOS</strong>.</li><li>A tela mostra uma área para cada classe, com um campo para cada tamanho.</li><li>Na área <strong>Tradicionais</strong>, clique no campo <strong>Broto</strong> e digite somente <code>3000</code>. O sistema mostra <strong>30,00</strong>.</li><li>No campo <strong>Média</strong>, digite <code>4500</code> (aparece <strong>45,00</strong>).</li><li>No campo <strong>Grande</strong>, digite <code>6000</code> (aparece <strong>60,00</strong>).</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_15a_precos_tradicionais.webp" alt="Animação na aba PREÇOS preenchendo a classe Tradicionais com Broto 30,00, Média 45,00 e Grande 60,00" width="1280" height="714"/><figcaption class="wp-element-caption">Na aba PREÇOS, preencha os preços da classe Tradicionais: Broto 30,00, Média 45,00 e Grande 60,00.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Preencher os preços da classe Especiais e salvar</h3>
+
+
+
+<ol class="wp-block-list"><li>Na área <strong>Especiais</strong>, preencha:<ul><li><strong>Broto:</strong> <code>3500</code> (35,00).</li><li><strong>Média:</strong> <code>5500</code> (55,00).</li><li><strong>Grande:</strong> <code>7000</code> (70,00).</li></ul></li><li>Confira todos os valores das duas classes.</li><li>Clique em <strong>SALVAR</strong>.</li><li>Na mensagem <em>"Bom Trabalho! Concluído"</em>, clique em <strong>OK</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_15b_precos_especiais_salvar.webp" alt="Animação preenchendo a classe Especiais com Broto 35,00, Média 55,00 e Grande 70,00 e clicando em SALVAR" width="1280" height="714"/><figcaption class="wp-element-caption">Preencha os preços da classe Especiais e clique em SALVAR.</figcaption></figure>
+
+
+
+<p><strong>Lembrete:</strong> nos campos de preço, digite só os números, sem vírgula. <code>3000</code> vira <code>30,00</code>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="bordas-adicionais">Bordas e adicionais</h2>
+
+
+
+<p>Para esta parte, você já precisa ter a pizza criada. Se ainda não criou, veja <a href="#criar-produto">Criar o produto</a>.</p>
+
+
+
+<p>Bordas e adicionais são <strong>opcionais</strong>: escolhas extras que o cliente pode marcar ao montar a pizza. Eles ficam dentro de <strong>grupos</strong>. Cada grupo é uma pergunta para o cliente, e as opções são as respostas. No nosso exemplo:</p>
+
+
+
+<ul class="wp-block-list"><li>Grupo <strong>Borda recheada</strong>, com até <strong>1</strong> escolha: <strong>Catupiry Artesanal</strong> (R$ 10,00) e <strong>Cheddar Artesanal</strong> (R$ 10,00).</li><li>Grupo <strong>Adicionais</strong>, com até <strong>3</strong> escolhas: <strong>Bacon Artesanal</strong> (R$ 6,00) e <strong>Azeitona extra</strong> (R$ 4,00).</li></ul>
+
+
+
+<h3 class="wp-block-heading">Passo 1 — Criar o grupo Borda recheada</h3>
+
+
+
+<ol class="wp-block-list"><li>Na edição da <strong>Pizza Artesanal</strong>, clique na aba <strong>GRUPOS DE OPC</strong>.</li><li>Clique no botão <strong>NOVO</strong>.</li><li>Na janela <strong>Novo Grupo</strong>, preencha:<ul><li><strong>Nome*:</strong> digite <code>Borda recheada</code>.</li><li><strong>Quantidade Mínima:</strong> deixe <code>0</code>. Assim, a borda é opcional e o cliente pode pedir a pizza sem borda recheada.</li><li><strong>Quantidade Máxima:</strong> digite <code>1</code>. Assim, o cliente escolhe só uma borda.</li></ul></li><li>Os outros campos podem ficar como estão: <strong>Disponível no Delivery (Link de Pedidos)</strong> e <strong>Status</strong> em <strong>Ativo</strong>, e <strong>Tipo</strong> em <strong>Padrão</strong>.</li><li>Clique em <strong>OK</strong>.</li><li>Na mensagem <em>"Bom Trabalho! Concluído"</em>, clique em <strong>OK</strong>.</li><li>Confira se <strong>Borda recheada</strong> aparece na lista, com mínimo <strong>0</strong> e máximo <strong>1</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_16ab_grupo_borda_recheada.webp" alt="Animação abrindo a aba GRUPOS DE OPC, clicando em NOVO, criando o grupo Borda recheada com mínimo 0 e máximo 1 e salvando com OK" width="1280" height="714"/><figcaption class="wp-element-caption">Na aba GRUPOS DE OPC, clique em NOVO e crie o grupo Borda recheada com mínimo 0 e máximo 1.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2 — Adicionar a borda Catupiry Artesanal</h3>
+
+
+
+<ol class="wp-block-list"><li>Na linha do grupo <strong>Borda recheada</strong>, clique no botão <strong>OPÇÕES</strong>.</li><li>Clique em <strong>NOVO OPCIONAL</strong>.</li><li>Na janela <strong>Opcional</strong>, preencha:<ul><li><strong>Nome*:</strong> <code>Catupiry Artesanal</code>.</li><li><strong>Preço:</strong> digite <code>1000</code> (aparece <strong>10,00</strong>).</li></ul></li><li>Clique em <strong>OK</strong>.</li><li>Confira se <strong>Catupiry Artesanal</strong> aparece na lista, com preço <strong>10,00</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_16c_cadastrar_opcional_catupiry.webp" alt="Animação clicando em OPÇÕES no grupo Borda recheada, em NOVO OPCIONAL, cadastrando Catupiry Artesanal por 10,00 e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Em OPÇÕES do grupo Borda recheada, clique em NOVO OPCIONAL e cadastre Catupiry Artesanal por 10,00.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 3 — Adicionar a borda Cheddar Artesanal</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique novamente em <strong>NOVO OPCIONAL</strong>.</li><li>Preencha <strong>Nome*:</strong> <code>Cheddar Artesanal</code> e <strong>Preço:</strong> <code>1000</code> (10,00).</li><li>Clique em <strong>OK</strong>.</li><li>Confira se as duas bordas aparecem na lista.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_16d_cadastrar_opcional_cheddar.webp" alt="Animação clicando em NOVO OPCIONAL, cadastrando Cheddar Artesanal por 10,00 e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO OPCIONAL e cadastre Cheddar Artesanal por 10,00.</figcaption></figure>
+
+
+
+<p><strong>Se aparecer "O registro já existe!":</strong> já existe um opcional com esse mesmo nome no seu cadastro. Você pode usar outro nome, como fizemos com "Catupiry Artesanal", ou usar <strong>BUSCAR OPCIONAL</strong> para aproveitar o opcional que já existe, conferindo antes se o preço dele está certo.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 4 — Criar o grupo Adicionais</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique em <strong>&lt;- RETORNAR PARA GRUPOS</strong>, no alto da tela, para voltar à lista de grupos.</li><li>Clique em <strong>NOVO</strong>.</li><li>Preencha:<ul><li><strong>Nome*:</strong> <code>Adicionais</code>.</li><li><strong>Quantidade Mínima:</strong> <code>0</code>.</li><li><strong>Quantidade Máxima:</strong> <code>3</code>. Assim, o cliente pode escolher até 3 adicionais.</li></ul></li><li>Clique em <strong>OK</strong> e, na mensagem de confirmação, clique em <strong>OK</strong> de novo.</li><li>Confira a lista: <strong>Borda recheada</strong> (0 e 1) e <strong>Adicionais</strong> (0 e 3), ambos <strong>Ativo</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_17ab_grupo_adicionais.webp" alt="Animação voltando para a lista de grupos, clicando em NOVO e criando o grupo Adicionais com mínimo 0 e máximo 3" width="1280" height="714"/><figcaption class="wp-element-caption">Volte para os grupos, clique em NOVO e crie o grupo Adicionais com mínimo 0 e máximo 3.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 5 — Adicionar o Bacon Artesanal</h3>
+
+
+
+<ol class="wp-block-list"><li>Na linha do grupo <strong>Adicionais</strong>, clique em <strong>OPÇÕES</strong>.</li><li>Clique em <strong>NOVO OPCIONAL</strong>.</li><li>Preencha <strong>Nome*:</strong> <code>Bacon Artesanal</code> e <strong>Preço:</strong> <code>600</code> (6,00).</li><li>Clique em <strong>OK</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_17c_cadastrar_opcional_bacon.webp" alt="Animação clicando em OPÇÕES no grupo Adicionais, em NOVO OPCIONAL, cadastrando Bacon Artesanal por 6,00 e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Em OPÇÕES do grupo Adicionais, clique em NOVO OPCIONAL e cadastre Bacon Artesanal por 6,00.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 6 — Adicionar a Azeitona extra</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique novamente em <strong>NOVO OPCIONAL</strong>.</li><li>Preencha <strong>Nome*:</strong> <code>Azeitona extra</code> e <strong>Preço:</strong> <code>400</code> (4,00).</li><li>Clique em <strong>OK</strong>.</li><li>Confira se os dois adicionais aparecem na lista, com os preços certos.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_17d_cadastrar_opcional_azeitona.webp" alt="Animação clicando em NOVO OPCIONAL, cadastrando Azeitona extra por 4,00 e clicando em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em NOVO OPCIONAL e cadastre Azeitona extra por 4,00.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="resultado">Resultado no Delivery e no App Garçom</h2>
+
+
+
+<p>Para conferir o resultado, a pizza já precisa estar completa: tamanhos, sabores, preços, bordas e adicionais. Se faltar alguma parte, volte pelo <a href="#indice">índice</a>.</p>
+
+
+
+<p>Você não precisa cadastrar a pizza de novo em cada aplicativo. O mesmo cadastro aparece no Link de Delivery, no App Garçom e também no Facity POS. Vamos montar um pedido de exemplo, sem finalizar:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Tamanho:</strong> Média, que aceita até 2 sabores.</li><li><strong>Sabores:</strong> meio a meio, <strong>Calabresa</strong> (Tradicionais, R$ 45,00 na Média) e <strong>Quatro Queijos</strong> (Especiais, R$ 55,00 na Média).</li><li><strong>Borda:</strong> Catupiry Artesanal, R$ 10,00.</li><li><strong>Adicional:</strong> Bacon Artesanal, R$ 6,00.</li></ul>
+
+
+
+<h3 class="wp-block-heading">Como o preço é calculado quando a pizza tem 2 sabores</h3>
+
+
+
+<p>Quando o cliente escolhe dois sabores de preços diferentes, a pizza é cobrada pelo <strong>valor do sabor mais caro</strong>. No exemplo, a Calabresa Média custa R$ 45,00 e o Quatro Queijos Média custa R$ 55,00. A pizza meio a meio custa <strong>R$ 55,00</strong>.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Pizza Média meio Calabresa / meio Quatro Queijos (vale o sabor mais caro)</td><td>R$ 55,00</td></tr><tr><td>Borda Catupiry Artesanal</td><td>R$ 10,00</td></tr><tr><td>Bacon Artesanal</td><td>R$ 6,00</td></tr><tr><td><strong>Total</strong></td><td><strong>R$ 71,00</strong></td></tr></tbody></table></figure>
+
+
+
+<h3 class="wp-block-heading">No Link de Delivery</h3>
+
+
+
+<p>O Link de Delivery é o cardápio online que seus clientes abrem para fazer pedidos.</p>
+
+
+
+<h3 class="wp-block-heading">1 — Escolher a pizza e o tamanho</h3>
+
+
+
+<ol class="wp-block-list"><li>Abra o Link de Delivery da sua loja. Se aparecer a tela de boas-vindas, escolha <strong>Delivery</strong> ou <strong>Vou Buscar</strong>.</li><li>Na tela <strong>Seções</strong>, clique em <strong>Pizzas Artesanais</strong>.</li><li>Confira o card <strong>Pizza Artesanal</strong>, com a foto e o texto <strong>"Apartir de R$ 25,00"</strong>, e clique nele.</li><li>Em <strong>"Selecione o tamanho"</strong>, clique em <strong>Média</strong> (6 fatias até 2 sabores).</li><li>Aparece o aviso <strong>"Você pode escolher até 2 sabores"</strong>. Clique em <strong>PROXIMO</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_18a_delivery_escolher_tamanho.webp" alt="Animação no Link de Delivery abrindo Pizzas Artesanais, clicando na Pizza Artesanal, escolhendo o tamanho Média e clicando em PROXIMO" width="1280" height="714"/><figcaption class="wp-element-caption">No Link de Delivery, abra a Pizza Artesanal, escolha a Média e clique em PROXIMO.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">2 — Escolher os sabores</h3>
+
+
+
+<ol class="wp-block-list"><li>Na tela <strong>"Escolha até 2 sabores"</strong>, os sabores aparecem separados por classe, com o preço da Média: <strong>Tradicionais</strong> (Calabresa e Margherita, R$ 45,00) e <strong>Especiais</strong> (Frango com Catupiry e Quatro Queijos, R$ 55,00).</li><li>Clique em <strong>Calabresa</strong>. Aparece o aviso <strong>"Você pode escolher mais 1 sabor"</strong>.</li><li>Clique em <strong>Quatro Queijos</strong>. Como o limite de 2 sabores foi atingido, o sistema avança sozinho para a etapa <strong>Editar</strong>.</li><li>Na etapa <strong>Editar</strong>, os dois sabores aparecem com <strong>R$ 55,00</strong>, porque vale o sabor mais caro. Se quiser, o cliente pode incluir adicionais ou observações em cada sabor. Clique em <strong>PROXIMO</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_18b_delivery_escolher_sabores.webp" alt="Animação escolhendo Calabresa e Quatro Queijos na Média e avançando para a etapa Editar, onde os dois sabores aparecem com R$ 55,00" width="1280" height="714"/><figcaption class="wp-element-caption">Escolha Calabresa e Quatro Queijos. Na etapa Editar, os dois sabores aparecem com R$ 55,00.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">3 — Escolher a borda e o adicional</h3>
+
+
+
+<ol class="wp-block-list"><li>Na etapa <strong>Opções</strong>, em <strong>"Personalize seu produto"</strong>, aparecem os grupos.</li><li>Em <strong>Borda recheada</strong> (<strong>"Selecione até 1 opção"</strong>), marque <strong>Catupiry Artesanal — R$ 10,00</strong>.</li><li>Em <strong>Adicionais</strong> (<strong>"Selecione até 3 opções"</strong>), marque <strong>Bacon Artesanal — R$ 6,00</strong>.</li><li>Clique em <strong>PROXIMO</strong>.</li><li>Na etapa <strong>Revisar</strong>, confira o tamanho, os sabores, a borda, o adicional e o <strong>Total: R$ 71,00</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_18c_delivery_escolher_opcoes.webp" alt="Animação marcando a borda Catupiry Artesanal e o adicional Bacon Artesanal e conferindo o total de R$ 71,00 na etapa Revisar" width="1280" height="714"/><figcaption class="wp-element-caption">Marque Catupiry Artesanal e Bacon Artesanal e confira o total de R$ 71,00 em Revisar.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">4 — Ver o carrinho</h3>
+
+
+
+<ol class="wp-block-list"><li>Clique em <strong>CONCLUIR</strong>.</li><li>Aparece a mensagem <strong>"Produto adicionado"</strong> / <strong>"Deseja montar mais um?"</strong>. Clique em <strong>IR PARA CARRINHO</strong>.</li><li>No <strong>Carrinho</strong>, confira <strong>1x Pizza Artesanal Média — R$ 55,00</strong>, os sabores <strong>Calabresa</strong> e <strong>Quatro Queijos</strong>, a borda <strong>Catupiry Artesanal — R$ 10,00</strong>, o adicional <strong>Bacon Artesanal — R$ 6,00</strong> e o <strong>Total: R$ 71,00</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_19ab_delivery_carrinho.webp" alt="Animação clicando em CONCLUIR, em IR PARA CARRINHO e conferindo o carrinho com a Pizza Artesanal Média e total de R$ 71,00" width="1280" height="714"/><figcaption class="wp-element-caption">Clique em CONCLUIR, depois em IR PARA CARRINHO, e confira o total de R$ 71,00.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">No App Garçom</h3>
+
+
+
+<p>O App Garçom é usado para lançar os pedidos das mesas. A montagem da pizza segue as mesmas etapas do Delivery.</p>
+
+
+
+<h3 class="wp-block-heading">1 — Escolher o tamanho</h3>
+
+
+
+<ol class="wp-block-list"><li>No App Garçom, abra o cartão da mesa e toque em <strong>Adicionar Produtos</strong>. No exemplo, usamos o <strong>Cartão 50</strong>.</li><li>Toque na seção <strong>PIZZAS ARTESANAIS</strong> e depois em <strong>Pizza Artesanal</strong>.</li><li>Em <strong>"Selecione o Tamanho"</strong>, toque em <strong>Média</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_20a_garcom_escolher_tamanho.webp" alt="Animação no App Garçom abrindo a Pizza Artesanal no Cartão 50 e escolhendo o tamanho Média" width="1280" height="714"/><figcaption class="wp-element-caption">No App Garçom, abra a Pizza Artesanal e escolha a Média.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">2 — Escolher os sabores</h3>
+
+
+
+<ol class="wp-block-list"><li>Em <strong>"Selecione até 2 sabores"</strong>, toque em <strong>Calabresa — R$ 45,00</strong> e em <strong>Quatro Queijos — R$ 55,00</strong>.</li><li>Toque em <strong>PROXIMO</strong>.</li><li>Na tela <strong>"Editar os sabores"</strong>, o App Garçom mostra cada sabor com uma parte do valor: <strong>Calabresa — R$ 22,50</strong> e <strong>Quatro Queijos — R$ 27,50</strong>. Esses valores são só a divisão da pizza entre os sabores. <strong>O total continua sendo cobrado pelo sabor mais caro</strong>, como você vai ver na revisão.</li><li>Toque em <strong>PROXIMO</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_20b_garcom_escolher_sabores.webp" alt="Animação no App Garçom escolhendo Calabresa e Quatro Queijos e mostrando a tela Editar os sabores com R$ 22,50 e R$ 27,50" width="1280" height="714"/><figcaption class="wp-element-caption">Escolha Calabresa e Quatro Queijos. Na tela Editar os sabores, aparecem R$ 22,50 e R$ 27,50, mas o total usa o sabor mais caro.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">3 — Escolher a borda, o adicional e conferir o total</h3>
+
+
+
+<ol class="wp-block-list"><li>Em <strong>Borda recheada</strong>, marque <strong>Catupiry Artesanal</strong>.</li><li>Em <strong>Adicionais</strong>, marque <strong>Bacon Artesanal</strong>.</li><li>Toque em <strong>PROXIMO</strong>.</li><li>Na revisão, confira <strong>Pizza Artesanal Média (6 fatias até 2 sabores)</strong>, os sabores, a borda, o adicional e o <strong>Total: R$ 71,00</strong>, igual ao Delivery.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2026/12/pizzac_20c_garcom_opcoes_revisar.webp" alt="Animação no App Garçom marcando Catupiry Artesanal e Bacon Artesanal e conferindo o total de R$ 71,00 na revisão" width="1280" height="714"/><figcaption class="wp-element-caption">Marque a borda e o adicional e confira o total de R$ 71,00 na revisão.</figcaption></figure>
+
+
+
+<p>A pizza também fica disponível no <strong>Facity POS</strong>, usado no caixa, com o mesmo cadastro.</p>
+
+
+
+<p>Pronto! Sua pizza está cadastrada do início ao fim. Use este mesmo guia para cadastrar as outras pizzas da sua loja.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="duvidas">Dúvidas frequentes</h2>
+
+
+
+<p><strong>1. Por que não existe um tipo "Pizza" no cadastro?</strong><br/>Porque a Facity usa o tipo <strong>Composto</strong> para produtos que têm tamanhos e sabores, como a pizza. Ao escolher <strong>Composto</strong>, aparecem as abas <strong>TAMANHOS</strong>, <strong>CLASSES / SABORES</strong> e <strong>PREÇOS</strong>.</p>
+
+
+
+<p><strong>2. Por que aparece "Apartir de" no card da pizza no Delivery?</strong><br/>O card mostra o valor do campo <strong>Preço a partir de</strong>, preenchido quando a pizza foi criada (no exemplo, R$ 25,00). Ele serve como preço inicial de referência. Para mudar esse valor, abra a pizza pelo <strong>lápis verde</strong>, altere o campo <strong>Preço a partir de</strong> na aba <strong>PRODUTO</strong> e clique em <strong>SALVAR</strong>. O preço que o cliente paga é o da aba <a href="#precos">PREÇOS</a>, conforme o tamanho e o sabor escolhidos.</p>
+
+
+
+<p><strong>3. Como é cobrada uma pizza com 2 ou 3 sabores?</strong><br/>A pizza é cobrada pelo valor do <strong>sabor mais caro</strong> entre os escolhidos, no tamanho escolhido. No exemplo, Média meio Calabresa (R$ 45,00) e meio Quatro Queijos (R$ 55,00) custa R$ 55,00.</p>
+
+
+
+<p><strong>4. No App Garçom, os sabores aparecem com R$ 22,50 e R$ 27,50. O cliente paga esse valor?</strong><br/>Não. Na tela de edição dos sabores, o App Garçom divide o valor entre os sabores só para mostrar. O total cobrado é pelo sabor mais caro: no exemplo, R$ 55,00 pela pizza, e R$ 71,00 com borda e bacon.</p>
+
+
+
+<p><strong>5. Onde coloco o preço de cada sabor?</strong><br/>O sabor não tem campo de preço. O preço é definido na aba <strong>PREÇOS</strong>, para cada classe e cada tamanho. Se um sabor precisa ter preço diferente, crie uma classe só para ele.</p>
+
+
+
+<p><strong>6. Posso mudar a quantidade de fatias ou de sabores depois?</strong><br/>Sim. Abra a pizza, vá na aba <strong>TAMANHOS</strong>, clique no <strong>lápis verde</strong> do tamanho, altere os números e clique em <strong>OK</strong>.</p>
+
+
+
+<p><strong>7. Como faço para a borda ser obrigatória?</strong><br/>No grupo da borda, coloque <strong>Quantidade Mínima</strong> igual a <strong>1</strong>. Com mínimo 0, a escolha é opcional.</p>
+
+
+
+<p><strong>8. A pizza já aparece no Delivery antes de eu cadastrar os sabores?</strong><br/>Sim. A pizza aparece com a foto e o "Apartir de", e o cliente vê os tamanhos. Mas ainda não haverá sabores para escolher. Cadastre os sabores e os preços antes de divulgar a pizza.</p>
+
+
+
+<p><strong>9. Onde coloco a foto da pizza?</strong><br/>A janela de criação do produto não tem campo de foto. Depois de criar a pizza com <strong>OK</strong>, abra-a pelo <strong>lápis verde</strong>, clique em <strong>SELECIONAR</strong> no quadro <strong>Imagem do Produto</strong>, escolha a foto, clique em <strong>CONCLUIR</strong> e depois em <strong>SALVAR</strong>.</p>
+
+
+
+<p><strong>10. Apareceu "O registro já existe!" ao criar uma borda ou adicional. O que fazer?</strong><br/>Já existe um opcional com esse nome. Use outro nome ou clique em <strong>BUSCAR OPCIONAL</strong> para usar o que já existe, conferindo o preço.</p>
+
+
+
+<p><strong>11. Não consigo salvar a seção. O que pode ser?</strong><br/>Confira o nome. Ele precisa ter pelo menos 5 letras. Se o campo estiver vazio ou muito curto, o sistema mostra <em>"Este campo é obrigatório"</em>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p style="font-size:13px;color:#777">Foto da pizza: <a href="https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg">"Pizza Margherita"</a>, de Valerio Capello, via Wikimedia Commons, licença <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+
+
+<div class="facity-ia-ref" hidden aria-hidden="true" style="display:none">
+<h2>Referência técnica: guia completo de pizza</h2>
+<h3>Âncoras do artigo (links para enviar ao cliente)</h3>
+<ul>
+<li>#criar-produto: seção Pizzas Artesanais, produto Pizza Artesanal tipo Composto, preço a partir de, foto e SALVAR.</li>
+<li>#tamanhos: aba TAMANHOS; Broto 4/1, Média 6/2, Grande 8/3; conferência dos tamanhos no Delivery.</li>
+<li>#sabores: aba CLASSES / SABORES; classes Tradicionais e Especiais; sabores Calabresa, Margherita, Quatro Queijos, Frango com Catupiry.</li>
+<li>#precos: aba PREÇOS; preço por classe e tamanho; Tradicionais 30/45/60, Especiais 35/55/70.</li>
+<li>#bordas-adicionais: aba GRUPOS DE OPC; grupos Borda recheada (0 a 1) e Adicionais (0 a 3); OPÇÕES e NOVO OPCIONAL.</li>
+<li>#resultado: pedido Média meio Calabresa / meio Quatro Queijos + Catupiry Artesanal + Bacon Artesanal = R$ 71,00 no Delivery e no App Garçom.</li>
+<li>#duvidas: dúvidas frequentes.</li>
+<li>#indice: índice no topo.</li>
+</ul>
+<h3>Rotas do Painel</h3>
+<ul>
+<li>Seções | Categorias: /admin/sections</li>
+<li>Produtos: /admin/products</li>
+<li>Editar produto: /admin/products/edit/{id}</li>
+<li>Opcionais: /admin/optionals</li>
+<li>Configurações: /admin/configurations</li>
+</ul>
+<h3>Nomes exatos</h3>
+<ul>
+<li>Menu lateral: CARDÁPIO, com 1 Seções | Categorias, 2 Produtos, 3 Combos, 4 Unidades, 5 Opcionais.</li>
+<li>Janela Seção: Nome, Status, Impressora (Produção), CANCEL e OK. Nome com menos de 5 caracteres é recusado.</li>
+<li>Janela Produto: Nome*, Descrição, Preço*, Unidade*, Seção*, Tipo* (Simples/Composto), Status*. Só CANCEL e OK; sem foto.</li>
+<li>Edição, aba PRODUTO: Imagem do Produto (SELECIONAR, REMOVER), SELECIONAR IMAGEM, CONCLUIR, SALVAR; campo Preço a partir de.</li>
+<li>Abas do produto composto: PRODUTO, GRUPOS DE OPC, DISPONIBILIDADE, IMPRESSORAS, FICHA TÉCNICA, CLASSES / SABORES, TAMANHOS, PREÇOS.</li>
+<li>TAMANHOS: NOVO; janela Tamanho com Nome*, Quantidade de fatias*, Quantidade de sabores*, Código, Status.</li>
+<li>CLASSES / SABORES: NOVA CLASSE; janela Classe com Nome*, Descrição e seletor de status sem rótulo (Ativo). Linha da classe: SABORES. Tela "Sabores da classe X": LISTAR CLASSES, NOVO SABOR. Janela Sabor: Nome*, Descrição, Código, Status, Imagem do Produto. Sabor não tem preço.</li>
+<li>PREÇOS: uma seção por classe com um campo por tamanho (placeholder 0,00); SALVAR.</li>
+<li>GRUPOS DE OPC: NOVO; janela Novo Grupo: Nome*, Quantidade Mínima (0), Quantidade Máxima (0), Tamanhos ("Apenas nesses tamanhos"), Disponível no Delivery (Link de Pedidos), Ordernar Por (grafia do sistema), Status, Tipo (Padrão/Sabor). Linha do grupo: OPÇÕES. Dentro: &lt;- RETORNAR PARA GRUPOS, BUSCAR OPCIONAL, NOVO OPCIONAL. Janela Opcional: Nome*, Código, Descrição, Preço, Status. Opcional novo também entra no cadastro geral de opcionais.</li>
+<li>Delivery: card "Apartir de R$ 25,00" (grafia do site). Assistente 1 Tamanhos, 2 Sabores, 3 Editar, 4 Opções, 5 Revisar. "Você pode escolher até 2 sabores", "Você pode escolher mais 1 sabor". Revisar mostra "Opçoes:" (grafia do site) e "Total: R$71.00". CONCLUIR abre "Produto adicionado" / "Deseja montar mais um?" com MONTAR MAIS UM e IR PARA CARRINHO.</li>
+<li>Garçom: Add Produto | Cartão 50; "Selecione o Tamanho"; "Selecione até 2 sabores"; "Editar os sabores" / "Edite para inserir adicionais e observações.".</li>
+</ul>
+<h3>Regra de preço da pizza com mais de um sabor</h3>
+<ul>
+<li>CONFIGURAÇÕES, 13 Configurações, aba GERAL, parâmetro compoundproductpricetype, campo Valor: highestPrice ou proportional.</li>
+<li>No demonstracao3 o valor é highestPrice: pizza com vários sabores cobra o preço do sabor mais caro do tamanho. Exemplo: Média Calabresa 45 + Quatro Queijos 55 = 55; com Catupiry Artesanal 10 e Bacon Artesanal 6 = 71.</li>
+<li>proportional divide proporcionalmente entre os sabores; não foi testado.</li>
+<li>No App Garçom, a tela "Editar os sabores" mostra valores proporcionais (22,50 e 27,50), mas a revisão e o total cobram pelo sabor mais caro (71,00).</li>
+<li>No Delivery, a etapa Editar e a revisão mostram os dois sabores com 55,00.</li>
+</ul>
+<h3>Regras de comportamento</h3>
+<ul>
+<li>Pizza = produto Tipo Composto. Tamanhos, classes e grupos pertencem a cada produto.</li>
+<li>Quantidade de sabores do tamanho é o máximo permitido.</li>
+<li>Preço com máscara de centavos: 3000 vira 30,00.</li>
+<li>Grupo com Quantidade Mínima 0 é opcional; Máxima limita as escolhas.</li>
+<li>NOVO OPCIONAL com nome já existente: "Ocorreu um erro" / "O registro já existe!".</li>
+<li>Ao salvar opcional, a janela fecha sem a mensagem "Bom Trabalho!".</li>
+<li>Preço a partir de do produto aparece no card do Delivery; o preço cobrado vem da aba PREÇOS.</li>
+<li>POS não foi gravado (login recusou o usuário); não afirmar que foi mostrado.</li>
+</ul>
+</div>
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+
+  ` }} />
+</>

@@ -33,6 +33,8 @@ Para o conteúdo completo, acesse /llms-full.txt
 - [Como fazer um pedido de mesa no Facity POS: abrir o caixa, lançar produtos e fechar](https://manual.facity.com.br/como-utilizar-facity-pos-mesa/) (ID: 428)
 
 ### Cardápio e produtos
+- [Como cadastrar combos na Facity: guia completo (com exemplo real)](https://manual.facity.com.br/como-cadastrar-combos-facity-guia-completo/) (ID: 2445)
+- [Como cadastrar pizza na Facity: guia completo (tamanhos, sabores, preços e bordas)](https://manual.facity.com.br/como-cadastrar-pizza-facity-guia-completo/) (ID: 2406)
 - [Como cadastrar um Açaí na Facity (exemplo: Açaí no Copo em 3 tamanhos)](https://manual.facity.com.br/como-cadastrar-acai-facity/) (ID: 2273)
 - [Como cadastrar um Hambúrguer na Facity (exemplo: X-Burguer Artesanal)](https://manual.facity.com.br/como-cadastrar-hamburguer-facity/) (ID: 2254)
 - [Como cadastrar um produto simples com foto e opcionais na Facity (exemplo: Coca-Cola Lata)](https://manual.facity.com.br/como-cadastrar-produto-simples-foto-opcionais-facity/) (ID: 2177)
