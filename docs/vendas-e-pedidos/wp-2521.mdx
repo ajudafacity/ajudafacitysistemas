@@ -1,0 +1,486 @@
+---
+title: "Como cadastrar entregadores e despachar pedidos de delivery na Facity (guia completo)"
+description: "GUIA COMPLETO: COMO CADASTRAR ENTREGADORES E DESPACHAR PEDIDOS DE DELIVERY NA FACITY Se o seu restaurante faz entregas próprias, controlar quem levou cada pe..."
+slug: wp-2521
+sidebar_label: "Como cadastrar entregadores e despachar pedidos de delivery na Facity (guia completo)"
+sidebar_position: 2521
+keywords:
+  - vendas-e-pedidos
+  - facity
+  - vendas e pedidos
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/como-cadastrar-entregador-despachar-pedidos-facity/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/vendas-e-pedidos">{"Vendas e pedidos"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    
+<style>.entry-content h2[id],.post-content h2[id],h2[id]{scroll-margin-top:130px}</style>
+
+
+
+<h2 class="wp-block-heading" id="inicio">Guia completo: como cadastrar entregadores e despachar pedidos de delivery na Facity</h2>
+
+
+
+<p>Se o seu restaurante faz entregas próprias, controlar quem levou cada pedido e quanto pagar de taxa no fim do dia evita muita dor de cabeça. Neste guia completo, você aprende do zero como cadastrar um entregador no Painel Administrativo, conferir a taxa de entrega que vira comissão, receber e despachar o pedido pelo Facity POS escolhendo o motoboy certo, finalizar a entrega e consultar os relatórios de comissão.</p>
+
+
+
+<p>Você pode ler o guia inteiro na ordem ou clicar direto na etapa que precisa pelo índice abaixo. Cada seção funciona de forma independente e pode ser compartilhada com a sua equipe.</p>
+
+
+
+<h3 class="wp-block-heading">Nosso exemplo prático</h3>
+
+
+
+<p>Para ficar bem fácil de acompanhar, vamos usar um exemplo real do começo ao fim:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Entregador cadastrado:</strong> <strong>Marcos Silva</strong> (usuário <code>marcossilva</code>, telefone <strong>(41) 9 9888 7766</strong>, perfil <strong>Motoboy</strong>).</li>
+<li><strong>Taxa de entrega cadastrada:</strong> bairro <strong>Centro</strong> por <strong>R$ 1,00</strong>.</li>
+<li><strong>Pedido de teste feito pelo cliente no celular:</strong> 1x <strong>Coca-Cola Lata 350 ml</strong> (R$ 6,50) + 1x <strong>X-Burguer Artesanal</strong> ao ponto (R$ 28,90), para entrega na <strong>Rua XV de Novembro, 250 — Centro</strong>. Produtos: R$ 35,40 + Taxa de entrega: R$ 1,00 = <strong>Total de R$ 36,40</strong>, pago em <strong>Dinheiro</strong> com troco para R$ 50,00.</li></ul>
+
+
+
+<p>No seu restaurante, os nomes, produtos e taxas serão os do seu próprio cardápio — o caminho na tela é exatamente o mesmo.</p>
+
+
+
+<h2 class="wp-block-heading" id="indice">Índice</h2>
+
+
+
+<ol class="wp-block-list"><li><a href="#cadastrar-entregador">Cadastrar um entregador no Painel</a>: abrir Usuários, preencher Sobre, Conta e ativar o perfil Motoboy.</li>
+<li><a href="#taxa-de-entrega">Conferir a taxa de entrega (base da comissão)</a>: onde ficam as taxas por bairro ou por quilômetro.</li>
+<li><a href="#receber-pedido">Receber e aceitar o pedido de delivery</a>: o pedido chegando do celular do cliente até a coluna Produção no POS.</li>
+<li><a href="#despachar">Despachar o pedido e escolher o entregador</a>: enviar para entrega e vincular o motoboy no Facity POS.</li>
+<li><a href="#finalizar">Finalizar a entrega no POS</a>: encerrar o pedido quando o entregador concluir a entrega.</li>
+<li><a href="#mensagem-entregador">Como o entregador recebe o pedido no celular</a>: o que chega pelo WhatsApp e a novidade do aplicativo Facity Motoboy.</li>
+<li><a href="#relatorios">Consultar relatórios de comissão e entregas</a>: conferir quanto pagar no relatório de Motoboys e ver cada pedido no relatório de Delivery.</li>
+<li><a href="#duvidas">Dúvidas frequentes</a>: respostas rápidas para as perguntas mais comuns do dia a dia.</li></ol>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="cadastrar-entregador">1. Como cadastrar um entregador no Painel</h2>
+
+
+
+<p>Antes de poder selecionar um motoboy na hora de despachar um pedido no Facity POS, você precisa cadastrar essa pessoa como usuário com o perfil <strong>Motoboy</strong> no Painel Administrativo da Facity.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1: abrir a tela de novo usuário</h3>
+
+
+
+<ol class="wp-block-list"><li>Entre no <strong>Painel Administrativo</strong> da Facity.</li>
+<li>No menu lateral esquerdo, clique em <strong>USUÁRIOS</strong>.</li>
+<li>Na parte superior da lista de usuários, clique no botão <strong>NOVO</strong>. O sistema abre o assistente <strong>Crie seu novo usuário</strong> com 3 etapas: <strong>SOBRE</strong>, <strong>CONTA</strong> e <strong>PERFIL</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/01_abrir_novo_usuario.webp" alt="Tela do Painel da Facity clicando em Usuários no menu lateral e depois no botão Novo" width="1280" height="714"/><figcaption class="wp-element-caption">Passo 1: no Painel Administrativo, clique em Usuários no menu lateral e depois em NOVO.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2: preencher os dados pessoais (aba SOBRE)</h3>
+
+
+
+<ol class="wp-block-list"><li>No campo <strong>Nome</strong>, digite o primeiro nome do entregador — no nosso exemplo, <strong>Marcos</strong>.</li>
+<li>No campo <strong>Sobrenome</strong>, digite o sobrenome — no exemplo, <strong>Silva</strong>.</li>
+<li>Os campos <strong>Foto</strong> (Escolher Imagem), <strong>Código</strong> e <strong>Email</strong> são opcionais e podem ficar em branco se você não precisar deles.</li>
+<li>No campo <strong>Telefone</strong>, informe o número de WhatsApp do entregador com DDD — no exemplo, <strong>(41) 9 9888 7766</strong>. Esse número é importante caso você use o envio automático de mensagens para o motoboy.</li>
+<li>Clique em <strong>PRÓXIMA</strong> para avançar.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/02_etapa_sobre.webp" alt="Etapa Sobre do cadastro de novo usuário preenchendo Nome Marcos, Sobrenome Silva e Telefone" width="1280" height="714"/><figcaption class="wp-element-caption">Passo 2: na aba SOBRE, preencha Nome, Sobrenome e o Telefone com DDD do entregador e clique em PRÓXIMA.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 3: criar o acesso (aba CONTA)</h3>
+
+
+
+<p>Mesmo que o entregador não precise abrir o sistema no computador, o cadastro pede um nome de usuário e uma senha para concluir o registro:</p>
+
+
+
+<ol class="wp-block-list"><li>No campo <strong>Usuário</strong>, digite um identificador simples, sem espaços e em letras minúsculas — no exemplo, <strong>marcossilva</strong>.</li>
+<li>Em <strong>Senha</strong>, crie uma senha de acesso e digite a mesma senha novamente em <strong>Repita a Senha</strong>.</li>
+<li>O campo <strong>Código de liberação</strong> é opcional (usado apenas para quem tem permissão de liberar ações no caixa) e pode ficar em branco para entregadores.</li>
+<li>Clique em <strong>PRÓXIMA</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/03_etapa_conta.webp" alt="Etapa Conta do cadastro preenchendo usuário marcossilva e a senha nos campos obrigatórios" width="1280" height="714"/><figcaption class="wp-element-caption">Passo 3: na aba CONTA, defina o nome de usuário, informe a senha duas vezes e clique em PRÓXIMA.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 4: ativar somente o perfil Motoboy (aba PERFIL)</h3>
+
+
+
+<ol class="wp-block-list"><li>Na aba <strong>PERFIL</strong>, aparecem quatro opções de acesso: <strong>CAIXA</strong>, <strong>ADMINISTRATIVO</strong>, <strong>GARÇOM</strong> e <strong>MOTOBOY</strong>.</li>
+<li>Clique na chave de <strong>MOTOBOY</strong> para deixá-la ativada (ela fica verde com um sinal de certo). Deixe as outras três desligadas, para que esse cadastro seja usado apenas como entregador.</li>
+<li>Clique no botão <strong>CONCLUIR</strong>.</li>
+<li>Quando aparecer a mensagem <strong>Bom Trabalho! Concluído</strong>, clique em <strong>OK</strong>. O entregador já aparece na lista de usuários e fica disponível imediatamente no Facity POS.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/04_etapa_perfil_concluir.webp" alt="Etapa Perfil ativando somente a chave Motoboy, clicando em Concluir e depois em OK" width="1280" height="714"/><figcaption class="wp-element-caption">Passo 4: na aba PERFIL, ative somente a chave MOTOBOY, clique em CONCLUIR e confirme em OK.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="taxa-de-entrega">2. Conferir a taxa de entrega (é ela que vira a comissão)</h2>
+
+
+
+<p>Na Facity, a comissão calculada no relatório de motoboys é a soma das <strong>taxas de entrega</strong> dos pedidos finalizados em nome daquele entregador. Por isso, vale confirmar se as suas taxas já estão cadastradas certinho antes de começar a despachar.</p>
+
+
+
+<ol class="wp-block-list"><li>No menu lateral esquerdo do Painel Administrativo, clique em <strong>CONFIGURAÇÕES</strong> para abrir o submenu.</li>
+<li>Clique em <strong>Taxas De Entrega (Bairro)</strong> se você cobra um valor fixo por bairro — no nosso exemplo, o bairro <strong>Centro</strong> está ativo com taxa de <strong>R$ 1,00</strong>.</li>
+<li>Se o seu restaurante cobra por distância, clique logo abaixo em <strong>Taxas De Entrega (Km)</strong> para configurar os valores por quilômetro.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/05_taxas_entrega_bairro.webp" alt="Menu Configurações aberto em Taxas De Entrega (Bairro) mostrando o bairro Centro com taxa de R$ 1,00" width="1280" height="714"/><figcaption class="wp-element-caption">Em Configurações, abra Taxas De Entrega (Bairro) para conferir os valores cobrados por região — essa taxa vira a comissão do entregador.</figcaption></figure>
+
+
+
+<p><strong>Dica:</strong> se você quiser criar um novo bairro ou ajustar o valor de uma taxa, basta usar o botão <strong>NOVO</strong> ou o botão verde de editar na linha do bairro.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="receber-pedido">3. Receber e aceitar o pedido de delivery</h2>
+
+
+
+<p>Quando um cliente faz um pedido pelo seu <strong>Link de Delivery</strong> no celular, o pedido já chega automaticamente no Facity POS com os produtos, o endereço, a forma de pagamento e a taxa de entrega calculada. Se quiser ver o passo a passo completo do que o cliente faz no cardápio digital, confira também o <a href="https://manual.facity.com.br/como-cliente-faz-pedido-link-delivery-facity/">guia completo do pedido do cliente pelo Link de Delivery</a>.</p>
+
+
+
+<figure class="wp-block-image aligncenter size-full is-resized"><img decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/06_pedido_cliente_celular.webp" alt="Tela de celular no Link de Delivery da Facity revisando o pedido de R$ 36,40 e clicando em Concluir" style="width:340px; max-width: 100%; height: auto;"/><figcaption class="wp-element-caption">No celular, o cliente confere o pedido com a taxa de entrega e toca em CONCLUIR para enviar ao restaurante.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Como aceitar o pedido no Facity POS</h3>
+
+
+
+<p>Com o caixa aberto no <strong>Facity POS</strong>, siga estes passos quando o pedido chegar:</p>
+
+
+
+<ol class="wp-block-list"><li>Olhe para a barra azul no topo do Facity POS e clique no <strong>ícone de Pedidos</strong> (o segundo ícone da barra, que mostra uma bolinha vermelha quando há pedidos aguardando).</li>
+<li>A tela <strong>Pedidos</strong> abre dividida em três colunas: <strong>PENDENTES</strong>, <strong>PRODUÇÃO</strong> e <strong>PRONTOS|ENTREGA</strong>.</li>
+<li>Na coluna <strong>PENDENTES</strong>, localize o card do novo pedido — no nosso exemplo, o pedido de <strong>Lucas Pereira</strong>, bairro <strong>Centro</strong>, total <strong>R$ 36,40</strong>.</li>
+<li>Clique no botão azul <strong>ACEITAR</strong>.</li>
+<li>Na janela de confirmação (<strong>Você tem certeza? Confirma o envio para produção deste pedido?</strong>), clique em <strong>Confirmar</strong>. O card sai de PENDENTES e vai para a coluna <strong>PRODUÇÃO</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/07_pos_abrir_pedidos_aceitar.webp" alt="Tela do Facity POS abrindo o ícone de Pedidos na barra superior, localizando o pedido em Pendentes e clicando em Aceitar" width="1280" height="714"/><figcaption class="wp-element-caption">No Facity POS, clique no ícone de Pedidos na barra superior, localize o pedido em PENDENTES e clique em ACEITAR e depois em Confirmar.</figcaption></figure>
+
+
+
+<p><strong>Dica:</strong> você também pode lançar um pedido de delivery manualmente pelo telefone ou WhatsApp clicando no <strong>ícone da moto</strong> na barra superior do Facity POS. Veja como fazer isso no <a href="https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/">guia de pedidos de delivery no Facity POS</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="despachar">4. Despachar o pedido e escolher o entregador</h2>
+
+
+
+<p>Assim que o pedido estiver pronto na cozinha e embalado para sair, é hora de despachar e avisar ao sistema qual entregador vai levar.</p>
+
+
+
+<h3 class="wp-block-heading">Passo 1: clicar em Despachar e confirmar</h3>
+
+
+
+<ol class="wp-block-list"><li>Na coluna <strong>PRODUÇÃO</strong>, localize o card do pedido.</li>
+<li>Clique no botão azul <strong>DESPACHAR</strong>.</li>
+<li>Na primeira janela (<strong>Você tem certeza? Despachar este pedido?</strong>), clique em <strong>Confirmar</strong>.</li>
+<li>Logo em seguida, o sistema pergunta <strong>Deseja informar um entregador?</strong>. Clique em <strong>Sim</strong> para abrir a lista de entregadores cadastrados.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/08_pos_despachar_confirmar.webp" alt="Card na coluna Produção clicando em Despachar, confirmando o despacho e clicando em Sim para informar um entregador" width="1280" height="714"/><figcaption class="wp-element-caption">Na coluna PRODUÇÃO, clique em DESPACHAR, confirme o despacho e clique em Sim quando o sistema perguntar se deseja informar um entregador.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Passo 2: selecionar o entregador na lista</h3>
+
+
+
+<ol class="wp-block-list"><li>Na janela <strong>Entregadores</strong> (<strong>Selecione um entregador</strong>), encontre o motoboy que vai levar o pedido — no nosso exemplo, <strong>Marcos Silva</strong>.</li>
+<li>Clique no botão azul com o símbolo <strong>+</strong> ao lado do nome dele.</li>
+<li>O sistema mostra a confirmação verde <strong>Despachado! Entregador Marcos</strong> e move o card para a coluna <strong>PRONTOS|ENTREGA</strong>, exibindo <strong>ENTREGADOR: Marcos Silva</strong> direto no card.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/09_pos_selecionar_entregador.webp" alt="Janela Entregadores clicando no botão de mais ao lado de Marcos Silva e movendo o card para Prontos Entrega" width="1280" height="714"/><figcaption class="wp-element-caption">Na janela Entregadores, clique no botão + ao lado de Marcos Silva. O pedido vai para PRONTOS|ENTREGA com o nome do entregador no card.</figcaption></figure>
+
+
+
+<p><strong>Dica:</strong> se você escolheu o entregador errado sem querer, ou precisou trocar de motoboy antes de finalizar, clique no ícone de capacete azul no card (na coluna <strong>PRONTOS|ENTREGA</strong>) para selecionar outro entregador.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="finalizar">5. Finalizar o pedido após a entrega</h2>
+
+
+
+<p>Quando o entregador retornar ou confirmar que entregou o pedido ao cliente, finalize o pedido no Facity POS para encerrar o ciclo e registrar a comissão nos relatórios:</p>
+
+
+
+<ol class="wp-block-list"><li>Na coluna <strong>PRONTOS|ENTREGA</strong>, localize o card do pedido entregue.</li>
+<li>Clique no botão azul <strong>FINALIZAR</strong>.</li>
+<li>Na janela de confirmação (<strong>Você tem certeza? Confirma a finalização deste pedido?</strong>), clique em <strong>Confirmar</strong>.</li>
+<li>O sistema exibe <strong>Pedido concluído!</strong> e retira o card da coluna. A venda e a taxa de entrega ficam registradas no nome do entregador selecionado.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/10_pos_finalizar_pedido.webp" alt="Card na coluna Prontos Entrega clicando em Finalizar e confirmando a finalização do pedido" width="1280" height="714"/><figcaption class="wp-element-caption">Quando o entregador concluir a entrega, clique em FINALIZAR no card da coluna PRONTOS|ENTREGA e depois em Confirmar.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="mensagem-entregador">6. Como o entregador recebe o pedido no celular</h2>
+
+
+
+<p><strong>Novidade chegando: Facity Motoboy.</strong> Estamos preparando o aplicativo <strong>Facity Motoboy</strong>, que em breve fica pronto. Ele será vinculado ao sistema da Facity e terá até <strong>rastreio do motoboy</strong>, para você acompanhar a entrega. Enquanto ele não chega, o entregador não precisa instalar nada no celular: ele recebe o pedido pelo WhatsApp, como explicado abaixo.</p>
+
+
+
+<p>Quando o WhatsApp da sua loja está integrado e configurado na Facity, assim que você seleciona o entregador na hora de despachar o pedido no Facity POS, o sistema envia automaticamente uma mensagem no <strong>WhatsApp</strong> cadastrado no perfil daquele motoboy.</p>
+
+
+
+<p>Nessa mensagem vão os dados do pedido e um <strong>link direto do Google Maps</strong> com a localização do cliente. Basta o entregador tocar no link para abrir a rota no celular e ir direto até o endereço.</p>
+
+
+
+<p>Para ver os detalhes dessa integração e como as mensagens chegam para o motoboy, acesse o artigo <a href="https://manual.facity.com.br/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas/">Como fazer o entregador receber o pedido e a localização do cliente</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="relatorios">7. Consultar os relatórios de comissão e entregas</h2>
+
+
+
+<p>No fim do turno, do dia ou da semana, você consegue conferir em poucos segundos quantas entregas cada motoboy fez e exatamente quanto pagar de comissão. O Painel Administrativo traz dois relatórios complementares.</p>
+
+
+
+<h3 class="wp-block-heading">Relatório de Motoboys (resumo de comissão)</h3>
+
+
+
+<p>Ideal para fazer o fechamento rápido e pagar o entregador:</p>
+
+
+
+<ol class="wp-block-list"><li>No menu lateral esquerdo do Painel Administrativo, clique em <strong>RELATÓRIOS</strong>.</li>
+<li>Clique em <strong>Motoboys</strong>.</li>
+<li>A tela <strong>Comissão</strong> já abre com a <strong>Data inicial</strong> e a <strong>Data final</strong> do dia atual (você pode alterar o período se quiser consultar a semana ou o mês).</li>
+<li>Clique em <strong>BUSCAR</strong>.</li>
+<li>A tabela mostra as colunas <strong>NOME</strong>, <strong>VENDAS</strong> (quantidade de entregas concluídas) e <strong>COMISSÃO</strong> (soma das taxas de entrega). No nosso exemplo, aparece <strong>Marcos</strong> com <strong>1</strong> venda e <strong>R$ 1,00</strong> de comissão. Se quiser, clique em <strong>IMPRIMIR</strong> para gerar o comprovante.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/11_relatorio_motoboys_comissao.webp" alt="Menu Relatórios aberto em Motoboys clicando em Buscar e exibindo a comissão de R$ 1,00 para Marcos" width="1280" height="714"/><figcaption class="wp-element-caption">Em Relatórios, abra Motoboys e clique em BUSCAR para ver o total de entregas e o valor de comissão acumulado de cada entregador.</figcaption></figure>
+
+
+
+<p><strong>Importante sobre cupons de frete grátis:</strong> mesmo quando o cliente usa um cupom de entrega grátis, o valor da taxa de entrega continua entrando na coluna <strong>COMISSÃO</strong> do motoboy, porque a taxa gravada no pedido não é zerada. Assim o entregador não sai no prejuízo quando a loja faz promoção de frete grátis.</p>
+
+
+
+<h3 class="wp-block-heading">Relatório de Delivery (conferência pedido por pedido)</h3>
+
+
+
+<p>Ideal quando você quer conferir cada entrega individual, ver o bairro, o cliente e o horário de cada pedido:</p>
+
+
+
+<ol class="wp-block-list"><li>No menu lateral esquerdo do Painel Administrativo, clique em <strong>RELATÓRIOS</strong> e depois em <strong>Delivery</strong>.</li>
+<li>Ajuste a <strong>Data inicial</strong> e a <strong>Data final</strong> se desejar.</li>
+<li>No campo <strong>Motoboy</strong> (que começa em <strong>Todos</strong>), clique para abrir a lista e selecione o entregador desejado — no exemplo, <strong>Marcos</strong>.</li>
+<li>Clique em <strong>FILTRAR</strong>.</li>
+<li>No topo, o relatório exibe o <strong>Total de Taxas</strong> (R$ 1,00 no exemplo) e o <strong>Total de Vendas</strong> (R$ 36,40). Abaixo, a tabela lista cada entrega com <strong>CLIENTE</strong>, <strong>MOTOBOY</strong>, <strong>BAIRRO</strong>, <strong>TAXA DE DELIVERY</strong>, <strong>TOTAL</strong>, <strong>STATUS</strong> e <strong>DATA</strong>.</li></ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" loading="lazy" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/12_relatorio_delivery_filtro.webp" alt="Menu Relatórios aberto em Delivery filtrando pelo motoboy Marcos e exibindo o pedido detalhado e os totais" width="1280" height="714"/><figcaption class="wp-element-caption">Em Relatórios, abra Delivery, selecione o entregador no campo Motoboy e clique em FILTRAR para ver cada entrega detalhada.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="duvidas">Dúvidas frequentes</h2>
+
+
+
+<h3 class="wp-block-heading">O entregador precisa baixar algum aplicativo da Facity no celular?</h3>
+
+
+
+<p>Hoje não. Quando o WhatsApp está configurado, o entregador recebe os detalhes do pedido e o link do Google Maps direto no WhatsApp cadastrado no perfil dele. Mas o aplicativo <strong>Facity Motoboy</strong> está em preparação e fica pronto em breve: ele será vinculado ao sistema e terá rastreio do motoboy.</p>
+
+
+
+<h3 class="wp-block-heading">Cadastrei o entregador, mas o nome dele não aparece na hora de despachar no POS. O que fazer?</h3>
+
+
+
+<p>Confira dois pontos: primeiro, volte em <strong>USUÁRIOS</strong> no Painel, edite o cadastro e verifique se a chave <strong>MOTOBOY</strong> na aba <strong>PERFIL</strong> está ligada (verde). Segundo, no Facity POS, clique no menu no canto superior direito e clique em <strong>Sincronizar</strong> (ou atualize a página) para carregar o novo entregador.</p>
+
+
+
+<h3 class="wp-block-heading">Se eu clicar em Não na pergunta Deseja informar um entregador?, consigo vincular o motoboy depois?</h3>
+
+
+
+<p>Sim. O pedido vai para a coluna <strong>PRONTOS|ENTREGA</strong> sem entregador vinculado. Enquanto o pedido ainda não tiver sido finalizado, você pode clicar no ícone de capacete no card para escolher o motoboy.</p>
+
+
+
+<h3 class="wp-block-heading">Por que um pedido que acabou de ser entregue não apareceu no relatório de Motoboys?</h3>
+
+
+
+<p>Verifique duas coisas: primeiro, se o pedido já foi <strong>FINALIZADO</strong> na coluna <strong>PRONTOS|ENTREGA</strong> do Facity POS (pedidos ainda em produção ou em entrega não entram na comissão). Segundo, confira o horário no campo <strong>Data final</strong> do relatório — se você abriu a tela antes de finalizar o pedido, atualize o horário final ou recarregue a página e clique em <strong>BUSCAR</strong> novamente.</p>
+
+
+
+<h3 class="wp-block-heading">Se o cliente usar cupom de frete grátis, o motoboy perde a comissão?</h3>
+
+
+
+<p>Não. A Facity mantém a Taxa de Delivery gravada no pedido para fins de comissão, então entregas com frete grátis por cupom continuam somando normalmente na coluna <strong>COMISSÃO</strong> do relatório de Motoboys.</p>
+
+
+
+<h3 class="wp-block-heading">Posso cadastrar mais de um entregador trabalhando no mesmo dia?</h3>
+
+
+
+<p>Sim, você pode cadastrar quantos entregadores precisar. Na hora de despachar cada pedido, a janela <strong>Entregadores</strong> mostra todos os usuários com perfil <strong>Motoboy</strong> ativo, e os relatórios separam automaticamente as vendas e comissões de cada um.</p>
+
+
+
+<div class="facity-ia-ref" hidden aria-hidden="true" style="display:none">
+<h3>Referência técnica para atendimento e suporte — Entregadores e Despacho de Delivery</h3>
+<ul>
+  <li><strong>Cadastro de entregador (Painel Administrativo):</strong> menu lateral Usuários (rota /admin/users) &gt; botão NOVO &gt; assistente "Crie seu novo usuário" em 3 etapas:
+    <ul>
+      <li><strong>SOBRE ("Informações Básicas"):</strong> Escolher Imagem (opcional), Nome (obrigatório), Sobrenome (obrigatório), Código (opcional), Email (opcional), Telefone (com DDD, usado para mensagens WhatsApp) &gt; botão PRÓXIMA.</li>
+      <li><strong>CONTA ("Informações de login"):</strong> Usuário (obrigatório), Senha (obrigatório), Repita a Senha (obrigatório), Código de liberação (opcional) &gt; botão PRÓXIMA.</li>
+      <li><strong>PERFIL ("Selecione os recursos desse usuário"):</strong> chaves CAIXA, ADMINISTRATIVO, GARÇOM e MOTOBOY (cada uma com botão DETALHES). Ligar somente MOTOBOY &gt; botão CONCLUIR &gt; alerta "Bom Trabalho! Concluído" &gt; botão OK.</li>
+    </ul>
+  </li>
+  <li><strong>Taxas de entrega (Painel Administrativo):</strong>
+    <ul>
+      <li>Configurações &gt; Taxas De Entrega (Bairro) (rota /admin/neighborhoods): colunas NOME, TAXA, STATUS, AÇÕES; botões RECARREGAR, NOVO, LIMPAR FILTROS.</li>
+      <li>Configurações &gt; Taxas De Entrega (Km) (rota /admin/distances): colunas DISTÂNCIA, VALOR, STATUS, AÇÕES.</li>
+    </ul>
+  </li>
+  <li><strong>Fluxo de recebimento, despacho e finalização no Facity POS:</strong>
+    <ul>
+      <li>Barra superior: ícone Pedidos (abre /{empresa}/orders, com badge vermelho para pendentes) e ícone da moto (abre Novo Pedido Delivery para pedidos manuais).</li>
+      <li>Colunas do Kanban de Pedidos: PENDENTES, PRODUÇÃO e PRONTOS|ENTREGA.</li>
+      <li><strong>Aceitar pedido:</strong> na coluna PENDENTES, clicar em ACEITAR &gt; diálogo "Você tem certeza? Confirma o envio para produção deste pedido?" (Cancelar / Confirmar) &gt; toast "Pedido enviado para produção!" &gt; card move para PRODUÇÃO (status: Delivery (Em Produção)).</li>
+      <li><strong>Despachar e escolher motoboy:</strong> na coluna PRODUÇÃO, clicar em DESPACHAR &gt; diálogo "Você tem certeza? Despachar este pedido?" (Cancelar / Confirmar) &gt; diálogo "Deseja informar um entregador?" (Não / Sim) &gt; clicar em Sim &gt; abre modal "Entregadores — Selecione um entregador" listando os usuários com perfil Motoboy e botão "+" ao lado de cada nome &gt; clicar em "+" &gt; toast verde "Despachado! Entregador [Nome]" &gt; card move para PRONTOS|ENTREGA (status: Delivery (Em Delivery)) exibindo "ENTREGADOR: [Nome]" e ícone de capacete (para trocar/vincular entregador se necessário).</li>
+      <li><strong>Finalizar entrega:</strong> na coluna PRONTOS|ENTREGA, clicar em FINALIZAR &gt; diálogo "Você tem certeza? Confirma a finalização deste pedido?" (Cancelar / Confirmar) &gt; toast "Pedido concluído!".</li>
+    </ul>
+  </li>
+  <li><strong>Aplicativo do entregador e envio de mensagem:</strong> hoje não existe app próprio do entregador na Facity; o aplicativo Facity Motoboy está em preparação (em breve), será vinculado ao sistema e terá rastreio do motoboy; não há data de lançamento nem detalhes adicionais confirmados. Se o WhatsApp estiver integrado e configurado, o entregador recebe mensagem no WhatsApp cadastrado no perfil dele com o pedido e o link do Google Maps com a localização do cliente. Artigo relacionado: https://manual.facity.com.br/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas/.</li>
+  <li><strong>Relatórios no Painel Administrativo:</strong>
+    <ul>
+      <li><strong>Relatórios &gt; Motoboys</strong> (rota /admin/motoboys, título "Comissão"): filtros Data inicial e Data final (datetime-local), botões BUSCAR e IMPRIMIR; colunas NOME, VENDAS, COMISSÃO, AÇÕES (botão OPÇÕES). Regra oficial do texto de ajuda (?): apenas vendas finalizadas com motoboy vinculado aparecem; a coluna Vendas é a quantidade dessas vendas; a coluna Comissão é a soma da Taxa de Delivery de cada uma; entrega grátis por cupom continua na coluna Comissão porque a Taxa de Delivery gravada não é zerada.</li>
+      <li><strong>Relatórios &gt; Delivery</strong> (rota /admin/deliveries): filtros Data inicial, Data final, dropdown Motoboy (padrão "Todos"), botões FILTRAR e IMPRIMIR; totalizadores "Total de Taxas" e "Total de Vendas"; colunas CLIENTE, MOTOBOY, BAIRRO, TAXA DE DELIVERY, TOTAL, STATUS, DATA, AÇÕES.</li>
+    </ul>
+  </li>
+  <li><strong>Dúvidas comuns de suporte:</strong> (1) Motoboy não aparece no POS: verificar se a chave MOTOBOY está ativa em /admin/users e clicar em Sincronizar no menu lateral direito do POS. (2) Entrega não aparece no relatório: confirmar que o pedido foi FINALIZADO no POS e que a Data final (hora:minuto) inclui o horário da finalização. (3) Trocar motoboy após despachar: usar o ícone de capacete no card em PRONTOS|ENTREGA antes de finalizar.</li>
+</ul>
+</div>
+
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+
+  ` }} />
+</>

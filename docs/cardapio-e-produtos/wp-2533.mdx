@@ -1,0 +1,430 @@
+---
+title: "Produto não aparece no cardápio digital, no Facity POS ou no App Garçom: como resolver"
+description: "PRODUTO NÃO APARECE NO CARDÁPIO DIGITAL, NO FACITY POS OU NO APP GARÇOM: COMO RESOLVER Imagine uma sexta-feira à noite com o restaurante cheio: um cliente ch..."
+slug: wp-2533
+sidebar_label: "Produto não aparece no cardápio digital, no Facity POS ou no App Garçom: como resolver"
+sidebar_position: 2533
+keywords:
+  - cardapio-e-produtos
+  - facity
+  - cardápio e produtos
+custom_edit_url: null
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <link rel="canonical" href="https://manual.facity.com.br/produto-nao-aparece-cardapio-facity/" />
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
+<nav aria-label="Breadcrumb" style={{fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--ifm-color-emphasis-600)'}}>
+  <a href="/docs/intro">Início</a> › <a href="/docs/category/cardapio-e-produtos">{"Cardápio e produtos"}</a>
+</nav>
+
+<>
+  <div dangerouslySetInnerHTML={{ __html: `
+    
+<style>.entry-content h2[id],.post-content h2[id],h2[id]{scroll-margin-top:130px}</style>
+
+
+
+<h2 class="wp-block-heading" id="inicio">Produto não aparece no cardápio digital, no Facity POS ou no App Garçom: como resolver</h2>
+
+
+
+<p>Imagine uma sexta-feira à noite com o restaurante cheio: um cliente chama no WhatsApp dizendo que não encontra a <strong>Coca-Cola Lata 350 ml</strong> na seção <strong>Bebidas</strong> do seu Link de Delivery — ou o garçom avisa que o produto sumiu do celular na hora de lançar a mesa. Na quase totalidade dos casos, o produto não foi excluído: ele está apenas pausado, com a seção desativada, sem permissão naquele canal de venda, fora do horário configurado ou aguardando sincronização no aplicativo.</p>
+
+
+
+<p>Neste guia completo, você aprende a identificar exatamente qual é a causa e corrigir o problema em poucos cliques. Você pode seguir a ordem do guia ou ir direto para a etapa que precisa pelo índice abaixo.</p>
+
+
+
+<figure class="wp-block-image aligncenter size-full is-resized"><img decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/01_sintoma_delivery_sumido.webp" alt="Tela do Link de Delivery no celular abrindo Delivery e a seção Bebidas sem exibir a Coca-Cola Lata 350 ml" style="width:340px; max-width: 100%; height: auto;"/><figcaption class="wp-element-caption">Exemplo do problema: o cliente entra em DELIVERY e abre a seção Bebidas, mas a Coca-Cola Lata 350 ml não aparece na lista.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Índice deste guia</h3>
+
+
+
+<ol class="wp-block-list">
+<li><a href="#checagem-rapida">Antes de tudo: checagem rápida em 1 minuto</a></li>
+<li><a href="#produto-pausado">Causa 1: o produto está pausado ou inativo</a></li>
+<li><a href="#secao-inativa">Causa 2: a seção (categoria) do produto está inativa</a></li>
+<li><a href="#canais-venda">Causa 3: o canal de venda está desativado no produto ou na seção</a></li>
+<li><a href="#disponibilidade">Causa 4: o produto está fora do dia ou horário de disponibilidade</a></li>
+<li><a href="#sincronizar">Causa 5: o App Garçom ou o Facity POS ainda não sincronizou</a></li>
+<li><a href="#conferir">Como conferir se o produto voltou a aparecer nos três lugares</a></li>
+<li><a href="#dicas">Dicas para evitar que o produto suma no meio do movimento</a></li>
+<li><a href="#duvidas">Dúvidas frequentes</a></li>
+</ol>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="checagem-rapida">1. Antes de tudo: checagem rápida em 1 minuto</h2>
+
+
+
+<p>Antes de abrir várias telas, observe <strong>onde</strong> o produto sumiu. Esse detalhe já aponta quase sempre para a causa certa:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Sumiu em todos os lugares</strong> (Link de Delivery, Facity POS e App Garçom): confira se o <a href="#produto-pausado">produto está pausado</a> ou se a <a href="#secao-inativa">seção inteira está inativa</a>.</li>
+<li><strong>Sumiu a seção inteira</strong> (por exemplo, nenhuma bebida aparece): a <a href="#secao-inativa">seção está inativa</a> ou sem canal habilitado.</li>
+<li><strong>Aparece em um lugar e falta em outro</strong> (ex.: aparece no caixa ou em Retirada, mas não aparece em Delivery; ou aparece no Delivery, mas não aparece nas mesas): confira os <a href="#canais-venda">canais de venda</a> do produto e da seção.</li>
+<li><strong>Sumiu só no Link de Delivery e em um certo horário do dia</strong> (mas continua aparecendo no POS e no App Garçom): confira a aba <a href="#disponibilidade">Disponibilidade</a> do produto e da seção.</li>
+<li><strong>Você acabou de cadastrar ou reativar no Painel, mas ainda não apareceu no celular do garçom ou no caixa</strong>: falta <a href="#sincronizar">sincronizar o App Garçom ou atualizar o Facity POS</a>.</li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="produto-pausado">2. Causa 1: o produto está pausado ou inativo</h2>
+
+
+
+<p>Essa é a causa mais comum. Quando um item acaba temporariamente no restaurante, é muito comum alguém pausá-lo no Painel Administrativo e esquecer de reativar depois. Enquanto estiver pausado, o produto deixa de aparecer no <strong>Link de Delivery</strong>, no <strong>Facity POS</strong> (Mesas, Venda Direta e Novo Pedido Delivery) e no <strong>App Garçom</strong>.</p>
+
+
+
+<h3 class="wp-block-heading">Passo a passo para reativar o produto</h3>
+
+
+
+<ol class="wp-block-list">
+<li>Acesse o <strong>Painel Administrativo</strong> da Facity e, no menu lateral esquerdo, clique em <strong>CARDÁPIO</strong>.</li>
+<li>Clique em <strong>2 Produtos</strong> para abrir a lista completa do seu cardápio.</li>
+<li>No campo de filtro logo abaixo da coluna <strong>NOME</strong>, digite o nome do produto — no nosso exemplo, <strong>Coca-Cola Lata</strong>.</li>
+<li>Olhe para o primeiro botão da coluna <strong>AÇÕES</strong>, na linha do produto:
+  <ul>
+    <li>Se estiver mostrando um ícone de <strong>Play</strong> (triângulo), o produto está <strong>pausado/inativo</strong>.</li>
+    <li>Se estiver mostrando um ícone de <strong>Pausa</strong> (duas barras verticais), o produto já está <strong>ativo</strong>.</li>
+  </ul>
+</li>
+<li>Clique no botão de <strong>Play</strong> para reativar imediatamente. O ícone muda para <strong>Pausa</strong>, confirmando que o item voltou a ficar ativo.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/02_painel_ativar_produto.webp" alt="Painel Administrativo da Facity abrindo Cardápio, Produtos, buscando Coca-Cola Lata e clicando no botão Play para reativar o produto"/><figcaption class="wp-element-caption">No Painel, abra CARDÁPIO → 2 Produtos, filtre pelo nome do item e clique no botão de Play na coluna AÇÕES para reativá-lo.</figcaption></figure>
+
+
+
+<p><strong>Outro jeito de conferir o status:</strong> clique no botão verde com ícone de <strong>lápis</strong> (Editar) na linha do produto, role a aba <strong>PRODUTO</strong> até o final e confirme se o campo <strong>Status</strong> está como <strong>Ativo</strong>. Se mudar para <strong>Ativo</strong>, clique em <strong>SALVAR</strong>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="secao-inativa">3. Causa 2: a seção (categoria) do produto está inativa</h2>
+
+
+
+<p>Mesmo que a <strong>Coca-Cola Lata 350 ml</strong> esteja ativa, se a seção <strong>Bebidas</strong> estiver pausada, <strong>todos os produtos daquela seção somem</strong> do Link de Delivery, do Facity POS e do App Garçom.</p>
+
+
+
+<h3 class="wp-block-heading">Passo a passo para reativar a seção</h3>
+
+
+
+<ol class="wp-block-list">
+<li>No menu lateral esquerdo do Painel Administrativo, clique em <strong>CARDÁPIO</strong>.</li>
+<li>Clique em <strong>1 Seções | Categorias</strong>.</li>
+<li>Localize a seção do seu produto (no exemplo, <strong>Bebidas</strong>) e olhe a coluna <strong>STATUS</strong>.</li>
+<li>Se estiver escrito <strong>Inativo</strong>, clique no botão de <strong>Play</strong> (primeiro botão da coluna <strong>AÇÕES</strong>).</li>
+<li>A coluna <strong>STATUS</strong> muda imediatamente para <strong>Ativo</strong> e toda a seção volta a ficar visível.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/03_painel_ativar_secao.webp" alt="Tela de Seções no Painel Administrativo da Facity mostrando a seção Bebidas como Inativo e clicando no botão Play para mudar para Ativo"/><figcaption class="wp-element-caption">Em CARDÁPIO → 1 Seções | Categorias, confira a coluna STATUS e clique no ícone de Play caso a seção esteja como Inativo.</figcaption></figure>
+
+
+
+<p><strong>Atenção extra:</strong> clicando no lápis verde (Editar) da seção, você também encontra opções próprias da seção — como <strong>Disponível na Retirada (Link de Pedidos)</strong>, <strong>Permitir na mesa</strong>, <strong>Permitir na venda direta</strong>, <strong>Permitir delivery</strong>, <strong>Status</strong> e a aba <strong>DISPONIBILIDADE</strong>. Se algum desses canais estiver <strong>Inativo</strong> na seção, nenhum produto dela aparece naquele canal.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="canais-venda">4. Causa 3: o canal de venda está desativado no produto ou na seção</h2>
+
+
+
+<p>A Facity permite escolher em quais canais cada produto pode ser vendido. É muito útil quando você vende uma bebida só no salão, por exemplo, mas pode confundir quando o item está habilitado na retirada ou no caixa e desativado no delivery.</p>
+
+
+
+<p>Veja o que cada campo controla:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Disponível no Delivery (Link de Pedidos):</strong> controla se o item aparece quando o cliente toca em <strong>DELIVERY</strong> no cardápio digital.</li>
+<li><strong>Disponível na Retirada (Link de Pedidos):</strong> controla se o item aparece quando o cliente toca em <strong>VOU BUSCAR</strong> (retirada no balcão).</li>
+<li><strong>Disponível na Mesa (Link de Pedidos):</strong> controla se o item aparece nas <strong>Mesas</strong> do Facity POS e no <strong>App Garçom</strong>.</li>
+<li><strong>Permitir na venda direta:</strong> controla se o item aparece na tela de <strong>Venda Direta</strong> do Facity POS.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Passo a passo para ativar os canais de venda</h3>
+
+
+
+<ol class="wp-block-list">
+<li>Em <strong>CARDÁPIO → 2 Produtos</strong>, encontre o produto e clique no botão verde com ícone de <strong>lápis</strong> (Editar).</li>
+<li>Na aba <strong>PRODUTO</strong>, role a tela para baixo até a área dos quatro campos de canal.</li>
+<li>Clique no campo que estiver como <strong>Inativo</strong> (no nosso exemplo, <strong>Disponível no Delivery (Link de Pedidos)</strong>) e selecione <strong>Ativo</strong>.</li>
+<li>Confira se os outros canais onde você quer vender esse produto também estão em <strong>Ativo</strong> e se o campo <strong>Status</strong> está <strong>Ativo</strong>.</li>
+<li>Role até o botão <strong>SALVAR</strong> e clique para gravar a alteração.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/04_painel_canais_venda.webp" alt="Edição da Coca-Cola Lata 350 ml no Painel alterando Disponível no Delivery (Link de Pedidos) de Inativo para Ativo e clicando em Salvar"/><figcaption class="wp-element-caption">Na aba PRODUTO, role até os quatro canais de venda, mude para Ativo o canal que estava desativado e clique em SALVAR.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="disponibilidade">5. Causa 4: o produto está fora do dia ou horário de disponibilidade</h2>
+
+
+
+<p>Se o produto aparece normalmente para a sua equipe no <strong>Facity POS</strong> e no <strong>App Garçom</strong>, mas <strong>some no Link de Delivery</strong> em determinados dias ou horários (por exemplo, um prato executivo de almoço ou uma bebida que ficou restrita sem querer para 08:00 às 12:00), a causa está na aba <strong>DISPONIBILIDADE</strong>.</p>
+
+
+
+<h3 class="wp-block-heading">Passo a passo para conferir e corrigir a disponibilidade</h3>
+
+
+
+<ol class="wp-block-list">
+<li>Ainda na tela de edição do produto, clique na aba <strong>DISPONIBILIDADE</strong> (terceira aba na barra cinza superior).</li>
+<li>Verifique qual opção está marcada:
+  <ul>
+    <li><strong>Sempre Disponível:</strong> o produto aparece no cardápio digital em qualquer dia e horário em que a loja estiver aberta.</li>
+    <li><strong>Disponível em dias e horários específicos:</strong> o produto só aparece no Link de Delivery nos dias marcados em verde (<strong>D S T Q Q S S</strong>) e dentro do turno configurado (<strong>Início</strong> e <strong>Fim</strong>).</li>
+  </ul>
+</li>
+<li>Se o produto deve vender o tempo todo, marque <strong>Sempre Disponível</strong> (ou ajuste os dias da semana e os horários de início e fim).</li>
+<li>Clique no botão <strong>SALVAR</strong> para aplicar.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/05_painel_disponibilidade.webp" alt="Aba Disponibilidade da Coca-Cola Lata 350 ml trocando de dias e horários específicos para Sempre Disponível e clicando em Salvar"/><figcaption class="wp-element-caption">Na aba DISPONIBILIDADE, marque Sempre Disponível (ou ajuste os dias e horários) e clique em SALVAR.</figcaption></figure>
+
+
+
+<p><strong>Lembrete:</strong> a tela de edição da <strong>Seção</strong> (<strong>CARDÁPIO → 1 Seções | Categorias</strong> → lápis verde) também possui a aba <strong>DISPONIBILIDADE</strong>. Se o produto já estiver em <strong>Sempre Disponível</strong>, dê uma olhada na aba <strong>DISPONIBILIDADE</strong> da seção dele.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="sincronizar">6. Causa 5: o App Garçom ou o Facity POS ainda não sincronizou</h2>
+
+
+
+<p>Você conferiu tudo no Painel — produto ativo, seção ativa, canais ativos —, mas o item ainda não aparece no celular do garçom ou no caixa? Isso acontece porque o <strong>App Garçom</strong> guarda o cardápio salvo no aparelho para funcionar mais rápido. Depois de cadastrar, ativar ou alterar um produto no Painel, é preciso tocar em <strong>Sincronizar</strong> no App Garçom para baixar o cardápio atualizado.</p>
+
+
+
+<h3 class="wp-block-heading">Como sincronizar no App Garçom (celular)</h3>
+
+
+
+<ol class="wp-block-list">
+<li>Na tela inicial de mesas do <strong>App Garçom</strong>, toque no botão de <strong>menu</strong> (três tracinhos no canto superior direito).</li>
+<li>Toque em <strong>Sincronizar</strong> e aguarde alguns segundos até concluir.</li>
+<li>Abra uma mesa, toque no botão <strong>+</strong> para lançar produtos e busque o item (ou abra a seção <strong>BEBIDAS</strong>). O produto já aparece na hora.</li>
+</ol>
+
+
+
+<figure class="wp-block-image aligncenter size-full is-resized"><img decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/06_garcom_sincronizar.webp" alt="App Garçom no celular abrindo o menu lateral, tocando em Sincronizar e depois conferindo a Coca-Cola Lata 350 ml na lista de produtos" style="width:340px; max-width: 100%; height: auto;"/><figcaption class="wp-element-caption">No App Garçom, abra o menu (três tracinhos), toque em Sincronizar e depois confira o produto ao lançar em uma mesa.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Como atualizar no Facity POS (computador do caixa)</h3>
+
+
+
+<ol class="wp-block-list">
+<li>No <strong>Facity POS</strong>, clique no ícone de <strong>atualizar</strong> (duas setas formando um círculo, na barra azul superior, logo ao lado do sino de notificações). Se preferir, você também pode pressionar <strong>F5</strong> no teclado para recarregar a página.</li>
+<li>Abra a tela de <strong>Venda Direta</strong> (ícone de lojinha na barra superior), a tela de <strong>Mesas</strong> ou o <strong>Novo Pedido Delivery</strong> (ícone da <strong>moto</strong>).</li>
+<li>Selecione a seção <strong>BEBIDAS</strong> ou digite o nome do produto na busca para confirmar que ele apareceu.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img style="max-width: 100%; height: auto;" decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/07_pos_atualizar_conferir.webp" alt="Facity POS clicando no botão de atualizar na barra superior, abrindo Venda Direta, selecionando Bebidas e encontrando Coca-Cola Lata 350 ml"/><figcaption class="wp-element-caption">No Facity POS, clique no ícone de duas setas na barra superior, abra Venda Direta e busque o produto em BEBIDAS.</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="conferir">7. Como conferir se o produto voltou a aparecer nos três lugares</h2>
+
+
+
+<p>Depois de corrigir a causa no Painel, vale fazer uma conferência rápida de 30 segundos antes de voltar para o atendimento:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Link de Delivery (celular):</strong> abra o link da sua loja, toque em <strong>DELIVERY</strong> (e, se usar retirada, também em <strong>VOU BUSCAR</strong>), entre na seção <strong>Bebidas</strong> e confira se o produto aparece com foto e preço.</li>
+<li><strong>Facity POS (caixa):</strong> clique no ícone de atualizar (duas setas) e confirme o item na <strong>Venda Direta</strong>, em uma <strong>Mesa</strong> ou no <strong>Novo Pedido Delivery</strong> (ícone da <strong>moto</strong>).</li>
+<li><strong>App Garçom (celular):</strong> abra o menu, toque em <strong>Sincronizar</strong> e confira o produto dentro da seção ao lançar um item na mesa.</li>
+</ol>
+
+
+
+<figure class="wp-block-image aligncenter size-full is-resized"><img decoding="async" src="https://manual.facity.com.br/wp-content/uploads/2027/01/08_delivery_conferir_volta.webp" alt="Link de Delivery no celular entrando em Delivery, seção Bebidas e exibindo a Coca-Cola Lata 350 ml de volta com foto e preço de R$ 6,50" style="width:340px; max-width: 100%; height: auto;"/><figcaption class="wp-element-caption">Tudo certo: a Coca-Cola Lata 350 ml voltou a aparecer no Link de Delivery com foto e preço (R$ 6,50).</figcaption></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="dicas">Dicas para evitar que o produto suma no meio do movimento</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Pausou um item que acabou? Anote para reativar na abertura do próximo dia:</strong> deixar o botão de pausa ativado de um turno para o outro é o motivo número 1 de produtos sumidos.</li>
+<li><strong>Cadastrou produto novo antes de abrir o salão?</strong> Avise os garçons para tocar em <strong>Sincronizar</strong> no App Garçom logo no início do expediente.</li>
+<li><strong>Quer aprender a cadastrar cada tipo de produto do jeito certo?</strong> Veja nossos guias completos: <a href="https://manual.facity.com.br/como-cadastrar-produto-simples-foto-opcionais-facity/">como cadastrar um produto simples (exemplo: Coca-Cola Lata)</a>, <a href="https://manual.facity.com.br/como-cadastrar-hamburguer-facity/">como cadastrar um hambúrguer</a> e <a href="https://manual.facity.com.br/como-cadastrar-acai-facity/">como cadastrar um açaí</a>.</li>
+<li><strong>Quer ver a experiência completa do cliente fazendo um pedido?</strong> Confira também o guia <a href="https://manual.facity.com.br/como-cliente-faz-pedido-link-delivery-facity/">como o cliente faz um pedido pelo Link de Delivery</a>.</li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading" id="duvidas">Dúvidas frequentes</h2>
+
+
+
+<h3 class="wp-block-heading">Falta de estoque faz o produto sumir do cardápio automaticamente?</h3>
+
+
+
+<p>Não. Na Facity, a aba <strong>FICHA TÉCNICA</strong> do produto serve para vincular matérias-primas e fazer a baixa no estoque quando o item é vendido, mas o sistema não oculta o produto automaticamente quando o estoque zera. Quando um item acabar na cozinha, pause o produto manualmente em <strong>CARDÁPIO → 2 Produtos</strong> clicando no ícone de pausa.</p>
+
+
+
+<h3 class="wp-block-heading">O produto aparece no VOU BUSCAR (retirada), mas não aparece no DELIVERY. Por quê?</h3>
+
+
+
+<p>Porque os canais são independentes. Abra a edição do produto (ou da seção) na aba <strong>PRODUTO</strong> e confira se <strong>Disponível no Delivery (Link de Pedidos)</strong> está como <strong>Ativo</strong>. Depois clique em <strong>SALVAR</strong>.</p>
+
+
+
+<h3 class="wp-block-heading">O produto aparece no Facity POS e no App Garçom, mas não aparece no Link de Delivery. O que pode ser?</h3>
+
+
+
+<p>Confira duas coisas: primeiro, na aba <strong>PRODUTO</strong> (e na edição da <strong>Seção</strong>), veja se <strong>Disponível no Delivery (Link de Pedidos)</strong> está como <strong>Ativo</strong>; segundo, abra a aba <strong>DISPONIBILIDADE</strong> do produto e da seção para ver se existe alguma restrição de dia da semana ou horário bloqueando a exibição no momento.</p>
+
+
+
+<h3 class="wp-block-heading">Ativei o produto no Painel, mas no celular do garçom ele continua sem aparecer. O que faço?</h3>
+
+
+
+<p>No <strong>App Garçom</strong>, abra o menu lateral (três tracinhos no canto superior direito) e toque em <strong>Sincronizar</strong>. Sem sincronizar, o celular continua mostrando a versão antiga do cardápio que estava salva no aparelho.</p>
+
+
+
+<h3 class="wp-block-heading">No Link de Delivery, o cliente ainda vê o cardápio antigo depois que eu salvei no Painel. Precisa fazer algo?</h3>
+
+
+
+<p>Basta o cliente atualizar a página do Link de Delivery no navegador do celular (puxar a tela para baixo ou recarregar o link). As alterações salvas no Painel valem imediatamente para o cardápio digital.</p>
+
+
+
+<div class="facity-ia-ref" hidden aria-hidden="true" style="display:none">
+<h3>Referência técnica para IA de suporte — Diagnóstico: produto não aparece no cardápio</h3>
+<p><strong>Escopo:</strong> Link de Delivery (<code>https://&lt;empresa&gt;.facitydelivery.com.br/</code>), Facity POS (<code>https://pos.facity.com.br/&lt;empresa&gt;</code>) e App Garçom / Comanda Mobile (<code>https://garcom.facity.com.br/&lt;empresa&gt;</code>).</p>
+<p><strong>Árvore de diagnóstico confirmada ao vivo:</strong></p>
+<ol>
+<li><strong>Produto pausado/inativo:</strong> Caminho <code>CARDÁPIO → 2 Produtos</code> (<code>/admin/products</code>). Na coluna <code>AÇÕES</code>, primeiro botão mostra ícone <code>play</code> quando pausado e <code>pause</code> quando ativo. Na edição (<code>/admin/products/edit/&lt;id&gt;</code>, botão verde com lápis), aba <code>PRODUTO</code>, campo <code>Status</code> (<code>Ativo</code>/<code>Inativo</code>) + botão <code>SALVAR</code>. Efeito: oculta o produto em TODOS os canais (Link de Delivery, POS Mesa/Venda Direta/Delivery e App Garçom).</li>
+<li><strong>Seção pausada/inativa:</strong> Caminho <code>CARDÁPIO → 1 Seções | Categorias</code> (<code>/admin/sections</code>). Coluna <code>STATUS</code> mostra <code>Inativo</code> e primeiro botão de <code>AÇÕES</code> mostra ícone <code>play</code>. Na edição da seção (<code>/admin/sections/edit/&lt;id&gt;</code>), aba <code>SEÇÃO</code> contém <code>Disponível na Retirada (Link de Pedidos)</code>, <code>Permitir na mesa</code>, <code>Permitir na venda direta</code>, <code>Permitir delivery</code>, <code>Status</code> e botão <code>SALVAR</code>; também existe aba <code>DISPONIBILIDADE</code> na seção. Efeito: oculta a seção inteira e todos os seus produtos nos canais afetados.</li>
+<li><strong>Canal de venda desativado no produto:</strong> Em <code>CARDÁPIO → 2 Produtos</code> → botão verde lápis → aba <code>PRODUTO</code>:
+  <ul>
+    <li><code>Disponível no Delivery (Link de Pedidos)</code> = <code>Inativo</code> → some em <code>DELIVERY</code> no Link de Delivery, mas continua em <code>VOU BUSCAR</code> e no POS.</li>
+    <li><code>Disponível na Retirada (Link de Pedidos)</code> = <code>Inativo</code> → some em <code>VOU BUSCAR</code> no Link de Delivery.</li>
+    <li><code>Disponível na Mesa (Link de Pedidos)</code> = <code>Inativo</code> → some nas Mesas do POS e no App Garçom.</li>
+    <li><code>Permitir na venda direta</code> = <code>Inativo</code> → some na Venda Direta (<code>/order</code>) do POS.</li>
+  </ul>
+  Sempre clicar em <code>SALVAR</code> após alterar.</li>
+<li><strong>Restrição de dias/horários:</strong> Em <code>CARDÁPIO → 2 Produtos</code> → lápis → aba <code>DISPONIBILIDADE</code> (e também na aba <code>DISPONIBILIDADE</code> da seção). Opções: <code>Sempre Disponível</code> ou <code>Disponível em dias e horários específicos</code> (<code>Tipo de Agendamento</code>: <code>Todos os dias com o mesmo horário</code> ou <code>Cada dia com um horário específico</code>; botões circulares <code>D S T Q Q S S</code> verdes quando ativos; selects <code>Início</code> e <code>Fim</code> por turno; botão <code>SALVAR</code>). Comportamento confirmado ao vivo: fora do dia/horário configurado, oculta o item no Link de Delivery, mas o produto continua aparecendo no Facity POS e no App Garçom.</li>
+<li><strong>Cache/sincronização:</strong>
+  <ul>
+    <li><strong>App Garçom:</strong> guarda o cardápio em cache local. Após ativar ou editar produto no Painel, o item NÃO aparece no App Garçom até abrir o menu lateral (ícone de três traços no topo direito) e tocar em <code>Sincronizar</code>.</li>
+    <li><strong>Facity POS:</strong> clicar no ícone de atualizar (duas setas em círculo na barra azul superior, ao lado do sino) ou recarregar com <code>F5</code>.</li>
+    <li><strong>Link de Delivery:</strong> reflete alterações imediatamente ao recarregar a página.</li>
+  </ul>
+</li>
+<li><strong>Causa NÃO aplicável (descartada):</strong> Falta de estoque / <code>FICHA TÉCNICA</code> não oculta produto automaticamente no cardápio digital, POS ou App Garçom.</li>
+</ol>
+<p><strong>Links internos relacionados:</strong> <code>/como-cadastrar-produto-simples-foto-opcionais-facity/</code> (2177), <code>/como-cadastrar-hamburguer-facity/</code> (2254), <code>/como-cadastrar-acai-facity/</code> (2273), <code>/como-cliente-faz-pedido-link-delivery-facity/</code>.</p>
+</div>
+
+
+
+<style>
+.fac-suporte{box-sizing:border-box;width:100%;max-width:100%;margin:32px auto 24px !important;padding:28px 30px;background:#eef4fa;border:1px solid #d3e1ef;border-radius:12px;color:#35404d;font-family:"Open Sans",Arial,sans-serif;text-align:center;line-height:1.55}
+.fac-suporte *{box-sizing:border-box}
+.fac-suporte .fac-suporte-titulo{font-family:"Open Sans",Arial,sans-serif;font-size:24px !important;line-height:1.3;color:#103870 !important;margin:0 0 10px;padding:0;font-weight:700}
+.fac-suporte p{font-size:16px;line-height:1.6;color:#405064;margin:0 0 18px}
+.fac-suporte a.fac-suporte-botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#146c43;color:#fff !important;text-decoration:none !important;font-family:"Open Sans",Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.3;padding:13px 24px;border:2px solid #146c43;border-radius:30px;max-width:100%}
+.fac-suporte a.fac-suporte-botao:hover{background:#0f5534;border-color:#0f5534;color:#fff !important}
+.fac-suporte a:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+.fac-suporte .fac-suporte-voltar{margin:16px 0 0;font-size:14px}
+.fac-suporte .fac-suporte-voltar a{color:#103870 !important;text-decoration:underline !important;font-weight:600}
+body.single-post:has(.entry-content .fac-suporte) .fac-suporte-global,
+body.home .fac-suporte-global,
+body.page:has(.fac-home) .fac-suporte-global{display:none !important}
+@media(max-width:600px){.fac-suporte{padding:22px 16px}.fac-suporte .fac-suporte-titulo{font-size:21px !important}.fac-suporte a.fac-suporte-botao{display:flex;width:100%}}
+</style>
+<aside class="fac-suporte" aria-label="Suporte da Facity pelo WhatsApp">
+<p class="fac-suporte-titulo">Não encontrou o que estava procurando?</p>
+<p>Se você ainda tem dúvidas sobre este tutorial, clique no botão abaixo e converse com um de nossos atendentes pelo WhatsApp. Conte o que você estava tentando fazer e, se possível, envie uma foto da tela.</p>
+<a class="fac-suporte-botao" href="https://api.whatsapp.com/send/?phone=5541996076903&amp;text=Ol%C3%A1+eu+preciso+de+suporte+t%C3%A9cnico+pois+estou+com+o+seguinte+problema%3A+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><span class="fa fa-whatsapp" aria-hidden="true"></span> Falar com o suporte pelo WhatsApp</a>
+<p class="fac-suporte-voltar"><a href="https://manual.facity.com.br/">Voltar para o início do Manual</a></p>
+</aside>
+
+
+
+  ` }} />
+</>

@@ -22,6 +22,8 @@ Para o conteúdo completo, acesse /llms-full.txt
 - [Como usar os atalhos do Facity POS para imprimir, transferir e bloquear mesas](https://manual.facity.com.br/novos-atalhos-do-teclado-no-sistema-facity/) (ID: 1813)
 
 ### Vendas e pedidos
+- [Como cadastrar entregadores e despachar pedidos de delivery na Facity (guia completo)](https://manual.facity.com.br/como-cadastrar-entregador-despachar-pedidos-facity/) (ID: 2521)
+- [Como o cliente faz um pedido pelo Link de Delivery da Facity (passo a passo)](https://manual.facity.com.br/como-cliente-faz-pedido-link-delivery-facity/) (ID: 2463)
 - [Como usar o Pagamento Parcial na mesa do Facity POS](https://manual.facity.com.br/como-usar-pagamento-parcial-mesa-facity-pos/) (ID: 2314)
 - [Como usar Balcão e Venda Direta no Facity POS (diferenças, pagamento e atalhos)](https://manual.facity.com.br/como-usar-balcao-e-venda-direta-no-facity-pos/) (ID: 2160)
 - [Como lançar e gerenciar pedidos de Delivery no Facity POS (guia completo)](https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/) (ID: 2134)
@@ -33,6 +35,7 @@ Para o conteúdo completo, acesse /llms-full.txt
 - [Como fazer um pedido de mesa no Facity POS: abrir o caixa, lançar produtos e fechar](https://manual.facity.com.br/como-utilizar-facity-pos-mesa/) (ID: 428)
 
 ### Cardápio e produtos
+- [Produto não aparece no cardápio digital, no Facity POS ou no App Garçom: como resolver](https://manual.facity.com.br/produto-nao-aparece-cardapio-facity/) (ID: 2533)
 - [Como cadastrar combos na Facity: guia completo (com exemplo real)](https://manual.facity.com.br/como-cadastrar-combos-facity-guia-completo/) (ID: 2445)
 - [Como cadastrar pizza na Facity: guia completo (tamanhos, sabores, preços e bordas)](https://manual.facity.com.br/como-cadastrar-pizza-facity-guia-completo/) (ID: 2406)
 - [Como cadastrar um Açaí na Facity (exemplo: Açaí no Copo em 3 tamanhos)](https://manual.facity.com.br/como-cadastrar-acai-facity/) (ID: 2273)
