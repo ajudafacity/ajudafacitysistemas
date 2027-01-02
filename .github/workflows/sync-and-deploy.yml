@@ -31,16 +31,25 @@ on:
         required: false
         default: 'false'
         type: boolean
+      sync_source:
+        description: 'Fonte do sync (auto tenta Astro e cai no WordPress)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - astro
+          - wordpress
 
   repository_dispatch:
-    # Permite webhook externo (WordPress pode chamar via API do GitHub)
+    # Permite webhook externo (WordPress/Astro podem chamar via API do GitHub)
     # Exemplo de chamada:
     # curl -X POST \
     #   -H "Accept: application/vnd.github+json" \
     #   -H "Authorization: Bearer $GITHUB_TOKEN" \
     #   https://api.github.com/repos/ajudafacity/ajudafacitysistemas/dispatches \
     #   -d '{"event_type":"wordpress_publish","client_payload":{"post_id":"123"}}'
-    types: [wordpress_publish, wordpress_update, manual_sync]
+    types: [wordpress_publish, wordpress_update, manual_sync, astro_publish, astro_update]
 
 # Evita execuções simultâneas - cancela a anterior se uma nova começar
 concurrency:
@@ -54,6 +63,9 @@ permissions:
 
 env:
   NODE_VERSION: '20'
+  # auto: usa /api/artigos.json se disponível; senão GraphQL WordPress
+  SYNC_SOURCE: ${{ github.event.inputs.sync_source || 'auto' }}
+  MANUAL_SOURCE_URL: ${{ vars.MANUAL_SOURCE_URL || 'https://manual.facity.com.br' }}
 
 jobs:
   sync-and-build:
@@ -79,11 +91,16 @@ jobs:
         run: npm ci
         timeout-minutes: 5
 
-      - name: Sincronizar com WordPress
+      - name: Sincronizar manual (Astro/WordPress)
         id: sync
         if: github.event.inputs.skip_sync != 'true'
+        env:
+          SYNC_SOURCE: ${{ env.SYNC_SOURCE }}
+          MANUAL_SOURCE_URL: ${{ env.MANUAL_SOURCE_URL }}
         run: |
           echo "🚀 Iniciando sincronização..."
+          echo "   SYNC_SOURCE=$SYNC_SOURCE"
+          echo "   MANUAL_SOURCE_URL=$MANUAL_SOURCE_URL"
           node scripts/sync-wordpress.js
           echo "status=success" >> $GITHUB_OUTPUT
         timeout-minutes: 10

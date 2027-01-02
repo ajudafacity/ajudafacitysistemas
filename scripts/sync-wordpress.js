@@ -1,14 +1,23 @@
 #!/usr/bin/env node
 /**
- * Script de sincronização WordPress → Docusaurus
- * 
+ * Script de sincronização Manual → Docusaurus
+ *
+ * Fontes:
+ * - astro: JSON público `${MANUAL_SOURCE_URL}/api/artigos.json`
+ * - wordpress: GraphQL em https://manual.facity.com.br/graphql
+ * - auto (padrão): tenta Astro; se falhar, usa WordPress
+ *
+ * Variáveis:
+ * - SYNC_SOURCE=auto|astro|wordpress (padrão: auto)
+ * - MANUAL_SOURCE_URL (padrão: https://manual.facity.com.br)
+ *
  * Características:
- * - Identifica artigos pelo ID do WordPress (sem duplicatas)
- * - Organiza em pastas por sistema (não por categoria WP)
- * - Remove docs que sumiram do WordPress
+ * - Identifica artigos pelo wp_id (ou slug quando wp_id é null)
+ * - Organiza em pastas por área/sistema
+ * - Remove docs que sumiram da fonte (com log claro)
  * - Gera llms.txt e llms-full.txt
  * - Preserva WebPs animados (não adiciona srcset)
- * - Adiciona canonical para o WordPress
+ * - Mantém o bloco <div class="facity-ia-ref"> no conteúdo
  * - Falha de forma visível (sem mascarar erros)
  */
 
@@ -16,17 +25,18 @@ const { GraphQLClient, gql } = require('graphql-request');
 const fs = require('fs-extra');
 const path = require('path');
 const { convert } = require('html-to-text');
-const { getAreaForPost, getAreaLabel, getAreaDescription, getAreaOrder } = require('./category-mapping');
+const { getAreaForPost, getAreaLabel, getAreaDescription, getAreaOrder, categoryMapping } = require('./category-mapping');
 
 const WP_ENDPOINT = 'https://manual.facity.com.br/graphql';
 const WP_BASE_URL = 'https://manual.facity.com.br';
+const DEFAULT_MANUAL_SOURCE_URL = process.env.MANUAL_SOURCE_URL || WP_BASE_URL;
+const SYNC_SOURCE = String(process.env.SYNC_SOURCE || 'auto').toLowerCase();
 const DOCS_DIR = path.join(__dirname, '..', 'docs');
 const STATIC_DIR = path.join(__dirname, '..', 'static');
 const JSON_DIR = path.join(__dirname, '..', 'json');
 
 const client = new GraphQLClient(WP_ENDPOINT);
 
-// Query GraphQL completa com todos os campos necessários
 const POSTS_QUERY = gql`
   query GetAllPosts($first: Int!, $after: String) {
     posts(first: $first, after: $after, where: { orderby: { field: DATE, order: DESC } }) {
@@ -62,36 +72,6 @@ const POSTS_QUERY = gql`
 `;
 
 /**
- * Busca todos os posts do WordPress com paginação.
- */
-async function fetchAllPosts() {
-  const allPosts = [];
-  let hasNextPage = true;
-  let after = null;
-  let page = 1;
-
-  console.log('📡 Buscando posts do WordPress...');
-
-  while (hasNextPage) {
-    console.log(`   Página ${page}...`);
-    
-    const data = await client.request(POSTS_QUERY, { first: 100, after });
-    
-    if (!data?.posts?.nodes) {
-      throw new Error('Resposta inválida da API GraphQL');
-    }
-
-    allPosts.push(...data.posts.nodes);
-    hasNextPage = data.posts.pageInfo.hasNextPage;
-    after = data.posts.pageInfo.endCursor;
-    page++;
-  }
-
-  console.log(`✅ ${allPosts.length} posts encontrados no WordPress\n`);
-  return allPosts;
-}
-
-/**
  * Sanitiza nome de arquivo removendo caracteres especiais.
  */
 function sanitizeFileName(name) {
@@ -105,8 +85,20 @@ function sanitizeFileName(name) {
 }
 
 /**
- * Remove HTML e retorna texto limpo para descrição.
+ * ID estável do documento no Docusaurus (nome de arquivo / slug).
+ * Com wp_id: wp-{id}. Sem wp_id: slug sanitizado.
  */
+function getDocId(post) {
+  if (post.databaseId != null && Number.isFinite(Number(post.databaseId))) {
+    return `wp-${Number(post.databaseId)}`;
+  }
+  return sanitizeFileName(post.slug);
+}
+
+function getDocFileBase(post) {
+  return getDocId(post);
+}
+
 const BASE_SKIP_SELECTORS = [
   { selector: 'img', format: 'skip' },
   { selector: 'style', format: 'skip' },
@@ -126,9 +118,6 @@ function htmlToText(html, { skipHidden = false } = {}) {
   });
 }
 
-/**
- * Gera descrição escapada para YAML.
- */
 function getDescriptionEscaped(html) {
   const text = htmlToText(html, { skipHidden: true })
     .replace(/\s+/g, ' ')
@@ -137,9 +126,6 @@ function getDescriptionEscaped(html) {
   return escapeYaml(description);
 }
 
-/**
- * Escapa string para uso em YAML com aspas duplas.
- */
 function escapeYaml(value) {
   return String(value || '')
     .replace(/\r?\n/g, ' ')
@@ -147,10 +133,6 @@ function escapeYaml(value) {
     .replace(/"/g, '\\"');
 }
 
-/**
- * Escapa conteúdo HTML para uso em template literal JavaScript.
- * Protege contra injeção de código via crases, interpolações e barras.
- */
 function escapeForTemplateLiteral(html) {
   return String(html || '')
     .replace(/\\/g, '\\\\')
@@ -158,9 +140,6 @@ function escapeForTemplateLiteral(html) {
     .replace(/\$\{/g, '\\${');
 }
 
-/**
- * Adiciona estilo responsivo a tags HTML.
- */
 function addResponsiveStyle(tag, requiredStyle) {
   if (/style\s*=/i.test(tag)) {
     return tag.replace(/style\s*=\s*"([^"]*)"/i, (match, existing) => {
@@ -174,101 +153,105 @@ function addResponsiveStyle(tag, requiredStyle) {
 }
 
 /**
- * Normaliza HTML do WordPress para Docusaurus.
- * - Preserva WebPs originais (não adiciona srcset nem redimensiona)
- * - Converte data-src para src (lazy-load plugins)
- * - Adiciona estilos responsivos
- * - Migra domínio antigo
+ * Garante que o bloco oculto da IA esteja no HTML do artigo.
+ * - Se content já contém .facity-ia-ref, não altera.
+ * - Se ia_ref_html veio separado, injeta o mesmo markup usado no WordPress.
  */
-function normalizeContentHtml(html) {
+function ensureIaRefInContent(contentHtml, iaRefHtml) {
+  const content = String(contentHtml || '');
+  if (/class=["'][^"']*\bfacity-ia-ref\b/i.test(content)) {
+    return content;
+  }
+  if (iaRefHtml == null || String(iaRefHtml).trim() === '') {
+    return content;
+  }
+
+  const inner = String(iaRefHtml).trim();
+  // Aceita tanto o HTML interno quanto o bloco completo
+  if (/class=["'][^"']*\bfacity-ia-ref\b/i.test(inner)) {
+    return `${content}\n\n${inner}\n`;
+  }
+
+  const block = `<div class="facity-ia-ref" hidden aria-hidden="true" style="display:none">\n${inner}\n</div>`;
+  return `${content}\n\n${block}\n`;
+}
+
+function normalizeContentHtml(html, baseUrl = WP_BASE_URL) {
   let normalized = String(html || '');
 
-  // Migrar domínio antigo
-  normalized = normalized.replace(/https?:\/\/blog\.facity\.com\.br/gi, WP_BASE_URL);
+  normalized = normalized.replace(/https?:\/\/blog\.facity\.com\.br/gi, baseUrl);
 
-  // Corrigir aspas tipográficas e entidades HTML ANTES de processar
-  // Isso é crítico porque o WordPress às vezes retorna atributos HTML com aspas tipográficas
-  // Ex: alt="texto" width="1280" → tudo fica malformado
   normalized = normalized
-    // Entidades numéricas para aspas tipográficas
-    .replace(/&#8220;/g, '"')   // "
-    .replace(/&#8221;/g, '"')   // "
-    .replace(/&#8216;/g, "'")   // '
-    .replace(/&#8217;/g, "'")   // '
-    .replace(/&#8243;/g, '"')   // ″ (double prime, às vezes usado como aspas)
-    .replace(/&#8242;/g, "'")   // ′ (prime)
-    .replace(/&#8212;/g, '—')   // em dash
-    .replace(/&#8211;/g, '–')   // en dash
-    // Caracteres Unicode diretos
-    .replace(/[""„‟]/g, '"')    // várias aspas duplas tipográficas
-    .replace(/[''‚‛]/g, "'");   // várias aspas simples tipográficas
+    .replace(/&#8220;/g, '"')
+    .replace(/&#8221;/g, '"')
+    .replace(/&#8216;/g, "'")
+    .replace(/&#8217;/g, "'")
+    .replace(/&#8243;/g, '"')
+    .replace(/&#8242;/g, "'")
+    .replace(/&#8212;/g, '—')
+    .replace(/&#8211;/g, '–')
+    .replace(/[""„‟]/g, '"')
+    .replace(/[''‚‛]/g, "'");
 
-  // Remover iframes de embed do WordPress (links internos que não funcionam fora do WP)
-  // Esses iframes são usados para preview de links internos e quebram o minificador HTML
   normalized = normalized.replace(/<figure[^>]*class="[^"]*wp-block-embed[^"]*"[^>]*>[\s\S]*?<\/figure>/gi, '');
-  
-  // Sanitizar atributos em tags problemáticas
-  // - Escapar >> e << que podem quebrar parsing HTML
-  // - Remover aspas tipográficas que sobraram dentro de atributos
+
   normalized = normalized.replace(/<(img|a|figure|iframe|video|source|embed)[^>]*>/gi, (tag) => {
     return tag
       .replace(/(alt|title|aria-label)="([^"]*)"/gi, (match, attr, value) => {
         const escapedValue = value
           .replace(/>>/g, '&gt;&gt;')
           .replace(/<</g, '&lt;&lt;')
-          .replace(/[""]/g, "'")  // Substituir aspas duplas tipográficas por simples dentro de atributos
-          .replace(/—/g, '-');     // Substituir em dash por hífen simples
+          .replace(/[""]/g, "'")
+          .replace(/—/g, '-');
         return `${attr}="${escapedValue}"`;
       });
   });
 
-  // Converter atributos de lazy-load
   normalized = normalized
     .replace(/\sdata-srcset=/gi, ' srcset=')
     .replace(/\sdata-src=/gi, ' src=');
 
-  // Adicionar estilos responsivos às imagens
   normalized = normalized.replace(/<img\b[^>]*>/gi, (imgTag) => {
-    // Não modificar srcset existente - preservar WebPs originais
     return addResponsiveStyle(imgTag, 'max-width: 100%; height: auto;');
   });
 
-  // Adicionar estilos responsivos aos iframes
-  normalized = normalized.replace(/<iframe\b[^>]*>/gi, (iframeTag) => 
+  normalized = normalized.replace(/<iframe\b[^>]*>/gi, (iframeTag) =>
     addResponsiveStyle(iframeTag, 'width: 100%; height: auto; aspect-ratio: 16/9;')
   );
 
   return normalized;
 }
 
-/**
- * Extrai texto limpo para busca e IA.
- */
 function extractTextContent(html) {
   return htmlToText(html)
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-/**
- * Gera conteúdo MDX para um post.
- */
-function generateMdxContent(post, system) {
-  const normalizedContent = normalizeContentHtml(post.content);
+function resolveArea(post) {
+  // Preferir área explícita da fonte Astro quando não há wp_id (artigo novo)
+  if (post.databaseId == null && post.astroAreaSlug) {
+    const slug = String(post.astroAreaSlug).toLowerCase();
+    return categoryMapping.wpAreaSlugToArea[slug] || slug;
+  }
+  return getAreaForPost(post.databaseId, post.categories?.nodes || []);
+}
+
+function generateMdxContent(post, system, siteBaseUrl = WP_BASE_URL) {
+  const normalizedContent = normalizeContentHtml(post.content, siteBaseUrl);
   const escapedContent = escapeForTemplateLiteral(normalizedContent);
   const description = getDescriptionEscaped(post.content);
-  const wpUrl = post.link || `${WP_BASE_URL}${post.uri}`;
+  const canonicalUrl = post.link || `${siteBaseUrl}/${post.slug}/`;
   const systemLabel = getAreaLabel(system);
-  
-  // Gerar slug único baseado no ID do WordPress
-  const docSlug = `wp-${post.databaseId}`;
+  const docSlug = getDocId(post);
+  const sidebarPosition = post.databaseId != null ? Number(post.databaseId) : 9000;
 
   return `---
 title: "${escapeYaml(post.title)}"
 description: "${description}"
 slug: ${docSlug}
 sidebar_label: "${escapeYaml(post.title)}"
-sidebar_position: ${post.databaseId}
+sidebar_position: ${sidebarPosition}
 keywords:
   - ${system}
   - facity
@@ -279,7 +262,7 @@ custom_edit_url: null
 import Head from '@docusaurus/Head';
 
 <Head>
-  <link rel="canonical" href="${wpUrl}" />
+  <link rel="canonical" href="${canonicalUrl}" />
   <meta name="robots" content="noindex, follow" />
 </Head>
 
@@ -295,18 +278,16 @@ import Head from '@docusaurus/Head';
 `;
 }
 
-/**
- * Gera conteúdo JSON para busca e IA.
- */
-function generateJsonContent(post, system) {
+function generateJsonContent(post, system, siteBaseUrl = WP_BASE_URL) {
+  const docId = getDocId(post);
   return {
-    id: post.databaseId,
+    id: post.databaseId != null ? post.databaseId : docId,
     title: post.title,
     slug: post.slug,
     system: system,
     systemLabel: getAreaLabel(system),
-    wpUrl: post.link || `${WP_BASE_URL}${post.uri}`,
-    docUrl: `/docs/${system}/wp-${post.databaseId}`,
+    wpUrl: post.link || `${siteBaseUrl}/${post.slug}/`,
+    docUrl: `/docs/${system}/${docId}`,
     categories: post.categories?.nodes?.map(c => c.name) || [],
     tags: post.tags?.nodes?.map(t => t.name) || [],
     datePublished: post.dateGmt,
@@ -316,9 +297,6 @@ function generateJsonContent(post, system) {
   };
 }
 
-/**
- * Gera arquivo _category_.json para uma pasta de sistema.
- */
 function generateCategoryJson(systemSlug, position) {
   const label = getAreaLabel(systemSlug);
   return {
@@ -333,13 +311,9 @@ function generateCategoryJson(systemSlug, position) {
   };
 }
 
-/**
- * Gera llms.txt (índice) e llms-full.txt (conteúdo completo).
- */
-function generateLlmsFiles(posts, postsBySystem) {
+function generateLlmsFiles(posts, postsBySystem, siteBaseUrl = WP_BASE_URL) {
   const systemOrder = getAreaOrder();
-  
-  // llms.txt - índice organizado por sistema
+
   let llmsIndex = `# Manual Facity Sistemas
 > Base de conhecimento completa para IA de suporte
 
@@ -351,7 +325,6 @@ Para o conteúdo completo, acesse /llms-full.txt
 
 `;
 
-  // llms-full.txt - conteúdo completo
   let llmsFull = `# Manual Facity Sistemas - Conteúdo Completo
 > Gerado em ${new Date().toISOString()}
 > Total: ${posts.length} artigos
@@ -365,20 +338,22 @@ Para o conteúdo completo, acesse /llms-full.txt
     if (systemPosts.length === 0) continue;
 
     const label = getAreaLabel(system);
-    
+
     llmsIndex += `### ${label}\n`;
     llmsFull += `# ${label}\n\n`;
 
     for (const post of systemPosts) {
-      const wpUrl = post.link || `${WP_BASE_URL}${post.uri}`;
-      llmsIndex += `- [${post.title}](${wpUrl}) (ID: ${post.databaseId})\n`;
-      
+      const docId = getDocId(post);
+      const url = post.link || `${siteBaseUrl}/${post.slug}/`;
+      const idLabel = post.databaseId != null ? post.databaseId : docId;
+      llmsIndex += `- [${post.title}](${url}) (ID: ${idLabel})\n`;
+
       llmsFull += `## ${post.title}\n`;
-      llmsFull += `- ID WordPress: ${post.databaseId}\n`;
+      llmsFull += `- ID WordPress: ${idLabel}\n`;
       llmsFull += `- Área: ${label}\n`;
-      llmsFull += `- URL original: ${wpUrl}\n`;
+      llmsFull += `- URL original: ${url}\n`;
       llmsFull += `- Atualizado: ${post.modifiedGmt || post.dateGmt}\n\n`;
-      
+
       const textContent = extractTextContent(post.content);
       llmsFull += textContent + '\n\n---\n\n';
     }
@@ -390,13 +365,12 @@ Para o conteúdo completo, acesse /llms-full.txt
 }
 
 /**
- * Remove docs que não existem mais no WordPress.
+ * Remove docs que não existem mais na fonte atual (com log claro).
  */
-function cleanupRemovedDocs(currentWpIds) {
-  const wpIdSet = new Set(currentWpIds.map(id => `wp-${id}`));
+function cleanupRemovedDocs(currentDocIds) {
+  const idSet = new Set(currentDocIds);
   let removed = 0;
 
-  // Percorrer todas as pastas de sistema
   const systemOrder = getAreaOrder();
   for (const system of systemOrder) {
     const systemDir = path.join(DOCS_DIR, system);
@@ -405,17 +379,16 @@ function cleanupRemovedDocs(currentWpIds) {
     const files = fs.readdirSync(systemDir);
     for (const file of files) {
       if (!file.endsWith('.mdx')) continue;
-      
-      // Extrair ID do nome do arquivo (formato: wp-{id}.mdx)
-      const match = file.match(/^wp-(\d+)\.mdx$/);
-      if (match) {
-        const docId = `wp-${match[1]}`;
-        if (!wpIdSet.has(docId)) {
-          const filePath = path.join(systemDir, file);
-          fs.removeSync(filePath);
-          console.log(`   🗑️  Removido (não existe mais no WP): ${file}`);
-          removed++;
-        }
+
+      const base = file.replace(/\.mdx$/, '');
+      // Só remove arquivos gerados pelo sync (wp-* ou slug sem intro)
+      if (base === 'intro') continue;
+
+      if (!idSet.has(base)) {
+        const filePath = path.join(systemDir, file);
+        fs.removeSync(filePath);
+        console.log(`   🗑️  Removido (não existe mais na fonte): ${system}/${file}`);
+        removed++;
       }
     }
   }
@@ -423,29 +396,25 @@ function cleanupRemovedDocs(currentWpIds) {
   return removed;
 }
 
-/**
- * Limpa docs antigos que usavam o formato de nome por título.
- */
 function cleanupLegacyDocs() {
   let removed = 0;
-  
-  // Pastas antigas (cadastros, configuracoes, etc)
-  const legacyDirs = ['cadastros', 'configuracoes', 'relatorios', 'impressoras', 'instalacao', 'integracoes'];
-  
+  const currentAreas = new Set(getAreaOrder());
+
+  // Pastas do formato antigo que NÃO fazem parte das áreas atuais
+  const legacyDirs = ['cadastros', 'impressoras', 'instalacao', 'integracoes'];
+
   for (const dir of legacyDirs) {
+    if (currentAreas.has(dir)) continue;
     const dirPath = path.join(DOCS_DIR, dir);
     if (fs.existsSync(dirPath)) {
       const files = fs.readdirSync(dirPath);
-      // Manter apenas _category_.json se existir, mas remover os .mdx antigos
       for (const file of files) {
         if (file.endsWith('.mdx') && !file.startsWith('wp-')) {
-          // Este é um arquivo no formato antigo (nome por título)
           fs.removeSync(path.join(dirPath, file));
           removed++;
         }
       }
-      
-      // Se a pasta ficou vazia (sem .mdx), remover
+
       const remaining = fs.readdirSync(dirPath).filter(f => f.endsWith('.mdx'));
       if (remaining.length === 0) {
         fs.removeSync(dirPath);
@@ -454,9 +423,9 @@ function cleanupLegacyDocs() {
     }
   }
 
-  // Limpar pasta json antiga também
   if (fs.existsSync(JSON_DIR)) {
     for (const dir of legacyDirs) {
+      if (currentAreas.has(dir)) continue;
       const jsonDirPath = path.join(JSON_DIR, dir);
       if (fs.existsSync(jsonDirPath)) {
         fs.removeSync(jsonDirPath);
@@ -467,17 +436,12 @@ function cleanupLegacyDocs() {
   return removed;
 }
 
-/**
- * Remove cópias de artigos que ficaram em outra pasta (mudança de área)
- * e pastas de áreas/sistemas antigos que não fazem mais parte da estrutura.
- * Sem isso, um artigo movido de área ficaria duplicado e o caminho antigo continuaria existindo.
- */
 function cleanupMisplacedDocs(postsBySystem) {
   const areaOrder = getAreaOrder();
   const expectedDir = new Map();
   for (const area of Object.keys(postsBySystem)) {
     for (const post of postsBySystem[area] || []) {
-      expectedDir.set(`wp-${post.databaseId}.mdx`, area);
+      expectedDir.set(`${getDocFileBase(post)}.mdx`, area);
     }
   }
   let removed = 0;
@@ -485,10 +449,17 @@ function cleanupMisplacedDocs(postsBySystem) {
     const dirPath = path.join(DOCS_DIR, dir);
     if (!fs.statSync(dirPath).isDirectory()) continue;
     for (const file of fs.readdirSync(dirPath)) {
-      if (!/^wp-\d+\.mdx$/.test(file)) continue;
+      if (!file.endsWith('.mdx') || file === 'intro.mdx') continue;
+      // Arquivos gerados pelo sync: wp-*.mdx ou qualquer .mdx sincronizado
+      if (!expectedDir.has(file) && !file.startsWith('wp-') && !/^[a-z0-9-]+\.mdx$/.test(file)) {
+        continue;
+      }
       if (expectedDir.get(file) !== dir) {
-        fs.removeSync(path.join(dirPath, file));
-        removed++;
+        // Só remove se for um doc do sync (está no mapa com outra pasta, ou wp-*)
+        if (expectedDir.has(file) || file.startsWith('wp-')) {
+          fs.removeSync(path.join(dirPath, file));
+          removed++;
+        }
       }
     }
     if (!areaOrder.includes(dir)) {
@@ -504,8 +475,10 @@ function cleanupMisplacedDocs(postsBySystem) {
       const dirPath = path.join(JSON_DIR, dir);
       if (!fs.statSync(dirPath).isDirectory()) continue;
       for (const file of fs.readdirSync(dirPath)) {
-        const m = file.match(/^wp-(\d+)\.json$/);
-        if (m && expectedDir.get(`wp-${m[1]}.mdx`) !== dir) fs.removeSync(path.join(dirPath, file));
+        const base = file.replace(/\.json$/, '');
+        if (expectedDir.get(`${base}.mdx`) !== dir) {
+          fs.removeSync(path.join(dirPath, file));
+        }
       }
       if (!areaOrder.includes(dir) && fs.readdirSync(dirPath).length === 0) fs.removeSync(dirPath);
     }
@@ -513,47 +486,205 @@ function cleanupMisplacedDocs(postsBySystem) {
   return removed;
 }
 
+/**
+ * Busca todos os posts do WordPress com paginação.
+ */
+async function fetchWordPressPosts() {
+  const allPosts = [];
+  let hasNextPage = true;
+  let after = null;
+  let page = 1;
+
+  console.log('📡 Buscando posts do WordPress (GraphQL)...');
+
+  while (hasNextPage) {
+    console.log(`   Página ${page}...`);
+
+    const data = await client.request(POSTS_QUERY, { first: 100, after });
+
+    if (!data?.posts?.nodes) {
+      throw new Error('Resposta inválida da API GraphQL');
+    }
+
+    allPosts.push(...data.posts.nodes);
+    hasNextPage = data.posts.pageInfo.hasNextPage;
+    after = data.posts.pageInfo.endCursor;
+    page++;
+  }
+
+  console.log(`✅ ${allPosts.length} posts encontrados no WordPress\n`);
+  return allPosts.map(normalizeWordPressPost);
+}
+
+function normalizeWordPressPost(node) {
+  return {
+    databaseId: node.databaseId,
+    title: node.title,
+    slug: node.slug,
+    link: node.link || `${WP_BASE_URL}${node.uri || ''}`,
+    content: node.content || '',
+    dateGmt: node.dateGmt,
+    modifiedGmt: node.modifiedGmt,
+    categories: node.categories || { nodes: [] },
+    tags: node.tags || { nodes: [] },
+    astroAreaSlug: null,
+  };
+}
+
+function isValidAstroPayload(data) {
+  return Boolean(
+    data
+    && typeof data === 'object'
+    && Number(data.version) === 1
+    && Array.isArray(data.artigos)
+  );
+}
+
+async function fetchAstroPayload(baseUrl) {
+  const root = String(baseUrl || DEFAULT_MANUAL_SOURCE_URL).replace(/\/$/, '');
+  const url = `${root}/api/artigos.json`;
+  console.log(`📡 Buscando artigos Astro em ${url}...`);
+
+  const response = await fetch(url, {
+    headers: { Accept: 'application/json' },
+  });
+
+  if (response.status !== 200) {
+    throw new Error(`Astro API retornou HTTP ${response.status} em ${url}`);
+  }
+
+  const data = await response.json();
+  if (!isValidAstroPayload(data)) {
+    throw new Error(`JSON inválido em ${url}: esperado { version:1, artigos:[] }`);
+  }
+
+  return { data, baseUrl: root };
+}
+
+function normalizeAstroArticle(article, siteBaseUrl) {
+  const wpId = article.wp_id == null || article.wp_id === ''
+    ? null
+    : Number(article.wp_id);
+
+  if (wpId != null && !Number.isFinite(wpId)) {
+    throw new Error(`Artigo ${article.slug}: wp_id inválido (${article.wp_id})`);
+  }
+
+  const content = ensureIaRefInContent(article.content_html, article.ia_ref_html);
+  const categories = {
+    nodes: (article.categories || []).map((c, index) => ({
+      name: c.name || c.slug || `categoria-${index}`,
+      slug: c.slug || sanitizeFileName(c.name || `categoria-${index}`),
+      databaseId: null,
+    })),
+  };
+
+  // Incluir a área Astro como categoria só quando ainda não houver categoria-área
+  // equivalente (ex.: WP usa slug "impressora" para a área "impressao").
+  if (article.area?.slug) {
+    const areaSlug = String(article.area.slug);
+    const alreadyHasArea = categories.nodes.some((c) => {
+      const mapped = categoryMapping.wpAreaSlugToArea[c.slug] || c.slug;
+      return mapped === areaSlug || c.slug === areaSlug;
+    });
+    if (!alreadyHasArea) {
+      categories.nodes.unshift({
+        name: article.area.name || areaSlug,
+        slug: areaSlug,
+        databaseId: null,
+      });
+    }
+  }
+
+  return {
+    databaseId: wpId,
+    title: article.title,
+    slug: article.slug,
+    link: article.url || `${siteBaseUrl}/${article.slug}/`,
+    content,
+    dateGmt: article.date || null,
+    modifiedGmt: article.modified || article.date || null,
+    categories,
+    tags: { nodes: [] },
+    astroAreaSlug: article.area?.slug || null,
+  };
+}
+
+async function fetchAstroPosts(baseUrl = DEFAULT_MANUAL_SOURCE_URL) {
+  const { data, baseUrl: root } = await fetchAstroPayload(baseUrl);
+  const posts = data.artigos.map((article) => normalizeAstroArticle(article, data.site || root));
+  console.log(`✅ ${posts.length} artigos encontrados na fonte Astro (gerado em ${data.generated_at || 'n/d'})\n`);
+  return { posts, siteBaseUrl: data.site || root };
+}
+
+/**
+ * Resolve a fonte efetiva conforme SYNC_SOURCE.
+ */
+async function resolveSource() {
+  const mode = SYNC_SOURCE;
+  if (!['auto', 'astro', 'wordpress'].includes(mode)) {
+    throw new Error(`SYNC_SOURCE inválido: ${mode}. Use auto|astro|wordpress`);
+  }
+
+  if (mode === 'wordpress') {
+    const posts = await fetchWordPressPosts();
+    return { source: 'wordpress', posts, siteBaseUrl: WP_BASE_URL };
+  }
+
+  if (mode === 'astro') {
+    const { posts, siteBaseUrl } = await fetchAstroPosts(DEFAULT_MANUAL_SOURCE_URL);
+    return { source: 'astro', posts, siteBaseUrl };
+  }
+
+  // auto: tenta Astro; se não estiver disponível/válido, cai no WordPress
+  try {
+    const { posts, siteBaseUrl } = await fetchAstroPosts(DEFAULT_MANUAL_SOURCE_URL);
+    return { source: 'astro', posts, siteBaseUrl };
+  } catch (error) {
+    console.log(`ℹ️  Fonte Astro indisponível (${error.message})`);
+    console.log('   Caindo para WordPress GraphQL...\n');
+    const posts = await fetchWordPressPosts();
+    return { source: 'wordpress', posts, siteBaseUrl: WP_BASE_URL };
+  }
+}
 
 /**
  * Função principal de sincronização.
  */
 async function syncWordPress() {
   const startTime = Date.now();
-  console.log('🚀 Iniciando sincronização WordPress → Docusaurus\n');
-  console.log(`   WordPress: ${WP_BASE_URL}`);
+  console.log('🚀 Iniciando sincronização Manual → Docusaurus\n');
+  console.log(`   SYNC_SOURCE: ${SYNC_SOURCE}`);
+  console.log(`   MANUAL_SOURCE_URL: ${DEFAULT_MANUAL_SOURCE_URL}`);
   console.log(`   Destino: ${DOCS_DIR}\n`);
 
   try {
-    // 1. Buscar todos os posts
-    const posts = await fetchAllPosts();
-    
+    const { source, posts, siteBaseUrl } = await resolveSource();
+    console.log(`📌 Fonte efetiva: ${source}\n`);
+
     if (posts.length === 0) {
-      throw new Error('Nenhum post retornado pela API - verificar conexão');
+      throw new Error('Nenhum post retornado pela fonte - verificar conexão');
     }
 
-    // 2. Organizar posts por sistema
     const postsBySystem = {};
     const allJsonDocs = [];
     const systemOrder = getAreaOrder();
 
-    // Inicializar arrays para cada sistema
     for (const system of systemOrder) {
       postsBySystem[system] = [];
     }
 
-    console.log('📂 Organizando posts por sistema...');
-    
+    console.log('📂 Organizando posts por área...');
+
     for (const post of posts) {
-      const categories = post.categories?.nodes || [];
-      const system = getAreaForPost(post.databaseId, categories);
-      
+      const system = resolveArea(post);
+
       if (!postsBySystem[system]) {
         postsBySystem[system] = [];
       }
       postsBySystem[system].push(post);
     }
 
-    // Log de distribuição
     for (const system of systemOrder) {
       const count = postsBySystem[system]?.length || 0;
       if (count > 0) {
@@ -562,14 +693,12 @@ async function syncWordPress() {
     }
     console.log('');
 
-    // 3. Limpar docs no formato antigo
     console.log('🧹 Limpando documentos no formato antigo...');
     const legacyRemoved = cleanupLegacyDocs();
     if (legacyRemoved > 0) {
       console.log(`   ${legacyRemoved} arquivos legados removidos\n`);
     }
 
-    // 4. Criar estrutura de pastas e arquivos
     console.log('📝 Gerando documentos...');
     let created = 0;
     let updated = 0;
@@ -577,34 +706,30 @@ async function syncWordPress() {
     for (let i = 0; i < systemOrder.length; i++) {
       const system = systemOrder[i];
       const systemPosts = postsBySystem[system] || [];
-      
+
       if (systemPosts.length === 0) continue;
 
-      // Criar pasta do sistema
       const systemDir = path.join(DOCS_DIR, system);
       fs.ensureDirSync(systemDir);
 
-      // Criar _category_.json
       const categoryJson = generateCategoryJson(system, i + 1);
       fs.writeJsonSync(path.join(systemDir, '_category_.json'), categoryJson, { spaces: 2 });
 
-      // Criar pasta JSON do sistema
       const jsonSystemDir = path.join(JSON_DIR, system);
       fs.ensureDirSync(jsonSystemDir);
 
-      // Gerar docs para cada post
       for (const post of systemPosts) {
-        const fileName = `wp-${post.databaseId}.mdx`;
+        const fileBase = getDocFileBase(post);
+        const fileName = `${fileBase}.mdx`;
         const filePath = path.join(systemDir, fileName);
-        
-        const mdxContent = generateMdxContent(post, system);
-        const jsonContent = generateJsonContent(post, system);
+
+        const mdxContent = generateMdxContent(post, system, siteBaseUrl);
+        const jsonContent = generateJsonContent(post, system, siteBaseUrl);
         allJsonDocs.push(jsonContent);
 
-        // Verificar se já existe e se mudou
         const existed = fs.existsSync(filePath);
         fs.writeFileSync(filePath, mdxContent, 'utf8');
-        fs.writeJsonSync(path.join(jsonSystemDir, `wp-${post.databaseId}.json`), jsonContent, { spaces: 2 });
+        fs.writeJsonSync(path.join(jsonSystemDir, `${fileBase}.json`), jsonContent, { spaces: 2 });
 
         if (existed) {
           updated++;
@@ -621,33 +746,30 @@ async function syncWordPress() {
       console.log(`   🗑️  ${misplaced} cópia(s) em pasta antiga removida(s)\n`);
     }
 
-    // 5. Remover docs que não existem mais no WP
-    console.log('🔍 Verificando documentos removidos do WordPress...');
-    const wpIds = posts.map(p => p.databaseId);
-    const removedCount = cleanupRemovedDocs(wpIds);
+    console.log('🔍 Verificando documentos removidos da fonte...');
+    const docIds = posts.map(getDocId);
+    const removedCount = cleanupRemovedDocs(docIds);
     console.log(`   ${removedCount} documento(s) removido(s)\n`);
 
-    // 6. Gerar llms.txt e llms-full.txt
     console.log('📄 Gerando arquivos para IA...');
-    const { llmsIndex, llmsFull } = generateLlmsFiles(posts, postsBySystem);
-    
+    const { llmsIndex, llmsFull } = generateLlmsFiles(posts, postsBySystem, siteBaseUrl);
+
     fs.ensureDirSync(STATIC_DIR);
     fs.writeFileSync(path.join(STATIC_DIR, 'llms.txt'), llmsIndex, 'utf8');
     fs.writeFileSync(path.join(STATIC_DIR, 'llms-full.txt'), llmsFull, 'utf8');
     console.log('   ✅ llms.txt e llms-full.txt gerados\n');
 
-    // 7. Gerar JSON unificado para busca
     console.log('📄 Gerando JSON unificado...');
     const outputDir = path.join(__dirname, '..', 'output');
     fs.ensureDirSync(outputDir);
     fs.writeJsonSync(path.join(outputDir, 'knowledge-base.json'), allJsonDocs, { spaces: 2 });
     console.log(`   ✅ ${allJsonDocs.length} documentos em knowledge-base.json\n`);
 
-    // 8. Resumo final
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
     console.log('═══════════════════════════════════════════════');
     console.log('✅ SINCRONIZAÇÃO CONCLUÍDA');
     console.log('═══════════════════════════════════════════════');
+    console.log(`   Fonte: ${source}`);
     console.log(`   Total de posts: ${posts.length}`);
     console.log(`   Novos: ${created}`);
     console.log(`   Atualizados: ${updated}`);
@@ -655,25 +777,32 @@ async function syncWordPress() {
     console.log(`   Tempo: ${elapsed}s`);
     console.log('═══════════════════════════════════════════════\n');
 
-    return { success: true, posts: posts.length, created, updated, removed: removedCount };
+    return { success: true, source, posts: posts.length, created, updated, removed: removedCount };
 
   } catch (error) {
     console.error('\n❌ ERRO NA SINCRONIZAÇÃO:');
     console.error(`   ${error.message}`);
     console.error('');
-    
+
     if (error.response) {
       console.error('   Resposta da API:', JSON.stringify(error.response, null, 2));
     }
-    
-    // Falhar explicitamente para o CI detectar
+
     process.exit(1);
   }
 }
 
-// Executar se chamado diretamente
 if (require.main === module) {
   syncWordPress();
 }
 
-module.exports = { syncWordPress };
+module.exports = {
+  syncWordPress,
+  resolveSource,
+  fetchAstroPosts,
+  fetchWordPressPosts,
+  ensureIaRefInContent,
+  isValidAstroPayload,
+  getDocId,
+  normalizeAstroArticle,
+};

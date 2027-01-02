@@ -52,3 +52,5 @@ node_modules
 /TESTE_COMPONENTE.md
 /TESTE_FINAL.md
 /TEST_MANUAL.md
+
+scripts/fixtures/artigos.json
