@@ -229,8 +229,8 @@ function extractTextContent(html) {
 }
 
 function resolveArea(post) {
-  // Preferir área explícita da fonte Astro quando não há wp_id (artigo novo)
-  if (post.databaseId == null && post.astroAreaSlug) {
+  // Fonte Astro traz a área canônica em area.slug — preferir quando presente.
+  if (post.astroAreaSlug) {
     const slug = String(post.astroAreaSlug).toLowerCase();
     return categoryMapping.wpAreaSlugToArea[slug] || slug;
   }
