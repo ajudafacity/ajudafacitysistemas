@@ -1,0 +1,1776 @@
+{
+  "generated_at": "2027-01-02T18:47:34.283Z",
+  "retired_on": "2027-01-02",
+  "source_site": "https://manual.facitydelivery.com",
+  "target_site": "https://manual.facity.com.br",
+  "artigos_api": "https://manual.facity.com.br/api/artigos.json",
+  "stats": {
+    "docsMatched": 110,
+    "docsFallback": 0,
+    "categories": 10,
+    "legacyRedirects": 226,
+    "special": 5,
+    "apiArticles": 110,
+    "total_redirects": 351,
+    "matched_article_targets": 324,
+    "area_targets": 19,
+    "home_fallbacks": 8
+  },
+  "redirects": [
+    {
+      "from": "/",
+      "to": "https://manual.facity.com.br/",
+      "reason": "home"
+    },
+    {
+      "from": "/docs",
+      "to": "https://manual.facity.com.br/",
+      "reason": "docs root"
+    },
+    {
+      "from": "/docs/aplicativos/wp-1052",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-app-dos-garcons-da-versao-online/",
+      "reason": "artigo wp_id=1052"
+    },
+    {
+      "from": "/docs/aplicativos/wp-1353",
+      "to": "https://manual.facity.com.br/como-adicionar-um-link-no-stories-do-instagram-para-acessar-o-cardapio-digital/",
+      "reason": "artigo wp_id=1353"
+    },
+    {
+      "from": "/docs/aplicativos/wp-1705",
+      "to": "https://manual.facity.com.br/como-adicionar-o-app-do-garcom-no-ios/",
+      "reason": "artigo wp_id=1705"
+    },
+    {
+      "from": "/docs/aplicativos/wp-462",
+      "to": "https://manual.facity.com.br/como-usar-o-app-dos-garcons/",
+      "reason": "artigo wp_id=462"
+    },
+    {
+      "from": "/docs/app-garcom/wp-1052",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-app-dos-garcons-da-versao-online/",
+      "reason": "legado wp_id=1052"
+    },
+    {
+      "from": "/docs/app-garcom/wp-1705",
+      "to": "https://manual.facity.com.br/como-adicionar-o-app-do-garcom-no-ios/",
+      "reason": "legado wp_id=1705"
+    },
+    {
+      "from": "/docs/app-garcom/wp-410",
+      "to": "https://manual.facity.com.br/como-cadastrar-usuario-garcom/",
+      "reason": "legado wp_id=410"
+    },
+    {
+      "from": "/docs/app-garcom/wp-462",
+      "to": "https://manual.facity.com.br/como-usar-o-app-dos-garcons/",
+      "reason": "legado wp_id=462"
+    },
+    {
+      "from": "/docs/app-garcom/wp-696",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usurario-garcom/",
+      "reason": "legado wp_id=696"
+    },
+    {
+      "from": "/docs/app-garcom/wp-902",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-comissao-garcom/",
+      "reason": "legado wp_id=902"
+    },
+    {
+      "from": "/docs/cadastros/como-aceitar-pedido-do-aplicativo-",
+      "to": "https://manual.facity.com.br/como-aceitar-pedido-vindo-do-aplicativo/",
+      "reason": "legado wp_id=477"
+    },
+    {
+      "from": "/docs/cadastros/como-aceitar-pedidos-delivery-no-facity-pos-",
+      "to": "https://manual.facity.com.br/como-aceitar-pedidos-delivery-no-facity-pos/",
+      "reason": "legado wp_id=1891"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-bordas-em-um-produto-tipo-pizza-",
+      "to": "https://manual.facity.com.br/como-adicionar-bordas-em-um-produto-tipo-pizza/",
+      "reason": "legado wp_id=1335"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-o-pixel-no-sistema-facity-",
+      "to": "https://manual.facity.com.br/como-adicionar-o-pixel-no-sistema-facity/",
+      "reason": "legado wp_id=1168"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-opcionais-ao-sabor-em-produto-tipo-pizza-",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-ao-sabor-em-produto-tipo-pizza-2/",
+      "reason": "legado wp_id=1175"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-opcionais-em-uma-secao-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-em-uma-secao-no-facity-controle/",
+      "reason": "legado wp_id=1972"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-ou-alterar-os-valores-em-combos-",
+      "to": "https://manual.facity.com.br/como-adicionar-ou-alterar-os-valores-no-combo/",
+      "reason": "legado wp_id=1454"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-produto-tipo-pizza-com-borda-e-sabores-",
+      "to": "https://manual.facity.com.br/como-adicionar-produto-tipo-pizza-com-borda-e-sabores/",
+      "reason": "legado wp_id=272"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-um-link-no-stories-do-instagram-para-acessar-o-cardapio-digital-",
+      "to": "https://manual.facity.com.br/como-adicionar-um-link-no-stories-do-instagram-para-acessar-o-cardapio-digital/",
+      "reason": "legado wp_id=1353"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-um-novo-sabor-a-sua-pizza-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-adicionar-um-novo-sabor-a-sua-pizza-no-facity-controle/",
+      "reason": "legado wp_id=1803"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-um-produto-tipo-acai-",
+      "to": "https://manual.facity.com.br/como-adicionar-um-produto-tipo-acai/",
+      "reason": "legado wp_id=759"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-um-produto-tipo-hamburguer-",
+      "to": "https://manual.facity.com.br/como-adicionar-um-produto-tipo-hamburguer/",
+      "reason": "legado wp_id=1367"
+    },
+    {
+      "from": "/docs/cadastros/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo-",
+      "to": "https://manual.facity.com.br/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo/",
+      "reason": "legado wp_id=1843"
+    },
+    {
+      "from": "/docs/cadastros/como-alterar-foto-de-um-produto-",
+      "to": "https://manual.facity.com.br/como-alterar-foto-de-um-produto/",
+      "reason": "legado wp_id=1101"
+    },
+    {
+      "from": "/docs/cadastros/como-alterar-foto-de-uma-secao-",
+      "to": "https://manual.facity.com.br/como-alterar-foto-de-uma-secao/",
+      "reason": "legado wp_id=1111"
+    },
+    {
+      "from": "/docs/cadastros/como-alterar-o-preco-de-um-produto-",
+      "to": "https://manual.facity.com.br/como-alterar-o-preco-de-um-produto/",
+      "reason": "legado wp_id=727"
+    },
+    {
+      "from": "/docs/cadastros/como-alterar-os-precos-das-pizzas-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-alterar-os-precos-das-pizzas-no-facity-controle/",
+      "reason": "legado wp_id=1817"
+    },
+    {
+      "from": "/docs/cadastros/como-alterar-tempo-estimado-",
+      "to": "https://manual.facity.com.br/como-alterar-tempo-estimado/",
+      "reason": "legado wp_id=1491"
+    },
+    {
+      "from": "/docs/cadastros/como-ativar-e-inativar-um-sabor-de-pizza-",
+      "to": "https://manual.facity.com.br/como-ativar-e-inativar-um-sabor-de-pizza/",
+      "reason": "legado wp_id=2010"
+    },
+    {
+      "from": "/docs/cadastros/como-autorizar-a-integracao-com-ifood-",
+      "to": "https://manual.facity.com.br/como-autorizar-a-integracao-com-ifood/",
+      "reason": "legado wp_id=1910"
+    },
+    {
+      "from": "/docs/cadastros/como-baixar-e-instalar-app-dos-garcons-da-versao-online-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-app-dos-garcons-da-versao-online/",
+      "reason": "legado wp_id=1052"
+    },
+    {
+      "from": "/docs/cadastros/como-baixar-e-instalar-o-anydesk-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-anydesk/",
+      "reason": "legado wp_id=448"
+    },
+    {
+      "from": "/docs/cadastros/como-baixar-e-instalar-o-sistema-facity-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-sistema-facity/",
+      "reason": "legado wp_id=1526"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-combos-",
+      "to": "https://manual.facity.com.br/como-cadastrar-combos/",
+      "reason": "legado wp_id=800"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-lanches-",
+      "to": "https://manual.facity.com.br/como-cadastrar-lanches/",
+      "reason": "legado wp_id=207"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-lanches-pelo-celular-",
+      "to": "https://manual.facity.com.br/ensinando-a-cadastrar-lanches-pelo-celular/",
+      "reason": "legado wp_id=166"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-produtos-",
+      "to": "https://manual.facity.com.br/cadastrando-produtos-no-sistema-facity-controle/",
+      "reason": "legado wp_id=6"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-produtos-pelo-celular-",
+      "to": "https://manual.facity.com.br/como-cadastrar-produtos-pelo-celular/",
+      "reason": "legado wp_id=132"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-secoes-categorias-",
+      "to": "https://manual.facity.com.br/cadastrando-secoes-categorias-no-sistema-facity-controle/",
+      "reason": "legado wp_id=35"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-seu-estoque-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-cadastrar-seu-estoque-no-facity-controle/",
+      "reason": "legado wp_id=1643"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-produto-tipo-pizza-promocional-sendo-um-produto-simples-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-produto-tipo-pizza-promocional-sendo-um-produto-simples/",
+      "reason": "legado wp_id=1499"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-usuario-administrativo-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-administrativo/",
+      "reason": "legado wp_id=396"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-usuario-administrativo-pelo-celular-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-administrativo-pelo-celular/",
+      "reason": "legado wp_id=684"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-usuario-caixa-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-caixa/",
+      "reason": "legado wp_id=385"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-usuario-caixa-pelo-celular-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-caixa-pelo-celular/",
+      "reason": "legado wp_id=550"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-usuario-entregador--motoboy-pelo-celular-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-motoboy/",
+      "reason": "legado wp_id=707"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-um-usurario-garcom-pelo-celular-",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usurario-garcom/",
+      "reason": "legado wp_id=696"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-usuario-entregador--motoboy-",
+      "to": "https://manual.facity.com.br/como-cadastrar-usuario-motoboy/",
+      "reason": "legado wp_id=419"
+    },
+    {
+      "from": "/docs/cadastros/como-cadastrar-usuario-garcom-",
+      "to": "https://manual.facity.com.br/como-cadastrar-usuario-garcom/",
+      "reason": "legado wp_id=410"
+    },
+    {
+      "from": "/docs/cadastros/como-configurar-formas-de-pagamento-",
+      "to": "https://manual.facity.com.br/como-configurar-formas-de-pagamento/",
+      "reason": "legado wp_id=841"
+    },
+    {
+      "from": "/docs/cadastros/como-configurar-o-facity-impressor-",
+      "to": "https://manual.facity.com.br/como-configurar-o-facity-impressor/",
+      "reason": "legado wp_id=1619"
+    },
+    {
+      "from": "/docs/cadastros/como-configurar-senhas-de-retirada-",
+      "to": "https://manual.facity.com.br/como-configurar-senhas-de-retirada/",
+      "reason": "legado wp_id=1469"
+    },
+    {
+      "from": "/docs/cadastros/como-configurar-taxas-de-entrega--bairro--",
+      "to": "https://manual.facity.com.br/como-configurar-taxas-de-entrega-bairro/",
+      "reason": "legado wp_id=302"
+    },
+    {
+      "from": "/docs/cadastros/como-configurar-tempo-estimado-",
+      "to": "https://manual.facity.com.br/como-configurar-tempo-estimado/",
+      "reason": "legado wp_id=850"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-auto-respostas-e-instalar-o-facity-bot-",
+      "to": "https://manual.facity.com.br/como-criar-auto-respostas-e-instalar-o-facity-bot/",
+      "reason": "legado wp_id=338"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-chave-do-google-maps-e-configurar-taxa-de-entrega--km--",
+      "to": "https://manual.facity.com.br/como-configurar-taxa-de-entrega-km-e-conseguir-chave-do-google-maps/",
+      "reason": "legado wp_id=368"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-conta-e-usar-o-google-analytics-no-sistema-",
+      "to": "https://manual.facity.com.br/como-criar-conta-e-usar-o-google-analytics-no-sistema/",
+      "reason": "legado wp_id=1660"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-e-usar-notificacoes-",
+      "to": "https://manual.facity.com.br/como-criar-e-usar-notificacoes/",
+      "reason": "legado wp_id=328"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-opcionais-e-colocar-na-secao-",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-em-uma-secao-no-facity-controle/",
+      "reason": "legado wp_id=1972"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-opcionais-e-colocar-no-produto-",
+      "to": "https://manual.facity.com.br/como-criar-opcionais-e-colocar-no-produto/",
+      "reason": "legado wp_id=258"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-taxas-de-servico-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-criar-taxas-de-servico-no-facity-controle/",
+      "reason": "legado wp_id=1407"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-um-cupom-de-desconto-",
+      "to": "https://manual.facity.com.br/como-criar-um-cupom-de-desconto/",
+      "reason": "legado wp_id=311"
+    },
+    {
+      "from": "/docs/cadastros/como-criar-uma-conta-no-mercado-pago-",
+      "to": "https://manual.facity.com.br/como-criar-uma-conta-no-mercado-pago/",
+      "reason": "legado wp_id=1568"
+    },
+    {
+      "from": "/docs/cadastros/como-editar-um-usuario-",
+      "to": "https://manual.facity.com.br/como-editar-um-usuario/",
+      "reason": "legado wp_id=913"
+    },
+    {
+      "from": "/docs/cadastros/como-excluir-secoes-categorias-e-produtos-",
+      "to": "https://manual.facity.com.br/como-excluir-secoes-categorias-e-produtos/",
+      "reason": "legado wp_id=1040"
+    },
+    {
+      "from": "/docs/cadastros/como-fazer-um-novo-pedido-mesa-no-facity-pos-",
+      "to": "https://manual.facity.com.br/como-utilizar-facity-pos-mesa/",
+      "reason": "legado wp_id=428"
+    },
+    {
+      "from": "/docs/cadastros/como-funciona-o-pedido-balcao--no-facity-pos-",
+      "to": "https://manual.facity.com.br/como-funciona-o-pedido-balcao-no-facity-pos/",
+      "reason": "legado wp_id=508"
+    },
+    {
+      "from": "/docs/cadastros/como-funciona-um-novo-pedido--delivery--no-facity-pos-",
+      "to": "https://manual.facity.com.br/como-funcionar-um-pedido-de-delivery/",
+      "reason": "legado wp_id=489"
+    },
+    {
+      "from": "/docs/cadastros/como-funciona-uma-nova-venda--direta--do-facity-pos-",
+      "to": "https://manual.facity.com.br/como-funciona-uma-nova-venda-direita-do-facity-pos/",
+      "reason": "legado wp_id=522"
+    },
+    {
+      "from": "/docs/cadastros/como-inativar-e-ativar-um-opcional-",
+      "to": "https://manual.facity.com.br/como-inativar-e-ativar-um-opcional/",
+      "reason": "legado wp_id=2031"
+    },
+    {
+      "from": "/docs/cadastros/como-inativar-um-produto-",
+      "to": "https://manual.facity.com.br/como-inativar-um-produto/",
+      "reason": "legado wp_id=739"
+    },
+    {
+      "from": "/docs/cadastros/como-inativar-uma-secao-categoria-",
+      "to": "https://manual.facity.com.br/como-inativar-uma-secao-categoria/",
+      "reason": "legado wp_id=749"
+    },
+    {
+      "from": "/docs/cadastros/como-integrar-o-mercado-pago-no-sistema-facity-",
+      "to": "https://manual.facity.com.br/como-integrar-o-mercado-pago-no-sistema-facity/",
+      "reason": "legado wp_id=1593"
+    },
+    {
+      "from": "/docs/cadastros/como-limitar-permissoes-dos-usuarios-",
+      "to": "https://manual.facity.com.br/como-limitar-permissoes-dos-usuarios/",
+      "reason": "legado wp_id=1215"
+    },
+    {
+      "from": "/docs/cadastros/como-permitir-quantidade-fracionada-em-um-produto-",
+      "to": "https://manual.facity.com.br/como-permitir-quantidade-fracionada-em-um-produto/",
+      "reason": "legado wp_id=1439"
+    },
+    {
+      "from": "/docs/cadastros/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador-",
+      "to": "https://manual.facity.com.br/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador/",
+      "reason": "legado wp_id=1069"
+    },
+    {
+      "from": "/docs/cadastros/como-sortear-um-pedido-",
+      "to": "https://manual.facity.com.br/como-sortear-um-pedido/",
+      "reason": "legado wp_id=320"
+    },
+    {
+      "from": "/docs/cadastros/como-usar-o-app-dos-garcons-",
+      "to": "https://manual.facity.com.br/como-usar-o-app-dos-garcons/",
+      "reason": "legado wp_id=462"
+    },
+    {
+      "from": "/docs/cadastros/guia-passo-a-passo--como-aproveitar-ao-maximo-os-sistemas-facity-controle",
+      "to": "https://manual.facity.com.br/guia-passo-a-passo-como-aproveitar-ao-maximo-os-sistemas-facity-controle/",
+      "reason": "legado wp_id=1880"
+    },
+    {
+      "from": "/docs/cadastros/guide-with-pos-facity-com-br",
+      "to": "https://manual.facity.com.br/guide-with-pos-facity-com-br/",
+      "reason": "legado wp_id=1805"
+    },
+    {
+      "from": "/docs/cadastros/mapa-de-urls-para-facebook-pixel",
+      "to": "https://manual.facity.com.br/mapa-de-urls-para-facebook-pixel/",
+      "reason": "legado wp_id=1097"
+    },
+    {
+      "from": "/docs/cadastros/novas-variaveis-disponiveis-no-bot-para-fornecer-informacoes-atualizadas-do-sistema",
+      "to": "https://manual.facity.com.br/novas-variaveis-disponiveis-no-bot-para-fornecer-informacoes-atualizadas-do-sistema/",
+      "reason": "legado wp_id=1401"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1040",
+      "to": "https://manual.facity.com.br/como-excluir-secoes-categorias-e-produtos/",
+      "reason": "artigo wp_id=1040"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1101",
+      "to": "https://manual.facity.com.br/como-alterar-foto-de-um-produto/",
+      "reason": "artigo wp_id=1101"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1111",
+      "to": "https://manual.facity.com.br/como-alterar-foto-de-uma-secao/",
+      "reason": "artigo wp_id=1111"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1175",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-ao-sabor-em-produto-tipo-pizza-2/",
+      "reason": "artigo wp_id=1175"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-132",
+      "to": "https://manual.facity.com.br/como-cadastrar-produtos-pelo-celular/",
+      "reason": "artigo wp_id=132"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1335",
+      "to": "https://manual.facity.com.br/como-adicionar-bordas-em-um-produto-tipo-pizza/",
+      "reason": "artigo wp_id=1335"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1367",
+      "to": "https://manual.facity.com.br/como-adicionar-um-produto-tipo-hamburguer/",
+      "reason": "artigo wp_id=1367"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1439",
+      "to": "https://manual.facity.com.br/como-permitir-quantidade-fracionada-em-um-produto/",
+      "reason": "artigo wp_id=1439"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1454",
+      "to": "https://manual.facity.com.br/como-adicionar-ou-alterar-os-valores-no-combo/",
+      "reason": "artigo wp_id=1454"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1499",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-produto-tipo-pizza-promocional-sendo-um-produto-simples/",
+      "reason": "artigo wp_id=1499"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1643",
+      "to": "https://manual.facity.com.br/como-cadastrar-seu-estoque-no-facity-controle/",
+      "reason": "artigo wp_id=1643"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-166",
+      "to": "https://manual.facity.com.br/ensinando-a-cadastrar-lanches-pelo-celular/",
+      "reason": "artigo wp_id=166"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1803",
+      "to": "https://manual.facity.com.br/como-adicionar-um-novo-sabor-a-sua-pizza-no-facity-controle/",
+      "reason": "artigo wp_id=1803"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1817",
+      "to": "https://manual.facity.com.br/como-alterar-os-precos-das-pizzas-no-facity-controle/",
+      "reason": "artigo wp_id=1817"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1843",
+      "to": "https://manual.facity.com.br/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo/",
+      "reason": "artigo wp_id=1843"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-1972",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-em-uma-secao-no-facity-controle/",
+      "reason": "artigo wp_id=1972"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2010",
+      "to": "https://manual.facity.com.br/como-ativar-e-inativar-um-sabor-de-pizza/",
+      "reason": "artigo wp_id=2010"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2031",
+      "to": "https://manual.facity.com.br/como-inativar-e-ativar-um-opcional/",
+      "reason": "artigo wp_id=2031"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-207",
+      "to": "https://manual.facity.com.br/como-cadastrar-lanches/",
+      "reason": "artigo wp_id=207"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2073",
+      "to": "https://manual.facity.com.br/como-pausar-e-ativar-uma-borda/",
+      "reason": "artigo wp_id=2073"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2177",
+      "to": "https://manual.facity.com.br/como-cadastrar-produto-simples-foto-opcionais-facity/",
+      "reason": "artigo wp_id=2177"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2254",
+      "to": "https://manual.facity.com.br/como-cadastrar-hamburguer-facity/",
+      "reason": "artigo wp_id=2254"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2273",
+      "to": "https://manual.facity.com.br/como-cadastrar-acai-facity/",
+      "reason": "artigo wp_id=2273"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2406",
+      "to": "https://manual.facity.com.br/como-cadastrar-pizza-facity-guia-completo/",
+      "reason": "artigo wp_id=2406"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2445",
+      "to": "https://manual.facity.com.br/como-cadastrar-combos-facity-guia-completo/",
+      "reason": "artigo wp_id=2445"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-2533",
+      "to": "https://manual.facity.com.br/produto-nao-aparece-cardapio-facity/",
+      "reason": "artigo wp_id=2533"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-258",
+      "to": "https://manual.facity.com.br/como-criar-opcionais-e-colocar-no-produto/",
+      "reason": "artigo wp_id=258"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-272",
+      "to": "https://manual.facity.com.br/como-adicionar-produto-tipo-pizza-com-borda-e-sabores/",
+      "reason": "artigo wp_id=272"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-35",
+      "to": "https://manual.facity.com.br/cadastrando-secoes-categorias-no-sistema-facity-controle/",
+      "reason": "artigo wp_id=35"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-6",
+      "to": "https://manual.facity.com.br/cadastrando-produtos-no-sistema-facity-controle/",
+      "reason": "artigo wp_id=6"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-727",
+      "to": "https://manual.facity.com.br/como-alterar-o-preco-de-um-produto/",
+      "reason": "artigo wp_id=727"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-739",
+      "to": "https://manual.facity.com.br/como-inativar-um-produto/",
+      "reason": "artigo wp_id=739"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-749",
+      "to": "https://manual.facity.com.br/como-inativar-uma-secao-categoria/",
+      "reason": "artigo wp_id=749"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-759",
+      "to": "https://manual.facity.com.br/como-adicionar-um-produto-tipo-acai/",
+      "reason": "artigo wp_id=759"
+    },
+    {
+      "from": "/docs/cardapio-e-produtos/wp-800",
+      "to": "https://manual.facity.com.br/como-cadastrar-combos/",
+      "reason": "artigo wp_id=800"
+    },
+    {
+      "from": "/docs/category/aplicativos",
+      "to": "https://manual.facity.com.br/area/aplicativos/",
+      "reason": "área aplicativos"
+    },
+    {
+      "from": "/docs/category/app-garcom",
+      "to": "https://manual.facity.com.br/area/aplicativos/",
+      "reason": "legado categoria → aplicativos"
+    },
+    {
+      "from": "/docs/category/cadastros",
+      "to": "https://manual.facity.com.br/area/cardapio-e-produtos/",
+      "reason": "legado categoria → cardapio-e-produtos"
+    },
+    {
+      "from": "/docs/category/cardapio-e-produtos",
+      "to": "https://manual.facity.com.br/area/cardapio-e-produtos/",
+      "reason": "área cardapio-e-produtos"
+    },
+    {
+      "from": "/docs/category/comece-por-aqui",
+      "to": "https://manual.facity.com.br/area/comece-por-aqui/",
+      "reason": "área comece-por-aqui"
+    },
+    {
+      "from": "/docs/category/configuracoes",
+      "to": "https://manual.facity.com.br/area/configuracoes/",
+      "reason": "área configuracoes"
+    },
+    {
+      "from": "/docs/category/divulgacao-e-integracoes",
+      "to": "https://manual.facity.com.br/area/divulgacao-e-integracoes/",
+      "reason": "área divulgacao-e-integracoes"
+    },
+    {
+      "from": "/docs/category/equipe-e-usuarios",
+      "to": "https://manual.facity.com.br/area/equipe-e-usuarios/",
+      "reason": "área equipe-e-usuarios"
+    },
+    {
+      "from": "/docs/category/facity-pos",
+      "to": "https://manual.facity.com.br/area/vendas-e-pedidos/",
+      "reason": "legado categoria → vendas-e-pedidos"
+    },
+    {
+      "from": "/docs/category/impressao",
+      "to": "https://manual.facity.com.br/area/impressora/",
+      "reason": "área impressao"
+    },
+    {
+      "from": "/docs/category/impressoras",
+      "to": "https://manual.facity.com.br/area/impressora/",
+      "reason": "legado categoria → impressao"
+    },
+    {
+      "from": "/docs/category/instalacao",
+      "to": "https://manual.facity.com.br/area/comece-por-aqui/",
+      "reason": "legado categoria → comece-por-aqui"
+    },
+    {
+      "from": "/docs/category/integracoes",
+      "to": "https://manual.facity.com.br/area/divulgacao-e-integracoes/",
+      "reason": "legado categoria → divulgacao-e-integracoes"
+    },
+    {
+      "from": "/docs/category/link-de-delivery",
+      "to": "https://manual.facity.com.br/area/aplicativos/",
+      "reason": "legado categoria → aplicativos"
+    },
+    {
+      "from": "/docs/category/operacao-diaria",
+      "to": "https://manual.facity.com.br/area/operacao-diaria/",
+      "reason": "área operacao-diaria"
+    },
+    {
+      "from": "/docs/category/outros",
+      "to": "https://manual.facity.com.br/",
+      "reason": "legado → home"
+    },
+    {
+      "from": "/docs/category/painel-administrativo",
+      "to": "https://manual.facity.com.br/",
+      "reason": "legado → home"
+    },
+    {
+      "from": "/docs/category/perguntas-frequentes",
+      "to": "https://manual.facity.com.br/",
+      "reason": "legado → home"
+    },
+    {
+      "from": "/docs/category/primeiros-passos",
+      "to": "https://manual.facity.com.br/area/comece-por-aqui/",
+      "reason": "legado categoria → comece-por-aqui"
+    },
+    {
+      "from": "/docs/category/relatorios",
+      "to": "https://manual.facity.com.br/area/relatorios/",
+      "reason": "área relatorios"
+    },
+    {
+      "from": "/docs/category/resolver-problemas",
+      "to": "https://manual.facity.com.br/area/impressora/",
+      "reason": "legado categoria → impressao"
+    },
+    {
+      "from": "/docs/category/vendas-e-pedidos",
+      "to": "https://manual.facity.com.br/area/vendas-e-pedidos/",
+      "reason": "área vendas-e-pedidos"
+    },
+    {
+      "from": "/docs/comece-por-aqui/wp-1526",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-sistema-facity/",
+      "reason": "artigo wp_id=1526"
+    },
+    {
+      "from": "/docs/comece-por-aqui/wp-1805",
+      "to": "https://manual.facity.com.br/guide-with-pos-facity-com-br/",
+      "reason": "artigo wp_id=1805"
+    },
+    {
+      "from": "/docs/comece-por-aqui/wp-1880",
+      "to": "https://manual.facity.com.br/guia-passo-a-passo-como-aproveitar-ao-maximo-os-sistemas-facity-controle/",
+      "reason": "artigo wp_id=1880"
+    },
+    {
+      "from": "/docs/comece-por-aqui/wp-448",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-anydesk/",
+      "reason": "artigo wp_id=448"
+    },
+    {
+      "from": "/docs/comece-por-aqui/wp-821",
+      "to": "https://manual.facity.com.br/como-configurar-informacoes-da-empresa/",
+      "reason": "artigo wp_id=821"
+    },
+    {
+      "from": "/docs/configuracoes/como-abrir-ou-fechar-sua-loja-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-abrir-ou-fechar-sua-loja-no-facity-controle/",
+      "reason": "legado wp_id=2024"
+    },
+    {
+      "from": "/docs/configuracoes/como-adicionar-o-app-do-garcom-no-ios-",
+      "to": "https://manual.facity.com.br/como-adicionar-o-app-do-garcom-no-ios/",
+      "reason": "legado wp_id=1705"
+    },
+    {
+      "from": "/docs/configuracoes/como-alterar-tempo-estimado-",
+      "to": "https://manual.facity.com.br/como-alterar-tempo-estimado/",
+      "reason": "legado wp_id=1491"
+    },
+    {
+      "from": "/docs/configuracoes/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas-",
+      "to": "https://manual.facity.com.br/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas/",
+      "reason": "legado wp_id=1765"
+    },
+    {
+      "from": "/docs/configuracoes/como-baixar-e-instalar-o-sistema-facity-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-sistema-facity/",
+      "reason": "legado wp_id=1526"
+    },
+    {
+      "from": "/docs/configuracoes/como-configurar-formas-de-pagamento-",
+      "to": "https://manual.facity.com.br/como-configurar-formas-de-pagamento/",
+      "reason": "legado wp_id=841"
+    },
+    {
+      "from": "/docs/configuracoes/como-configurar-horario-de-atendimento-",
+      "to": "https://manual.facity.com.br/como-configurar-horario-de-atendimento/",
+      "reason": "legado wp_id=833"
+    },
+    {
+      "from": "/docs/configuracoes/como-configurar-informacoes-da-empresa-",
+      "to": "https://manual.facity.com.br/como-configurar-informacoes-da-empresa/",
+      "reason": "legado wp_id=821"
+    },
+    {
+      "from": "/docs/configuracoes/como-configurar-senhas-de-retirada-",
+      "to": "https://manual.facity.com.br/como-configurar-senhas-de-retirada/",
+      "reason": "legado wp_id=1469"
+    },
+    {
+      "from": "/docs/configuracoes/como-configurar-taxas-de-entrega--bairro--",
+      "to": "https://manual.facity.com.br/como-configurar-taxas-de-entrega-bairro/",
+      "reason": "legado wp_id=302"
+    },
+    {
+      "from": "/docs/configuracoes/como-configurar-tempo-estimado-",
+      "to": "https://manual.facity.com.br/como-configurar-tempo-estimado/",
+      "reason": "legado wp_id=850"
+    },
+    {
+      "from": "/docs/configuracoes/como-criar-chave-do-google-maps-e-configurar-taxa-de-entrega--km--",
+      "to": "https://manual.facity.com.br/como-configurar-taxa-de-entrega-km-e-conseguir-chave-do-google-maps/",
+      "reason": "legado wp_id=368"
+    },
+    {
+      "from": "/docs/configuracoes/como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle-",
+      "to": "https://manual.facity.com.br/como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle/",
+      "reason": "legado wp_id=1929"
+    },
+    {
+      "from": "/docs/configuracoes/como-descobrir-o-ip-da-impressora-termica-",
+      "to": "https://manual.facity.com.br/como-descobrir-o-ip-da-impressora-termica/",
+      "reason": "legado wp_id=1998"
+    },
+    {
+      "from": "/docs/configuracoes/como-liberar-o-acesso-a-rede-local-no-google-chrome-para-usar-a-balanca-integrada",
+      "to": "https://manual.facity.com.br/como-liberar-o-acesso-a-rede-local-no-google-chrome-para-usar-a-balanca-integrada/",
+      "reason": "legado wp_id=1920"
+    },
+    {
+      "from": "/docs/configuracoes/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador-",
+      "to": "https://manual.facity.com.br/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador/",
+      "reason": "legado wp_id=1069"
+    },
+    {
+      "from": "/docs/configuracoes/como-verificar-sua-empresa-na-meta-e-vincular-o-whatsapp-business",
+      "to": "https://manual.facity.com.br/como-verificar-sua-empresa-na-meta-e-vincular-o-whatsapp-business/",
+      "reason": "legado wp_id=2034"
+    },
+    {
+      "from": "/docs/configuracoes/mapa-de-urls-para-facebook-pixel",
+      "to": "https://manual.facity.com.br/mapa-de-urls-para-facebook-pixel/",
+      "reason": "legado wp_id=1097"
+    },
+    {
+      "from": "/docs/configuracoes/novos-atalhos-do-teclado-no-sistema-facity",
+      "to": "https://manual.facity.com.br/novos-atalhos-do-teclado-no-sistema-facity/",
+      "reason": "legado wp_id=1813"
+    },
+    {
+      "from": "/docs/configuracoes/wp-1407",
+      "to": "https://manual.facity.com.br/como-criar-taxas-de-servico-no-facity-controle/",
+      "reason": "artigo wp_id=1407"
+    },
+    {
+      "from": "/docs/configuracoes/wp-1469",
+      "to": "https://manual.facity.com.br/como-configurar-senhas-de-retirada/",
+      "reason": "artigo wp_id=1469"
+    },
+    {
+      "from": "/docs/configuracoes/wp-1491",
+      "to": "https://manual.facity.com.br/como-alterar-tempo-estimado/",
+      "reason": "artigo wp_id=1491"
+    },
+    {
+      "from": "/docs/configuracoes/wp-1920",
+      "to": "https://manual.facity.com.br/como-liberar-o-acesso-a-rede-local-no-google-chrome-para-usar-a-balanca-integrada/",
+      "reason": "artigo wp_id=1920"
+    },
+    {
+      "from": "/docs/configuracoes/wp-1929",
+      "to": "https://manual.facity.com.br/como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle/",
+      "reason": "artigo wp_id=1929"
+    },
+    {
+      "from": "/docs/configuracoes/wp-2162",
+      "to": "https://manual.facity.com.br/como-configurar-o-facity-pos/",
+      "reason": "artigo wp_id=2162"
+    },
+    {
+      "from": "/docs/configuracoes/wp-302",
+      "to": "https://manual.facity.com.br/como-configurar-taxas-de-entrega-bairro/",
+      "reason": "artigo wp_id=302"
+    },
+    {
+      "from": "/docs/configuracoes/wp-368",
+      "to": "https://manual.facity.com.br/como-configurar-taxa-de-entrega-km-e-conseguir-chave-do-google-maps/",
+      "reason": "artigo wp_id=368"
+    },
+    {
+      "from": "/docs/configuracoes/wp-833",
+      "to": "https://manual.facity.com.br/como-configurar-horario-de-atendimento/",
+      "reason": "artigo wp_id=833"
+    },
+    {
+      "from": "/docs/configuracoes/wp-841",
+      "to": "https://manual.facity.com.br/como-configurar-formas-de-pagamento/",
+      "reason": "artigo wp_id=841"
+    },
+    {
+      "from": "/docs/configuracoes/wp-850",
+      "to": "https://manual.facity.com.br/como-configurar-tempo-estimado/",
+      "reason": "artigo wp_id=850"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1069",
+      "to": "https://manual.facity.com.br/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador/",
+      "reason": "artigo wp_id=1069"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1097",
+      "to": "https://manual.facity.com.br/mapa-de-urls-para-facebook-pixel/",
+      "reason": "artigo wp_id=1097"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1168",
+      "to": "https://manual.facity.com.br/como-adicionar-o-pixel-no-sistema-facity/",
+      "reason": "artigo wp_id=1168"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1401",
+      "to": "https://manual.facity.com.br/novas-variaveis-disponiveis-no-bot-para-fornecer-informacoes-atualizadas-do-sistema/",
+      "reason": "artigo wp_id=1401"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1568",
+      "to": "https://manual.facity.com.br/como-criar-uma-conta-no-mercado-pago/",
+      "reason": "artigo wp_id=1568"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1593",
+      "to": "https://manual.facity.com.br/como-integrar-o-mercado-pago-no-sistema-facity/",
+      "reason": "artigo wp_id=1593"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1660",
+      "to": "https://manual.facity.com.br/como-criar-conta-e-usar-o-google-analytics-no-sistema/",
+      "reason": "artigo wp_id=1660"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1765",
+      "to": "https://manual.facity.com.br/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas/",
+      "reason": "artigo wp_id=1765"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-1910",
+      "to": "https://manual.facity.com.br/como-autorizar-a-integracao-com-ifood/",
+      "reason": "artigo wp_id=1910"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-2034",
+      "to": "https://manual.facity.com.br/como-verificar-sua-empresa-na-meta-e-vincular-o-whatsapp-business/",
+      "reason": "artigo wp_id=2034"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-311",
+      "to": "https://manual.facity.com.br/como-criar-um-cupom-de-desconto/",
+      "reason": "artigo wp_id=311"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-320",
+      "to": "https://manual.facity.com.br/como-sortear-um-pedido/",
+      "reason": "artigo wp_id=320"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-328",
+      "to": "https://manual.facity.com.br/como-criar-e-usar-notificacoes/",
+      "reason": "artigo wp_id=328"
+    },
+    {
+      "from": "/docs/divulgacao-e-integracoes/wp-338",
+      "to": "https://manual.facity.com.br/como-criar-auto-respostas-e-instalar-o-facity-bot/",
+      "reason": "artigo wp_id=338"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-1215",
+      "to": "https://manual.facity.com.br/como-limitar-permissoes-dos-usuarios/",
+      "reason": "artigo wp_id=1215"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-385",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-caixa/",
+      "reason": "artigo wp_id=385"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-396",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-administrativo/",
+      "reason": "artigo wp_id=396"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-410",
+      "to": "https://manual.facity.com.br/como-cadastrar-usuario-garcom/",
+      "reason": "artigo wp_id=410"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-419",
+      "to": "https://manual.facity.com.br/como-cadastrar-usuario-motoboy/",
+      "reason": "artigo wp_id=419"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-550",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-caixa-pelo-celular/",
+      "reason": "artigo wp_id=550"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-684",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-administrativo-pelo-celular/",
+      "reason": "artigo wp_id=684"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-696",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usurario-garcom/",
+      "reason": "artigo wp_id=696"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-707",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-motoboy/",
+      "reason": "artigo wp_id=707"
+    },
+    {
+      "from": "/docs/equipe-e-usuarios/wp-913",
+      "to": "https://manual.facity.com.br/como-editar-um-usuario/",
+      "reason": "artigo wp_id=913"
+    },
+    {
+      "from": "/docs/facity-pos/wp-1891",
+      "to": "https://manual.facity.com.br/como-aceitar-pedidos-delivery-no-facity-pos/",
+      "reason": "legado wp_id=1891"
+    },
+    {
+      "from": "/docs/facity-pos/wp-2106",
+      "to": "https://manual.facity.com.br/como-controlar-o-caixa-no-facity-pos/",
+      "reason": "legado wp_id=2106"
+    },
+    {
+      "from": "/docs/facity-pos/wp-2108",
+      "to": "https://manual.facity.com.br/como-gerenciar-mesas-e-cartoes-no-facity-pos/",
+      "reason": "legado wp_id=2108"
+    },
+    {
+      "from": "/docs/facity-pos/wp-2110",
+      "to": "https://manual.facity.com.br/como-abrir-e-fechar-a-loja-no-facity-pos/",
+      "reason": "legado wp_id=2110"
+    },
+    {
+      "from": "/docs/facity-pos/wp-2134",
+      "to": "https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/",
+      "reason": "legado wp_id=2134"
+    },
+    {
+      "from": "/docs/facity-pos/wp-2160",
+      "to": "https://manual.facity.com.br/como-usar-balcao-e-venda-direta-no-facity-pos/",
+      "reason": "legado wp_id=2160"
+    },
+    {
+      "from": "/docs/facity-pos/wp-2162",
+      "to": "https://manual.facity.com.br/como-configurar-o-facity-pos/",
+      "reason": "legado wp_id=2162"
+    },
+    {
+      "from": "/docs/facity-pos/wp-428",
+      "to": "https://manual.facity.com.br/como-utilizar-facity-pos-mesa/",
+      "reason": "legado wp_id=428"
+    },
+    {
+      "from": "/docs/facity-pos/wp-489",
+      "to": "https://manual.facity.com.br/como-funcionar-um-pedido-de-delivery/",
+      "reason": "legado wp_id=489"
+    },
+    {
+      "from": "/docs/facity-pos/wp-508",
+      "to": "https://manual.facity.com.br/como-funciona-o-pedido-balcao-no-facity-pos/",
+      "reason": "legado wp_id=508"
+    },
+    {
+      "from": "/docs/facity-pos/wp-522",
+      "to": "https://manual.facity.com.br/como-funciona-uma-nova-venda-direita-do-facity-pos/",
+      "reason": "legado wp_id=522"
+    },
+    {
+      "from": "/docs/impressao/wp-1619",
+      "to": "https://manual.facity.com.br/como-configurar-o-facity-impressor/",
+      "reason": "artigo wp_id=1619"
+    },
+    {
+      "from": "/docs/impressao/wp-1998",
+      "to": "https://manual.facity.com.br/como-descobrir-o-ip-da-impressora-termica/",
+      "reason": "artigo wp_id=1998"
+    },
+    {
+      "from": "/docs/impressao/wp-295",
+      "to": "https://manual.facity.com.br/como-vincular-impressoras-de-producao-na-secao-categoria/",
+      "reason": "artigo wp_id=295"
+    },
+    {
+      "from": "/docs/impressoras/como-configurar-o-facity-impressor-",
+      "to": "https://manual.facity.com.br/como-configurar-o-facity-impressor/",
+      "reason": "legado wp_id=1619"
+    },
+    {
+      "from": "/docs/impressoras/como-vincular-impressoras-de-producao-na-secao-categoria-",
+      "to": "https://manual.facity.com.br/como-vincular-impressoras-de-producao-na-secao-categoria/",
+      "reason": "legado wp_id=295"
+    },
+    {
+      "from": "/docs/instalacao/como-baixar-e-instalar-app-dos-garcons-da-versao-online-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-app-dos-garcons-da-versao-online/",
+      "reason": "legado wp_id=1052"
+    },
+    {
+      "from": "/docs/instalacao/como-baixar-e-instalar-o-anydesk-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-anydesk/",
+      "reason": "legado wp_id=448"
+    },
+    {
+      "from": "/docs/instalacao/como-baixar-e-instalar-o-sistema-facity-",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-sistema-facity/",
+      "reason": "legado wp_id=1526"
+    },
+    {
+      "from": "/docs/integracoes/como-autorizar-a-integracao-com-ifood-",
+      "to": "https://manual.facity.com.br/como-autorizar-a-integracao-com-ifood/",
+      "reason": "legado wp_id=1910"
+    },
+    {
+      "from": "/docs/integracoes/como-integrar-o-mercado-pago-no-sistema-facity-",
+      "to": "https://manual.facity.com.br/como-integrar-o-mercado-pago-no-sistema-facity/",
+      "reason": "legado wp_id=1593"
+    },
+    {
+      "from": "/docs/intro",
+      "to": "https://manual.facity.com.br/",
+      "reason": "intro"
+    },
+    {
+      "from": "/docs/link-de-delivery/wp-1353",
+      "to": "https://manual.facity.com.br/como-adicionar-um-link-no-stories-do-instagram-para-acessar-o-cardapio-digital/",
+      "reason": "legado wp_id=1353"
+    },
+    {
+      "from": "/docs/operacao-diaria/wp-1813",
+      "to": "https://manual.facity.com.br/novos-atalhos-do-teclado-no-sistema-facity/",
+      "reason": "artigo wp_id=1813"
+    },
+    {
+      "from": "/docs/operacao-diaria/wp-2024",
+      "to": "https://manual.facity.com.br/como-abrir-ou-fechar-sua-loja-no-facity-controle/",
+      "reason": "artigo wp_id=2024"
+    },
+    {
+      "from": "/docs/operacao-diaria/wp-2106",
+      "to": "https://manual.facity.com.br/como-controlar-o-caixa-no-facity-pos/",
+      "reason": "artigo wp_id=2106"
+    },
+    {
+      "from": "/docs/operacao-diaria/wp-2108",
+      "to": "https://manual.facity.com.br/como-gerenciar-mesas-e-cartoes-no-facity-pos/",
+      "reason": "artigo wp_id=2108"
+    },
+    {
+      "from": "/docs/operacao-diaria/wp-2110",
+      "to": "https://manual.facity.com.br/como-abrir-e-fechar-a-loja-no-facity-pos/",
+      "reason": "artigo wp_id=2110"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1040",
+      "to": "https://manual.facity.com.br/como-excluir-secoes-categorias-e-produtos/",
+      "reason": "legado wp_id=1040"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1097",
+      "to": "https://manual.facity.com.br/mapa-de-urls-para-facebook-pixel/",
+      "reason": "legado wp_id=1097"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1101",
+      "to": "https://manual.facity.com.br/como-alterar-foto-de-um-produto/",
+      "reason": "legado wp_id=1101"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1111",
+      "to": "https://manual.facity.com.br/como-alterar-foto-de-uma-secao/",
+      "reason": "legado wp_id=1111"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1168",
+      "to": "https://manual.facity.com.br/como-adicionar-o-pixel-no-sistema-facity/",
+      "reason": "legado wp_id=1168"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1175",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-ao-sabor-em-produto-tipo-pizza-2/",
+      "reason": "legado wp_id=1175"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1215",
+      "to": "https://manual.facity.com.br/como-limitar-permissoes-dos-usuarios/",
+      "reason": "legado wp_id=1215"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-132",
+      "to": "https://manual.facity.com.br/como-cadastrar-produtos-pelo-celular/",
+      "reason": "legado wp_id=132"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1335",
+      "to": "https://manual.facity.com.br/como-adicionar-bordas-em-um-produto-tipo-pizza/",
+      "reason": "legado wp_id=1335"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1367",
+      "to": "https://manual.facity.com.br/como-adicionar-um-produto-tipo-hamburguer/",
+      "reason": "legado wp_id=1367"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1401",
+      "to": "https://manual.facity.com.br/novas-variaveis-disponiveis-no-bot-para-fornecer-informacoes-atualizadas-do-sistema/",
+      "reason": "legado wp_id=1401"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1407",
+      "to": "https://manual.facity.com.br/como-criar-taxas-de-servico-no-facity-controle/",
+      "reason": "legado wp_id=1407"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1439",
+      "to": "https://manual.facity.com.br/como-permitir-quantidade-fracionada-em-um-produto/",
+      "reason": "legado wp_id=1439"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1454",
+      "to": "https://manual.facity.com.br/como-adicionar-ou-alterar-os-valores-no-combo/",
+      "reason": "legado wp_id=1454"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1469",
+      "to": "https://manual.facity.com.br/como-configurar-senhas-de-retirada/",
+      "reason": "legado wp_id=1469"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1491",
+      "to": "https://manual.facity.com.br/como-alterar-tempo-estimado/",
+      "reason": "legado wp_id=1491"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1499",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-produto-tipo-pizza-promocional-sendo-um-produto-simples/",
+      "reason": "legado wp_id=1499"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1568",
+      "to": "https://manual.facity.com.br/como-criar-uma-conta-no-mercado-pago/",
+      "reason": "legado wp_id=1568"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1593",
+      "to": "https://manual.facity.com.br/como-integrar-o-mercado-pago-no-sistema-facity/",
+      "reason": "legado wp_id=1593"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1643",
+      "to": "https://manual.facity.com.br/como-cadastrar-seu-estoque-no-facity-controle/",
+      "reason": "legado wp_id=1643"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-166",
+      "to": "https://manual.facity.com.br/ensinando-a-cadastrar-lanches-pelo-celular/",
+      "reason": "legado wp_id=166"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1660",
+      "to": "https://manual.facity.com.br/como-criar-conta-e-usar-o-google-analytics-no-sistema/",
+      "reason": "legado wp_id=1660"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1765",
+      "to": "https://manual.facity.com.br/como-as-mensagens-vao-para-o-motoboy-com-as-taxas-configuradas/",
+      "reason": "legado wp_id=1765"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1803",
+      "to": "https://manual.facity.com.br/como-adicionar-um-novo-sabor-a-sua-pizza-no-facity-controle/",
+      "reason": "legado wp_id=1803"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1805",
+      "to": "https://manual.facity.com.br/guide-with-pos-facity-com-br/",
+      "reason": "legado wp_id=1805"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1813",
+      "to": "https://manual.facity.com.br/novos-atalhos-do-teclado-no-sistema-facity/",
+      "reason": "legado wp_id=1813"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1817",
+      "to": "https://manual.facity.com.br/como-alterar-os-precos-das-pizzas-no-facity-controle/",
+      "reason": "legado wp_id=1817"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1843",
+      "to": "https://manual.facity.com.br/como-adicionar-varios-sabores-de-refrigerante-ao-seu-combo/",
+      "reason": "legado wp_id=1843"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1880",
+      "to": "https://manual.facity.com.br/guia-passo-a-passo-como-aproveitar-ao-maximo-os-sistemas-facity-controle/",
+      "reason": "legado wp_id=1880"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1910",
+      "to": "https://manual.facity.com.br/como-autorizar-a-integracao-com-ifood/",
+      "reason": "legado wp_id=1910"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1920",
+      "to": "https://manual.facity.com.br/como-liberar-o-acesso-a-rede-local-no-google-chrome-para-usar-a-balanca-integrada/",
+      "reason": "legado wp_id=1920"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1929",
+      "to": "https://manual.facity.com.br/como-criar-e-configurar-a-chave-do-google-maps-no-facity-controle/",
+      "reason": "legado wp_id=1929"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-1972",
+      "to": "https://manual.facity.com.br/como-adicionar-opcionais-em-uma-secao-no-facity-controle/",
+      "reason": "legado wp_id=1972"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2010",
+      "to": "https://manual.facity.com.br/como-ativar-e-inativar-um-sabor-de-pizza/",
+      "reason": "legado wp_id=2010"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2024",
+      "to": "https://manual.facity.com.br/como-abrir-ou-fechar-sua-loja-no-facity-controle/",
+      "reason": "legado wp_id=2024"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2031",
+      "to": "https://manual.facity.com.br/como-inativar-e-ativar-um-opcional/",
+      "reason": "legado wp_id=2031"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2034",
+      "to": "https://manual.facity.com.br/como-verificar-sua-empresa-na-meta-e-vincular-o-whatsapp-business/",
+      "reason": "legado wp_id=2034"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-207",
+      "to": "https://manual.facity.com.br/como-cadastrar-lanches/",
+      "reason": "legado wp_id=207"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2073",
+      "to": "https://manual.facity.com.br/como-pausar-e-ativar-uma-borda/",
+      "reason": "legado wp_id=2073"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2177",
+      "to": "https://manual.facity.com.br/como-cadastrar-produto-simples-foto-opcionais-facity/",
+      "reason": "legado wp_id=2177"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2254",
+      "to": "https://manual.facity.com.br/como-cadastrar-hamburguer-facity/",
+      "reason": "legado wp_id=2254"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-2273",
+      "to": "https://manual.facity.com.br/como-cadastrar-acai-facity/",
+      "reason": "legado wp_id=2273"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-258",
+      "to": "https://manual.facity.com.br/como-criar-opcionais-e-colocar-no-produto/",
+      "reason": "legado wp_id=258"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-272",
+      "to": "https://manual.facity.com.br/como-adicionar-produto-tipo-pizza-com-borda-e-sabores/",
+      "reason": "legado wp_id=272"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-302",
+      "to": "https://manual.facity.com.br/como-configurar-taxas-de-entrega-bairro/",
+      "reason": "legado wp_id=302"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-311",
+      "to": "https://manual.facity.com.br/como-criar-um-cupom-de-desconto/",
+      "reason": "legado wp_id=311"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-320",
+      "to": "https://manual.facity.com.br/como-sortear-um-pedido/",
+      "reason": "legado wp_id=320"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-328",
+      "to": "https://manual.facity.com.br/como-criar-e-usar-notificacoes/",
+      "reason": "legado wp_id=328"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-338",
+      "to": "https://manual.facity.com.br/como-criar-auto-respostas-e-instalar-o-facity-bot/",
+      "reason": "legado wp_id=338"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-35",
+      "to": "https://manual.facity.com.br/cadastrando-secoes-categorias-no-sistema-facity-controle/",
+      "reason": "legado wp_id=35"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-368",
+      "to": "https://manual.facity.com.br/como-configurar-taxa-de-entrega-km-e-conseguir-chave-do-google-maps/",
+      "reason": "legado wp_id=368"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-385",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-caixa/",
+      "reason": "legado wp_id=385"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-396",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-administrativo/",
+      "reason": "legado wp_id=396"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-419",
+      "to": "https://manual.facity.com.br/como-cadastrar-usuario-motoboy/",
+      "reason": "legado wp_id=419"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-477",
+      "to": "https://manual.facity.com.br/como-aceitar-pedido-vindo-do-aplicativo/",
+      "reason": "legado wp_id=477"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-550",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-caixa-pelo-celular/",
+      "reason": "legado wp_id=550"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-6",
+      "to": "https://manual.facity.com.br/cadastrando-produtos-no-sistema-facity-controle/",
+      "reason": "legado wp_id=6"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-684",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-administrativo-pelo-celular/",
+      "reason": "legado wp_id=684"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-707",
+      "to": "https://manual.facity.com.br/como-cadastrar-um-usuario-motoboy/",
+      "reason": "legado wp_id=707"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-727",
+      "to": "https://manual.facity.com.br/como-alterar-o-preco-de-um-produto/",
+      "reason": "legado wp_id=727"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-739",
+      "to": "https://manual.facity.com.br/como-inativar-um-produto/",
+      "reason": "legado wp_id=739"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-749",
+      "to": "https://manual.facity.com.br/como-inativar-uma-secao-categoria/",
+      "reason": "legado wp_id=749"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-759",
+      "to": "https://manual.facity.com.br/como-adicionar-um-produto-tipo-acai/",
+      "reason": "legado wp_id=759"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-800",
+      "to": "https://manual.facity.com.br/como-cadastrar-combos/",
+      "reason": "legado wp_id=800"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-821",
+      "to": "https://manual.facity.com.br/como-configurar-informacoes-da-empresa/",
+      "reason": "legado wp_id=821"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-833",
+      "to": "https://manual.facity.com.br/como-configurar-horario-de-atendimento/",
+      "reason": "legado wp_id=833"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-841",
+      "to": "https://manual.facity.com.br/como-configurar-formas-de-pagamento/",
+      "reason": "legado wp_id=841"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-850",
+      "to": "https://manual.facity.com.br/como-configurar-tempo-estimado/",
+      "reason": "legado wp_id=850"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-857",
+      "to": "https://manual.facity.com.br/como-usar-relatorio-de-vendas/",
+      "reason": "legado wp_id=857"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-871",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-vendas-por-secao/",
+      "reason": "legado wp_id=871"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-889",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-delivery/",
+      "reason": "legado wp_id=889"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-909",
+      "to": "https://manual.facity.com.br/como-gerar-relatorio-de-comissao-motoboy/",
+      "reason": "legado wp_id=909"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-913",
+      "to": "https://manual.facity.com.br/como-editar-um-usuario/",
+      "reason": "legado wp_id=913"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-927",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-taxas-de-servico/",
+      "reason": "legado wp_id=927"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-935",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-fechamentos-de-caixa/",
+      "reason": "legado wp_id=935"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-938",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-produtos-venda/",
+      "reason": "legado wp_id=938"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-947",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-formas-de-pagamento/",
+      "reason": "legado wp_id=947"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-954",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-vendas-por-tipo-de-pedido/",
+      "reason": "legado wp_id=954"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-972",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-entradas-por-materia-prima/",
+      "reason": "legado wp_id=972"
+    },
+    {
+      "from": "/docs/painel-administrativo/wp-979",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-ultimas-entradas-por-materia-prima/",
+      "reason": "legado wp_id=979"
+    },
+    {
+      "from": "/docs/primeiros-passos/wp-1526",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-sistema-facity/",
+      "reason": "legado wp_id=1526"
+    },
+    {
+      "from": "/docs/primeiros-passos/wp-448",
+      "to": "https://manual.facity.com.br/como-baixar-e-instalar-o-anydesk/",
+      "reason": "legado wp_id=448"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorio-de-comissao-de-entregador--motoboy-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorio-de-comissao-motoboy/",
+      "reason": "legado wp_id=909"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorio-de-vendas-",
+      "to": "https://manual.facity.com.br/como-usar-relatorio-de-vendas/",
+      "reason": "legado wp_id=857"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-comissao-garcom-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-comissao-garcom/",
+      "reason": "legado wp_id=902"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-delivery-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-delivery/",
+      "reason": "legado wp_id=889"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-entradas-por-materia-prima-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-entradas-por-materia-prima/",
+      "reason": "legado wp_id=972"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-fechamentos-de-caixa-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-fechamentos-de-caixa/",
+      "reason": "legado wp_id=935"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-formas-de-pagamento-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-formas-de-pagamento/",
+      "reason": "legado wp_id=947"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-produtos--venda--",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-produtos-venda/",
+      "reason": "legado wp_id=938"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-taxas-de-servico-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-taxas-de-servico/",
+      "reason": "legado wp_id=927"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-ultimas-entradas-por-materia-prima-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-ultimas-entradas-por-materia-prima/",
+      "reason": "legado wp_id=979"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-vendas-por-secao-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-vendas-por-secao/",
+      "reason": "legado wp_id=871"
+    },
+    {
+      "from": "/docs/relatorios/como-gerar-relatorios-de-vendas-por-tipo-de-pedido-",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-vendas-por-tipo-de-pedido/",
+      "reason": "legado wp_id=954"
+    },
+    {
+      "from": "/docs/relatorios/wp-857",
+      "to": "https://manual.facity.com.br/como-usar-relatorio-de-vendas/",
+      "reason": "artigo wp_id=857"
+    },
+    {
+      "from": "/docs/relatorios/wp-871",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-vendas-por-secao/",
+      "reason": "artigo wp_id=871"
+    },
+    {
+      "from": "/docs/relatorios/wp-889",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-delivery/",
+      "reason": "artigo wp_id=889"
+    },
+    {
+      "from": "/docs/relatorios/wp-902",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-comissao-garcom/",
+      "reason": "artigo wp_id=902"
+    },
+    {
+      "from": "/docs/relatorios/wp-909",
+      "to": "https://manual.facity.com.br/como-gerar-relatorio-de-comissao-motoboy/",
+      "reason": "artigo wp_id=909"
+    },
+    {
+      "from": "/docs/relatorios/wp-927",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-taxas-de-servico/",
+      "reason": "artigo wp_id=927"
+    },
+    {
+      "from": "/docs/relatorios/wp-935",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-fechamentos-de-caixa/",
+      "reason": "artigo wp_id=935"
+    },
+    {
+      "from": "/docs/relatorios/wp-938",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-produtos-venda/",
+      "reason": "artigo wp_id=938"
+    },
+    {
+      "from": "/docs/relatorios/wp-947",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-formas-de-pagamento/",
+      "reason": "artigo wp_id=947"
+    },
+    {
+      "from": "/docs/relatorios/wp-954",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-vendas-por-tipo-de-pedido/",
+      "reason": "artigo wp_id=954"
+    },
+    {
+      "from": "/docs/relatorios/wp-972",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-entradas-por-materia-prima/",
+      "reason": "artigo wp_id=972"
+    },
+    {
+      "from": "/docs/relatorios/wp-979",
+      "to": "https://manual.facity.com.br/como-gerar-relatorios-de-ultimas-entradas-por-materia-prima/",
+      "reason": "artigo wp_id=979"
+    },
+    {
+      "from": "/docs/resolver-problemas/wp-1069",
+      "to": "https://manual.facity.com.br/como-resolver-problemas-no-whatsapp-de-sincronismo-entre-mensagem-do-celular-e-navegador/",
+      "reason": "legado wp_id=1069"
+    },
+    {
+      "from": "/docs/resolver-problemas/wp-1619",
+      "to": "https://manual.facity.com.br/como-configurar-o-facity-impressor/",
+      "reason": "legado wp_id=1619"
+    },
+    {
+      "from": "/docs/resolver-problemas/wp-1998",
+      "to": "https://manual.facity.com.br/como-descobrir-o-ip-da-impressora-termica/",
+      "reason": "legado wp_id=1998"
+    },
+    {
+      "from": "/docs/resolver-problemas/wp-295",
+      "to": "https://manual.facity.com.br/como-vincular-impressoras-de-producao-na-secao-categoria/",
+      "reason": "legado wp_id=295"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-1891",
+      "to": "https://manual.facity.com.br/como-aceitar-pedidos-delivery-no-facity-pos/",
+      "reason": "artigo wp_id=1891"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-2134",
+      "to": "https://manual.facity.com.br/como-lancar-e-gerenciar-pedidos-de-delivery-no-facity-pos/",
+      "reason": "artigo wp_id=2134"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-2160",
+      "to": "https://manual.facity.com.br/como-usar-balcao-e-venda-direta-no-facity-pos/",
+      "reason": "artigo wp_id=2160"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-2314",
+      "to": "https://manual.facity.com.br/como-usar-pagamento-parcial-mesa-facity-pos/",
+      "reason": "artigo wp_id=2314"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-2463",
+      "to": "https://manual.facity.com.br/como-cliente-faz-pedido-link-delivery-facity/",
+      "reason": "artigo wp_id=2463"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-2521",
+      "to": "https://manual.facity.com.br/como-cadastrar-entregador-despachar-pedidos-facity/",
+      "reason": "artigo wp_id=2521"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-428",
+      "to": "https://manual.facity.com.br/como-utilizar-facity-pos-mesa/",
+      "reason": "artigo wp_id=428"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-477",
+      "to": "https://manual.facity.com.br/como-aceitar-pedido-vindo-do-aplicativo/",
+      "reason": "artigo wp_id=477"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-489",
+      "to": "https://manual.facity.com.br/como-funcionar-um-pedido-de-delivery/",
+      "reason": "artigo wp_id=489"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-508",
+      "to": "https://manual.facity.com.br/como-funciona-o-pedido-balcao-no-facity-pos/",
+      "reason": "artigo wp_id=508"
+    },
+    {
+      "from": "/docs/vendas-e-pedidos/wp-522",
+      "to": "https://manual.facity.com.br/como-funciona-uma-nova-venda-direita-do-facity-pos/",
+      "reason": "artigo wp_id=522"
+    },
+    {
+      "from": "/markdown-page",
+      "to": "https://manual.facity.com.br/",
+      "reason": "página exemplo"
+    },
+    {
+      "from": "/search",
+      "to": "https://manual.facity.com.br/",
+      "reason": "busca"
+    }
+  ]
+}

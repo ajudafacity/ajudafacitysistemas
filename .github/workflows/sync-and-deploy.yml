@@ -1,169 +1,60 @@
-name: Sincronização e Deploy do Manual Facity
+name: Deploy site de redirecionamento
 
-# Gatilhos:
-# 1. Agendamento diário às 06:00 UTC (03:00 Brasília)
-# 2. Push na branch main
-# 3. Disparo manual via GitHub UI
-# 4. repository_dispatch para webhook do WordPress
+# O espelho Docusaurus foi aposentado em 02/01/2027.
+# Este workflow só gera e publica o site estático de redirecionamento
+# para https://manual.facity.com.br (domínio CNAME: manual.facitydelivery.com).
+#
+# Sync automático (cron / push / repository_dispatch) desligado.
+# Disparo apenas manual via Actions → Run workflow.
 on:
-  schedule:
-    # 06:00 UTC = 03:00 Brasília (horário padrão)
-    # Horário escolhido para ser fora do pico de uso
-    - cron: '0 6 * * *'
-  
-  push:
-    branches: [main]
-    # Não rodar em commits do próprio bot (evita loop)
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
-  
   workflow_dispatch:
-    # Permite executar manualmente com opções
     inputs:
-      skip_sync:
-        description: 'Pular sincronização (só rebuild)'
+      regenerate:
+        description: 'Regenerar mapa e HTML a partir da API do manual oficial'
         required: false
-        default: 'false'
+        default: true
         type: boolean
-      force_full_sync:
-        description: 'Forçar sincronização completa'
-        required: false
-        default: 'false'
-        type: boolean
-      sync_source:
-        description: 'Fonte do sync (auto tenta Astro e cai no WordPress)'
-        required: false
-        default: 'auto'
-        type: choice
-        options:
-          - auto
-          - astro
-          - wordpress
 
-  repository_dispatch:
-    # Permite webhook externo (WordPress/Astro podem chamar via API do GitHub)
-    # Exemplo de chamada:
-    # curl -X POST \
-    #   -H "Accept: application/vnd.github+json" \
-    #   -H "Authorization: Bearer $GITHUB_TOKEN" \
-    #   https://api.github.com/repos/ajudafacity/ajudafacitysistemas/dispatches \
-    #   -d '{"event_type":"wordpress_publish","client_payload":{"post_id":"123"}}'
-    types: [wordpress_publish, wordpress_update, manual_sync, astro_publish, astro_update]
-
-# Evita execuções simultâneas - cancela a anterior se uma nova começar
 concurrency:
-  group: sync-deploy-${{ github.ref }}
+  group: redirect-deploy-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  contents: write  # Para commit e push
-  pages: write     # Para deploy no GitHub Pages
-  id-token: write  # Para autenticação no Pages
+  contents: read
+  pages: write
+  id-token: write
 
 env:
   NODE_VERSION: '20'
-  # auto: usa /api/artigos.json se disponível; senão GraphQL WordPress
-  SYNC_SOURCE: ${{ github.event.inputs.sync_source || 'auto' }}
   MANUAL_SOURCE_URL: ${{ vars.MANUAL_SOURCE_URL || 'https://manual.facity.com.br' }}
 
 jobs:
-  sync-and-build:
+  build-redirects:
     runs-on: ubuntu-latest
-    outputs:
-      has_changes: ${{ steps.check_changes.outputs.has_changes }}
-      sync_status: ${{ steps.sync.outputs.status }}
-
     steps:
       - name: Checkout código
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0  # Histórico completo para comparação
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
 
-      - name: Instalar dependências
-        run: npm ci
+      - name: Gerar site de redirecionamento
+        env:
+          MANUAL_SOURCE_URL: ${{ env.MANUAL_SOURCE_URL }}
+        run: node scripts/generate-redirect-site.js
         timeout-minutes: 5
 
-      - name: Sincronizar manual (Astro/WordPress)
-        id: sync
-        if: github.event.inputs.skip_sync != 'true'
-        env:
-          SYNC_SOURCE: ${{ env.SYNC_SOURCE }}
-          MANUAL_SOURCE_URL: ${{ env.MANUAL_SOURCE_URL }}
+      - name: Verificar artefato
         run: |
-          echo "🚀 Iniciando sincronização..."
-          echo "   SYNC_SOURCE=$SYNC_SOURCE"
-          echo "   MANUAL_SOURCE_URL=$MANUAL_SOURCE_URL"
-          node scripts/sync-wordpress.js
-          echo "status=success" >> $GITHUB_OUTPUT
-        timeout-minutes: 10
-
-      - name: Verificar mudanças
-        id: check_changes
-        run: |
-          git add -A
-          if git diff --staged --quiet; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-            echo "ℹ️ Nenhuma mudança detectada"
-          else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-            echo "✅ Mudanças detectadas:"
-            git diff --staged --stat
-          fi
-
-      - name: Commit mudanças
-        if: steps.check_changes.outputs.has_changes == 'true'
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          
-          # Mensagem de commit com detalhes
-          COMMIT_MSG="sync: atualização automática do manual"
-          
-          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            EVENT_TYPE="${{ github.event.action }}"
-            POST_ID="${{ github.event.client_payload.post_id }}"
-            if [ -n "$POST_ID" ]; then
-              COMMIT_MSG="sync: webhook WordPress (post $POST_ID)"
-            else
-              COMMIT_MSG="sync: webhook WordPress ($EVENT_TYPE)"
-            fi
-          elif [ "${{ github.event_name }}" = "schedule" ]; then
-            COMMIT_MSG="sync: sincronização diária agendada"
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            COMMIT_MSG="sync: sincronização manual"
-          fi
-          
-          git commit -m "$COMMIT_MSG"
-          
-          # Push com retry para lidar com problemas de rede
-          for i in 1 2 3 4; do
-            if git push origin main; then
-              echo "✅ Push realizado com sucesso"
-              break
-            fi
-            echo "⚠️ Tentativa $i falhou, aguardando..."
-            sleep $((i * 4))
-          done
-        timeout-minutes: 3
-
-      - name: Build do Docusaurus
-        run: npm run build
-        timeout-minutes: 10
-
-      - name: Verificar redirecionamentos
-        run: npm run verify-redirects
-        timeout-minutes: 2
-
-      - name: Criar arquivo CNAME
-        run: echo 'manual.facitydelivery.com' > ./build/CNAME
+          test -f build/CNAME
+          test -f build/index.html
+          test -f build/404.html
+          test -f build/robots.txt
+          echo "CNAME=$(cat build/CNAME)"
+          echo "Arquivos gerados:"
+          find build -type f | wc -l
 
       - name: Upload artifact para Pages
         uses: actions/upload-pages-artifact@v3
@@ -171,25 +62,12 @@ jobs:
           path: ./build
 
   deploy:
-    needs: sync-and-build
+    needs: build-redirects
     runs-on: ubuntu-latest
-    
-    # Deploy para GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Deploy para GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-  # Job para manter o workflow ativo (evitar desativação por inatividade)
-  keep-alive:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'schedule'
-    steps:
-      - name: Keep workflow alive
-        run: |
-          echo "✅ Workflow executado em $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-          echo "Este job mantém o workflow ativo mesmo sem mudanças no repositório."

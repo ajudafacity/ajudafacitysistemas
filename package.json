@@ -5,11 +5,13 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "docusaurus build",
+    "build": "node scripts/generate-redirect-site.js",
+    "build:docusaurus": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
+    "serve": "npx --yes serve build -l 3000",
+    "serve:docusaurus": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "fetch-posts": "node scripts/fetchPosts.js",
@@ -26,10 +28,12 @@
     "test:sync-helpers": "node scripts/test-astro-sync-helpers.js",
     "check-deploy": "node scripts/verificar-deploy.js",
     "normalize-search": "node scripts/normalizeSearchIndex.js",
-    "test-search": "npm run build && npm run serve",
+    "test-search": "npm run build:docusaurus && npm run serve:docusaurus",
     "test-normalization": "node scripts/test-search-normalization.js",
     "verify-redirects": "node scripts/verify-redirects.js",
-    "generate-redirects": "node scripts/generate-redirects.js"
+    "generate-redirects": "node scripts/generate-redirects.js",
+    "generate-redirect-site": "node scripts/generate-redirect-site.js",
+    "validate-redirect-site": "node scripts/validate-redirect-site.js"
   },
   "dependencies": {
     "@docusaurus/core": "3.5.2",
