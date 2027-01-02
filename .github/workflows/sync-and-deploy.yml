@@ -4,8 +4,10 @@ name: Deploy site de redirecionamento
 # Este workflow só gera e publica o site estático de redirecionamento
 # para https://manual.facity.com.br (domínio CNAME: manual.facitydelivery.com).
 #
-# Sync automático (cron / push / repository_dispatch) desligado.
-# Disparo apenas manual via Actions → Run workflow.
+# Sync automático (cron / repository_dispatch) permanece desligado.
+# Deploy:
+# 1) workflow_dispatch (Actions → Run workflow), quando a integração tiver permissão
+# 2) push na main só nos paths que afetam o site de redirecionamento
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +16,14 @@ on:
         required: false
         default: true
         type: boolean
+
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-redirect-site.js'
+      - 'redirect-map.json'
+      - '.github/workflows/**'
+      - 'CNAME'
 
 concurrency:
   group: redirect-deploy-${{ github.ref }}

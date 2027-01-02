@@ -10,7 +10,7 @@ O GitHub Pages deste domínio agora serve apenas um **site estático de redireci
 
 - `docs/`, `scripts/sync-wordpress.js`, configs do Docusaurus e histórico Git permanecem como **arquivo histórico** (não apagados).
 - A sincronização automática (cron diário, push e `repository_dispatch`) foi **desligada**.
-- O deploy do Pages só roda por **`workflow_dispatch`** (Actions → *Deploy site de redirecionamento* → Run workflow).
+- O deploy do Pages roda por **`workflow_dispatch`** e por **push na `main`** restrito aos paths `scripts/generate-redirect-site.js`, `redirect-map.json`, `.github/workflows/**` e `CNAME`.
 
 ## Gerar / validar o site de redirecionamento
 
